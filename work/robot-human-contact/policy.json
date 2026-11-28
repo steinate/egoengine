@@ -1,0 +1,16 @@
+{
+  "schema": "robot-contact-retarget/1",
+  "task_name_conditioning": false,
+  "episode_overrides": false,
+  "robot": "lift2",
+  "closed_below_max_gap_m": 0.005,
+  "contact_distance_m": 0.018,
+  "contact_sample_stride": 4,
+  "minimum_segment_frames": 6,
+  "nearest_patch_vertices": 12,
+  "body_root": "upright_initial_placement_then_bounded_shared_translation",
+  "camera": "source_per_frame_unchanged",
+  "object_motion": "source_per_frame_unchanged",
+  "four_finger_synergy": true,
+  "publish_failed": false
+}

@@ -1,0 +1,210 @@
+"""Independent full-frame native-skin checks; never treats proxy IK as acceptance."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import numpy as np
+from geometry import Skin, field_data, fk, hits
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def verify(run, contacts, folder):
+    record = json.loads((contacts / "contacts.json").read_text())
+    job = record["job"]
+    source = np.load(job["trajectory"])
+    report = json.loads((folder / "config.json").read_text())
+    support_trees = []
+    if report.get("support_cache"):
+        import open3d as o3d
+        from surface_cache import mesh_scene
+
+        supports = json.loads(Path(report["support_cache"]).read_text())
+        assert supports["source_contacts_sha256"] == sha(contacts / "contacts.json")
+        for s in supports["supports"]:
+            assert sha(s["mesh"]) == s["mesh_sha256"]
+            support_trees.append(mesh_scene(np.load(s["mesh"])["tri"]))
+    worker = np.load(folder / "worker.npz")
+    rig = np.load(run / "human41/output/worker-mocap-prior.npz")
+    assert sha(job["trajectory"]) == record["source_trajectory_sha256"]
+    assert sha(job["robot_replay"]) == record["source_robot_replay_sha256"]
+    assert sha(folder / "worker.npz") == report["worker_sha256"]
+    assert np.array_equal(worker["time"], source["published_timestamp_s"])
+    assert np.array_equal(worker["source_frame"], source["frame_index"])
+    original = np.load(job["official_camera"])
+    camera = np.load(folder / "ego/extrinsics.npz")
+    assert set(original.files) == set(camera.files)
+    assert all(np.array_equal(original[k], camera[k]) for k in original.files)
+    rigid_bones = (
+        np.flatnonzero(rig["parents"] >= 0)
+        if report.get("whole_body")
+        else np.arange(len(rig["parents"]))
+    )
+    assert np.allclose(
+        worker["local"][..., :3, 3][:, rigid_bones],
+        rig["rest"][rigid_bones, :3, 3],
+        atol=1e-6,
+    )
+    G = fk(worker["local"], rig["parents"], worker["world_transform"])
+    fields = [(p, *field_data(p)) for p in job["fields"]]
+    rows = []
+    for side in "LR":
+        skin = Skin(run / "a1-slender-grip" / ("skin-" + side + ".npz"), rig, side)
+        events = []
+        for i, event in enumerate(record["events"]):
+            if event["side"] != side:
+                continue
+            human = np.asarray(
+                report["selected_grasps"][i].get(
+                    "human_anchors_object_local_m", event["anchors_object_local_m"]
+                )
+            )
+            robot = np.asarray(event["anchors_object_local_m"])
+            radius = min(0.02, 0.35 * np.linalg.norm(robot[1] - robot[0]))
+            error = min(
+                np.linalg.norm(human - robot, axis=1).max(),
+                np.linalg.norm(human - robot[::-1], axis=1).max(),
+            )
+            assert (
+                error <= radius + 0.003
+            ), "Human contact left the source robot grasp region"
+            events.append(dict(event, anchors_object_local_m=human))
+        for f in range(len(G)):
+            v = skin.points(G[f])
+            xyz = v * 0.001
+            cross = sum(
+                hits(v[a], v[b])
+                for i, a in enumerate(skin.faces)
+                for b in skin.faces[i + 1 :]
+            )
+            depth = 0.0
+            support_depth = 0.0
+            gap = None
+            for path, T, sdf in fields:
+                if len(T) != len(G):
+                    raise ValueError(
+                        "Object field timeline does not match source frames: "
+                        + str(path)
+                    )
+                q = (v - T[f, :3, 3] * 1000) @ T[f, :3, :3]
+                depth = max(depth, -float(sdf(q).min()))
+                active = [
+                    e
+                    for e in events
+                    if e["field"] == path
+                    and e["contact_start"] <= f < e["end_exclusive"]
+                ]
+                if active:
+                    # Either thumb/index assignment is allowed; correspondence was solved jointly.
+                    A = np.asarray(active[0]["anchors_object_local_m"]) * 1000
+                    D = np.array(
+                        [
+                            [
+                                np.sort(np.linalg.norm(q[ids] - a, axis=1))[:8].mean()
+                                for a in A
+                            ]
+                            for ids in skin.tip[:2]
+                        ]
+                    )
+                    gap = float(min(max(D[0, 0], D[1, 1]), max(D[0, 1], D[1, 0])))
+            if support_trees:
+                for tree in support_trees:
+                    sd = tree.compute_signed_distance(
+                        o3d.core.Tensor(xyz.astype("f")), nthreads=1, nsamples=3
+                    ).numpy()
+                    support_depth = max(support_depth, -float(sd.min()) * 1000)
+            else:
+                for support in record["supports"]:
+                    lo, hi = np.asarray(support["bounds"])
+                    d = np.abs(xyz - (lo + hi) / 2) - (hi - lo) / 2
+                    sd = np.linalg.norm(d.clip(0), axis=1) + np.minimum(d.max(1), 0)
+                    support_depth = max(support_depth, -float(sd.min()) * 1000)
+            rows.append(
+                dict(
+                    side=side,
+                    frame=f,
+                    crossings=cross,
+                    object_depth_mm=depth,
+                    support_depth_mm=support_depth,
+                    contact_gap_mm=gap,
+                )
+            )
+    failures = [
+        r
+        for r in rows
+        if r["crossings"]
+        or r["object_depth_mm"] > 4
+        or r["support_depth_mm"] > 4
+        or (r["contact_gap_mm"] is not None and r["contact_gap_mm"] > 10)
+    ]
+    arm_ok = all(
+        r["joint_limits_satisfied"]
+        and r["proxy_clearance_min_mm"] >= -1
+        and r["hold_wrist_error_p95_mm"] <= 10
+        and r["hold_wrist_error_max_mm"] <= 20
+        and r["joint_speed_peak_deg_s"]
+        <= report["rule"]["joint_velocity_degrees_s"] + 0.1
+        for r in report["arms"].values()
+    )
+    if report.get("whole_body"):
+        arm_ok = (
+            arm_ok and report["shared_root_speed_peak_m_s"] <= 0.12 * np.sqrt(3) + 0.001
+        )
+    result = dict(
+        status=(
+            "geometry_pass_visual_pending"
+            if not failures and arm_ok
+            else "geometry_failed"
+        ),
+        arm_checks_pass=bool(arm_ok),
+        arm_metrics=report["arms"],
+        worker_sha256=sha(folder / "worker.npz"),
+        source_hashes_unchanged=True,
+        official_camera_exact=True,
+        time_exact=True,
+        bone_lengths_preserved=True,
+        full_frame_rows=len(rows),
+        max_object_depth_mm=max(r["object_depth_mm"] for r in rows),
+        max_support_depth_mm=max(r["support_depth_mm"] for r in rows),
+        crossing_frames=sum(r["crossings"] > 0 for r in rows),
+        failed_rows=failures,
+        limitations=[
+            "No dynamic force test",
+            "Arm/torso checks currently use collision proxies",
+            "Visual review still required",
+        ],
+    )
+    (folder / "verification.json").write_text(json.dumps(result, indent=2))
+    print(
+        folder.name,
+        result["status"],
+        {
+            k: v
+            for k, v in result.items()
+            if k.startswith("max_") or k == "crossing_frames"
+        },
+        flush=True,
+    )
+
+
+def main():
+    p = argparse.ArgumentParser()
+    for name in ["run", "contacts", "motion"]:
+        p.add_argument("--" + name, type=Path, required=True)
+    a = p.parse_args()
+    for folder in sorted(a.motion.iterdir()):
+        if (folder / "worker.npz").exists():
+            try:
+                verify(a.run, a.contacts / folder.name, folder)
+            except Exception as exc:
+                (folder / "verification.json").write_text(
+                    json.dumps(dict(status="verification_error", error=repr(exc)))
+                )
+                print(folder.name, "verification_error", repr(exc), flush=True)
+
+
+if __name__ == "__main__":
+    main()

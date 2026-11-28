@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/facebookresearch/ContactOpt",
+  "source": "contactopt/diffcontact.py",
+  "source_sha256": "1b8e2fac04aa2caa683c6cba3f9a77035ab8ce3f3d41ab392079dd415c08ec95",
+  "adaptation": "Extract four official math functions; replace K=1 PyTorch3D KNN with torch.cdist; remove unrelated MANO/image imports. Not the complete ContactOpt network/optimizer."
+}
