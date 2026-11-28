@@ -1,0 +1,821 @@
+{
+  "task": {
+    "key": "open_the_microwave_right_arm",
+    "cat": "关节机构操作",
+    "frames": 268,
+    "episode": "episode_000001",
+    "name": "开微波炉门 · 右手",
+    "recorded_view": "tasks",
+    "source": "680600a393662a46155cd0f8510a741dba6cb6c9d721be723bb75ab37f5faa47",
+    "events": [
+      {
+        "side": "R",
+        "object": "source_contact",
+        "start": 69,
+        "end_exclusive": 268
+      }
+    ],
+    "inputs": {
+      "tasks": [
+        "680600a393662a46155cd0f8510a741dba6cb6c9d721be723bb75ab37f5faa47",
+        "aac34be23ad27b289627fc57c8fad56c0db2e37e64c52b7d90b66264b370ef77",
+        "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+        "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b"
+      ],
+      "front": [
+        "680600a393662a46155cd0f8510a741dba6cb6c9d721be723bb75ab37f5faa47",
+        "104980cfbda1cc973c8f1424e2889b4fb81846edf16b27ab3088dd23684e0731",
+        "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+        "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b"
+      ]
+    }
+  },
+  "motion_sha256": "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+  "views": {
+    "tasks": {
+      "input": {
+        "key": "open_the_microwave_right_arm",
+        "category": "articulation_tasks",
+        "frames": 268,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/open_the_microwave_right_arm/worker.npz",
+        "worker_sha256": "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm/replay.usdc",
+        "layout": null,
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm",
+        "robot": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028/images.rgb.head/demo.mp4",
+        "video": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "nb_frames": "268"
+        },
+        "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028",
+        "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+        "convention": "published OpenCV camera to robot to environment",
+        "crosscheck": {
+          "max_translation_m": 3.3340022944082846e-08,
+          "max_axis_error": 1.0621167146479538e-07
+        },
+        "K": [
+          323.3450012207031,
+          323.3450012207031,
+          319.54998779296875,
+          182.17999267578125
+        ],
+        "first_camera_to_world_cv": [
+          [
+            0.9983332901786879,
+            0.024260985794430846,
+            -0.052364551838794446,
+            0.03856700100004673
+          ],
+          [
+            0.05265887719705236,
+            -0.7542191451094584,
+            0.6545078485417137,
+            -0.4699430763721467
+          ],
+          [
+            -0.023615341906081493,
+            -0.6561744323871813,
+            -0.7542396369245112,
+            1.2070268690586088
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 0.00486343924611971,
+        "ego_mesh": "right_sleeve",
+        "sleeve_start": 0.4,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "open_the_microwave_right_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": "right_sleeve",
+        "sleeve_start": 0.4,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+          "aac34be23ad27b289627fc57c8fad56c0db2e37e64c52b7d90b66264b370ef77",
+          "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+          "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b"
+        ],
+        "output_sha256": "a17f02485bf1d3a9cd9bb13c309c1f86f9fe4d6532d9808a776057d50bbfdc60",
+        "frames": 268,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 7.78381346933088e-07,
+        "scene_tracks": 2,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/open_the_microwave_right_arm/tasks/pair.mp4"
+    },
+    "front": {
+      "input": {
+        "key": "open_the_microwave_right_arm",
+        "category": "articulation_tasks",
+        "frames": 268,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/open_the_microwave_right_arm/worker.npz",
+        "worker_sha256": "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm/replay.usdc",
+        "layout": null,
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm",
+        "robot": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028/images.rgb.head/demo.mp4",
+        "video": {
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "15/1",
+          "nb_frames": "268"
+        },
+        "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028",
+        "camera_source": "Fixed level camera normal to measured tabletop edge",
+        "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+        "crosscheck": {},
+        "K": [
+          523.8612862529453,
+          523.8612862529453,
+          311.21657094670985,
+          -123.0
+        ],
+        "first_camera_to_world_cv": [
+          [
+            -0.9999999919292293,
+            -0.0,
+            -0.0001270493663149297,
+            0.18507909258522917
+          ],
+          [
+            0.00012704936631492973,
+            -0.0,
+            -0.9999999919292292,
+            2.1589951190183805
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            2.480211748051004
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 0.0,
+        "view": "front",
+        "full_body": true,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "open_the_microwave_right_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+          "104980cfbda1cc973c8f1424e2889b4fb81846edf16b27ab3088dd23684e0731",
+          "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+          "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b"
+        ],
+        "output_sha256": "3d2ed89e2616ffdc538d2a122594bc3287e9da1401ab25878664bae8e7e9fa68",
+        "frames": 268,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 7.78381346933088e-07,
+        "scene_tracks": 2,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/open_the_microwave_right_arm/front/pair.mp4"
+    }
+  },
+  "video": {
+    "key": "open_the_microwave_right_arm",
+    "frames": 268,
+    "sources": [
+      "hstack-640x360-30p-crf16-v1",
+      "a17f02485bf1d3a9cd9bb13c309c1f86f9fe4d6532d9808a776057d50bbfdc60",
+      "3d2ed89e2616ffdc538d2a122594bc3287e9da1401ab25878664bae8e7e9fa68"
+    ],
+    "sha256": "1421ab1daaf3f904df681254f0c7633dd781dae1ba03fe8d2e1199f84e468904",
+    "episode": "episode_000001"
+  },
+  "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/videos/open_the_microwave_right_arm.mp4",
+  "analysis": {
+    "key": "open_the_microwave_right_arm",
+    "source": "680600a393662a46155cd0f8510a741dba6cb6c9d721be723bb75ab37f5faa47",
+    "worker_sha256": "bf5a049cf9ef57fab62362a61f8e51a77dfdb7ebe69757be76c61c8c4b03062e",
+    "stance_shift_m": [
+      0.0,
+      0.0,
+      0.06
+    ],
+    "limits": {
+      "wrist_flex": [
+        -30,
+        30
+      ],
+      "wrist_dev": [
+        -15,
+        15
+      ],
+      "elbow": [
+        30,
+        130
+      ],
+      "forearm": [
+        -50,
+        50
+      ],
+      "MCP_max": [
+        68,
+        80,
+        84,
+        91
+      ],
+      "PIP": [
+        0,
+        85
+      ],
+      "DIP": [
+        0,
+        65
+      ]
+    },
+    "before": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": 0.0,
+            "max": 0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": 0.0,
+            "max": 0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 5.87,
+            "max": 5.87,
+            "frames": 268,
+            "worst": 0
+          },
+          "前臂旋转": {
+            "min": -0.46,
+            "max": -0.46,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 0.58,
+            "p99": 0.55,
+            "worst": 47,
+            "frames": 0
+          }
+        },
+        "bad": 268,
+        "cross": 0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -2.47,
+            "max": 15.47,
+            "frames": 0,
+            "worst": 69
+          },
+          "腕侧偏": {
+            "min": -47.5,
+            "max": 10.66,
+            "frames": 74,
+            "worst": 262
+          },
+          "肘屈曲": {
+            "min": 48.45,
+            "max": 79.78,
+            "frames": 0,
+            "worst": 120
+          },
+          "前臂旋转": {
+            "min": -43.19,
+            "max": -33.4,
+            "frames": 0,
+            "worst": 20
+          },
+          "食指掌指": {
+            "min": 5.64,
+            "max": 15.82,
+            "frames": 0,
+            "worst": 53
+          },
+          "食指近指间": {
+            "min": 35.84,
+            "max": 52.57,
+            "frames": 0,
+            "worst": 129
+          },
+          "食指远指间": {
+            "min": 32.85,
+            "max": 41.42,
+            "frames": 0,
+            "worst": 263
+          },
+          "中指掌指": {
+            "min": -0.24,
+            "max": 32.02,
+            "frames": 1,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 38.78,
+            "max": 73.89,
+            "frames": 0,
+            "worst": 59
+          },
+          "中指远指间": {
+            "min": 23.53,
+            "max": 45.85,
+            "frames": 0,
+            "worst": 220
+          },
+          "无指掌指": {
+            "min": 71.54,
+            "max": 92.99,
+            "frames": 241,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 32.36,
+            "max": 64.8,
+            "frames": 0,
+            "worst": 172
+          },
+          "无指远指间": {
+            "min": 3.71,
+            "max": 32.5,
+            "frames": 0,
+            "worst": 34
+          },
+          "小指掌指": {
+            "min": 27.7,
+            "max": 38.1,
+            "frames": 0,
+            "worst": 43
+          },
+          "小指近指间": {
+            "min": 51.68,
+            "max": 66.88,
+            "frames": 0,
+            "worst": 119
+          },
+          "小指远指间": {
+            "min": 15.14,
+            "max": 63.44,
+            "frames": 0,
+            "worst": 185
+          },
+          "肘横移": {
+            "max": 6.25,
+            "p99": 6.06,
+            "worst": 47,
+            "frames": 0
+          }
+        },
+        "bad": 241,
+        "cross": 0
+      }
+    },
+    "after": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": 14.2,
+            "max": 14.2,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": -7.2,
+            "max": -7.2,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 30.3,
+            "max": 30.3,
+            "frames": 0,
+            "worst": 0
+          },
+          "前臂旋转": {
+            "min": -48.61,
+            "max": -48.61,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 0.84,
+            "p99": 0.8,
+            "worst": 47,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "cross": 0,
+        "peak_steps": {
+          "L_Upperarm": 0.0,
+          "L_Forearm": 0.0,
+          "L_Hand": 0.0,
+          "L_Thumb1": 0.0,
+          "L_Thumb2": 0.0,
+          "L_Thumb3": 0.0,
+          "L_Index1": 0.0,
+          "L_Index2": 0.0,
+          "L_Index3": 0.0,
+          "L_Mid1": 0.0,
+          "L_Mid2": 0.0,
+          "L_Mid3": 0.0,
+          "L_Ring1": 0.0,
+          "L_Ring2": 0.0,
+          "L_Ring3": 0.0,
+          "L_Pinky1": 0.0,
+          "L_Pinky2": 0.0,
+          "L_Pinky3": 0.0
+        },
+        "wrist_speed_peak_mm_frame": 0.0,
+        "wrist_accel_peak_mm_frame2": 0.0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -18.32,
+            "max": 7.91,
+            "frames": 0,
+            "worst": 31
+          },
+          "腕侧偏": {
+            "min": -14.8,
+            "max": 13.63,
+            "frames": 0,
+            "worst": 247
+          },
+          "肘屈曲": {
+            "min": 32.52,
+            "max": 67.79,
+            "frames": 0,
+            "worst": 175
+          },
+          "前臂旋转": {
+            "min": -49.8,
+            "max": -43.74,
+            "frames": 0,
+            "worst": 265
+          },
+          "食指掌指": {
+            "min": 5.9,
+            "max": 15.82,
+            "frames": 0,
+            "worst": 53
+          },
+          "食指近指间": {
+            "min": 35.87,
+            "max": 52.57,
+            "frames": 0,
+            "worst": 218
+          },
+          "食指远指间": {
+            "min": 32.94,
+            "max": 41.42,
+            "frames": 0,
+            "worst": 74
+          },
+          "中指掌指": {
+            "min": -0.0,
+            "max": 31.67,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 38.83,
+            "max": 73.77,
+            "frames": 0,
+            "worst": 59
+          },
+          "中指远指间": {
+            "min": 23.58,
+            "max": 45.85,
+            "frames": 0,
+            "worst": 79
+          },
+          "无指掌指": {
+            "min": 71.74,
+            "max": 84.0,
+            "frames": 0,
+            "worst": 15
+          },
+          "无指近指间": {
+            "min": 32.53,
+            "max": 64.8,
+            "frames": 0,
+            "worst": 119
+          },
+          "无指远指间": {
+            "min": 3.76,
+            "max": 32.5,
+            "frames": 0,
+            "worst": 34
+          },
+          "小指掌指": {
+            "min": 27.91,
+            "max": 38.1,
+            "frames": 0,
+            "worst": 43
+          },
+          "小指近指间": {
+            "min": 51.68,
+            "max": 66.88,
+            "frames": 0,
+            "worst": 86
+          },
+          "小指远指间": {
+            "min": 15.14,
+            "max": 63.44,
+            "frames": 0,
+            "worst": 95
+          },
+          "肘横移": {
+            "max": 6.21,
+            "p99": 5.88,
+            "worst": 45,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "cross": 0,
+        "peak_steps": {
+          "R_Upperarm": 2.39,
+          "R_Forearm": 2.16,
+          "R_Hand": 1.45,
+          "R_Thumb1": 2.74,
+          "R_Thumb2": 0.44,
+          "R_Thumb3": 0.66,
+          "R_Index1": 1.18,
+          "R_Index2": 1.42,
+          "R_Index3": 0.79,
+          "R_Mid1": 2.25,
+          "R_Mid2": 2.63,
+          "R_Mid3": 1.06,
+          "R_Ring1": 5.91,
+          "R_Ring2": 2.1,
+          "R_Ring3": 2.01,
+          "R_Pinky1": 0.9,
+          "R_Pinky2": 1.24,
+          "R_Pinky3": 2.93
+        },
+        "wrist_speed_peak_mm_frame": 12.63,
+        "wrist_accel_peak_mm_frame2": 1.52
+      }
+    },
+    "contacts": [
+      {
+        "event": 0,
+        "side": "R",
+        "start": 69,
+        "end": 268,
+        "object": "source_contact",
+        "replay_pad_drift_p95_mm": 6.84,
+        "contact_fraction": 1.0,
+        "worst_frame": 223,
+        "distance_p95_mm": 0.52,
+        "hand_depth_max_mm": 0.92,
+        "depth_worst_frame": 69
+      }
+    ],
+    "refinement": "source-constrained",
+    "temporal_solve": false
+  },
+  "external_inputs": [
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm/replay.usdc",
+      "expected_sha256": "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028/images.rgb.head/demo.mp4",
+      "expected_sha256": "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "camera_source",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm/replay.usdc",
+      "expected_sha256": "8a3c2093626e332e5351156e0c81173d36b23ea3b0de5e801f0cb87cfa298e9c",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028/images.rgb.head/demo.mp4",
+      "expected_sha256": "46f688c67e6256bf907b020abbabca3fa6c17c504d370f868ea43e3cbec71e2b",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/split_aloha/articulation_tasks/open_the_microwave_right_arm/episode_000001.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/split_aloha/Open_v_with_right_arm_0718_v2/microwave/0000028",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    }
+  ],
+  "scope": "Local render receipts match motion/cameras/videos; remote assets not checked"
+}

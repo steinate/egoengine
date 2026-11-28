@@ -48,8 +48,11 @@ Git 保存源码、小配置、清单；授权人物模型、大数组和视频�
 
 冻结目录与逐项清单以
 `provenance/releases/2026-11-28-local-review/manifest.json` 为准。
-Downloads 的 HTML 在本次 shell 中返回 `Operation not permitted`，因此不能断言
-本机缓存就是当前 HTML 的全部最新嵌入内容。原网页未改动。
+Downloads 目录枚举曾返回 `Operation not permitted`，但已知路径的 HTML 文件可以读取。
+进一步核对了原网页中 90 项嵌入的视频、IK ZIP、人体动作、相机和固定渲染源码：
+与冻结缓存全部一致。完整 IK ZIP 已逐项原样保存到快照的 `published-bundles/`；
+其中精确使用的源码另按 SHA256 存入 Git 的 `published-code/`，完整配置存入
+`published-configs/`。原网页未改动。
 服务器连接在 SSH 握手前关闭；场景及 8 项液体缓存还需恢复连接后检查。
 这些状态保存在清单，不会以成功标记掩盖。
 
@@ -64,6 +67,12 @@ python3 migration/freeze_review.py freeze \
 
 python3 migration/freeze_review.py verify \
   --snapshot /Users/steinate/Documents/Codex/artifacts/reproducibility/2026-11-28-a1-review
+
+# 核对网页真正嵌入的版本，保存原样 ZIP 与其源码（不复制视频）：
+python3 migration/freeze_review.py capture-page \
+  --snapshot /Users/steinate/Documents/Codex/artifacts/reproducibility/2026-11-28-a1-review \
+  --evidence provenance/releases/2026-11-28-local-review \
+  --page /Users/steinate/Downloads/InternData-A1-90项关节限位-独立复核.html
 ```
 
 快照不会重新执行 IK，因而不会把实验的新解偷偷替换到已有视频。
@@ -84,7 +93,9 @@ python3 migration/freeze_review.py check-runtime \
 `exists_unpinned` 仅表示存在，不代表其内容已锁定。还必须在 USD 环境递归检查外部引用、
 纹理、场景 motion/fit、布料源文件与液体缓存，并锁定环境和所有实际加载模块。
 
-网页原有的“下载本任务 IK 配置”提供单任务重放包；其中的 `replay.py` 接受：
+网页原有的“下载本任务 IK 配置”提供单任务重放包，本次原样保存的 ZIP 与网页嵌入内容相同。
+恢复时解压快照中的 `published-bundles/<task>.zip` 到新目录；使用包内的固定源码，
+不要用正在调试的最新 solver 覆盖。包内 `replay.py` 接受：
 
 ```bash
 python3 /path/to/extracted-task/replay.py \
@@ -94,7 +105,7 @@ python3 /path/to/extracted-task/replay.py \
 ```
 
 该旧入口的 check-only 并未穷尽所有间接依赖，不能单独作为可迁移验收。
-新的冻结快照用于保护动作与机位，不冒充一个已包含所有外部资产的安装包。
+新的冻结快照用于保护动作、机位及已发布版本的渲染代码，不包含所有外部资产。
 复渲染应写入新目录，先检查接触阶段和收尾帧，再验证完整帧数、时间轴、相机及物体轨迹。
 跨 GPU/驱动可能有像素和编码差异，因此保留原文件 SHA256 用于鉴别，不要求重渲染 MP4 位级相同。
 

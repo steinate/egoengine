@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-28",
+  "source_commit": "b2ac4aa33d1f3415e7e5f92e66b427d60767de49",
+  "source_syntax_python": "3.12",
+  "source_python_files_parsed": 1464,
+  "syntax_failures": 0,
+  "snapshot_files": 1679,
+  "snapshot_bytes": 102072379,
+  "tasks": 90,
+  "source_frames": 45445,
+  "matched_pair_videos": 180,
+  "matched_triplet_videos": 90,
+  "published_bundle_count": 90,
+  "published_source_blobs": 81,
+  "gallery_sha256": "ff75a14375ba7f8ad519757088d1e3da5bea74874b62100553231f95e39639de",
+  "integrity_tests_passed": 3,
+  "new_gpu_render_performed": false,
+  "remote_state": "UTM SSH works; server SSH closes before protocol identification; direct connection times out",
+  "scope": "File identity/provenance audit only; not a new visual or physical acceptance test",
+  "notes": [
+    "Original scripts are preserved without mass reformatting to avoid invalidating prior source hashes.",
+    "Known upstream/legacy whitespace warnings retained; no syntax errors with Python 3.12.",
+    "No models, datasets or large media downloaded; no video or motion changed."
+  ]
+}

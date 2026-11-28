@@ -1,0 +1,831 @@
+{
+  "task": {
+    "key": "watering_plants_right_arm",
+    "cat": "基础操作",
+    "frames": 833,
+    "episode": "episode_000003",
+    "name": "给植物浇水 · 右手",
+    "recorded_view": "tasks",
+    "source": "fc0a571467d6accf258e22277cfa96aa465adffa72c2ea3e0077dc4b2ab85d4b",
+    "events": [
+      {
+        "side": "R",
+        "object": "watering_can",
+        "begin": 159,
+        "end": 827,
+        "source_onset": 164,
+        "local_contact": [
+          0.08708529174327845,
+          0.01335450634360312,
+          -0.010555244982242577
+        ]
+      }
+    ],
+    "inputs": {
+      "tasks": [
+        "fc0a571467d6accf258e22277cfa96aa465adffa72c2ea3e0077dc4b2ab85d4b",
+        "f539414496d975894d5a6d69675da50e58978cc2ba05aeba5cd30c45aaf65bf9",
+        "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+        "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d"
+      ],
+      "front": [
+        "fc0a571467d6accf258e22277cfa96aa465adffa72c2ea3e0077dc4b2ab85d4b",
+        "88103e6b4e3a26df51c4faceec27ded1d33f84e6a152a59d9fba780ec60c8a96",
+        "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+        "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d"
+      ]
+    }
+  },
+  "motion_sha256": "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+  "views": {
+    "tasks": {
+      "input": {
+        "key": "watering_plants_right_arm",
+        "category": "basic_tasks",
+        "frames": 833,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/release/watering_plants_right_arm/worker.npz",
+        "worker_sha256": "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+        "layout": null,
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+        "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "833"
+        },
+        "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+        "camera_source": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001/lmdb",
+        "convention": "generation camera2env_pose in USD axes, named head index from lmdb/info.json",
+        "crosscheck": {},
+        "K": [
+          323.3450127395618,
+          323.3450127395618,
+          319.55,
+          182.18
+        ],
+        "first_camera_to_world_cv": [
+          [
+            0.9995591534339512,
+            0.027342119636176162,
+            -0.01157183132456852,
+            -0.016486074031089273
+          ],
+          [
+            0.028069985976362552,
+            -0.7432972358446491,
+            0.6683721232015822,
+            -0.29524421814998963
+          ],
+          [
+            0.009673400316850472,
+            -0.6684022947892275,
+            -0.7437370487254247,
+            1.248515730071528
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 4.591652966202063e-06,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "fluid_surface_sha256": "40e5e0188384370fa819994bca28b6bf99745336aa3f2df91d1192a5b90a0d0b",
+        "key": "watering_plants_right_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+          "f539414496d975894d5a6d69675da50e58978cc2ba05aeba5cd30c45aaf65bf9",
+          "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+          "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d"
+        ],
+        "output_sha256": "716defd00a456d731a533fa24ca3972922d093829bdb0b919db5f9d65aa487c6",
+        "frames": 833,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 9.691162112801521e-07,
+        "scene_tracks": 2,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/watering_plants_right_arm/tasks/pair.mp4"
+    },
+    "front": {
+      "input": {
+        "key": "watering_plants_right_arm",
+        "category": "basic_tasks",
+        "frames": 833,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/release/watering_plants_right_arm/worker.npz",
+        "worker_sha256": "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+        "layout": null,
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+        "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "833"
+        },
+        "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+        "camera_source": "Fixed level camera normal to measured tabletop edge",
+        "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+        "crosscheck": {},
+        "K": [
+          749.4735193190783,
+          749.4735193190783,
+          376.94490116180936,
+          71.98942779352926
+        ],
+        "first_camera_to_world_cv": [
+          [
+            -0.00012704937411060017,
+            -0.0,
+            0.9999999919292283,
+            -2.1395547362993383
+          ],
+          [
+            -0.9999999919292283,
+            -0.0,
+            -0.00012704937411060017,
+            -0.15346594669104208
+          ],
+          [
+            0.0,
+            -1.0,
+            -0.0,
+            1.4301247787475586
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 0.0,
+        "view": "front",
+        "full_body": true,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "fluid_surface_sha256": "40e5e0188384370fa819994bca28b6bf99745336aa3f2df91d1192a5b90a0d0b",
+        "key": "watering_plants_right_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+          "88103e6b4e3a26df51c4faceec27ded1d33f84e6a152a59d9fba780ec60c8a96",
+          "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+          "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d"
+        ],
+        "output_sha256": "a0344a707ab7d30275f26cd0451757dc4ebd1c22d2d24bfc9f8fbaef36c6f97a",
+        "frames": 833,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 9.691162112801521e-07,
+        "scene_tracks": 2,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/watering_plants_right_arm/front/pair.mp4"
+    }
+  },
+  "video": {
+    "key": "watering_plants_right_arm",
+    "frames": 833,
+    "sources": [
+      "hstack-640x360-30p-crf16-v1",
+      "716defd00a456d731a533fa24ca3972922d093829bdb0b919db5f9d65aa487c6",
+      "a0344a707ab7d30275f26cd0451757dc4ebd1c22d2d24bfc9f8fbaef36c6f97a"
+    ],
+    "sha256": "2ee0a86de6fc942c88f9fcac05a834d44cdecc372fa8d749b6bf754072ce40bd",
+    "episode": "episode_000003"
+  },
+  "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/videos/watering_plants_right_arm.mp4",
+  "analysis": {
+    "key": "watering_plants_right_arm",
+    "source": "fc0a571467d6accf258e22277cfa96aa465adffa72c2ea3e0077dc4b2ab85d4b",
+    "worker_sha256": "2dfd9924acde3bfa07057d20ac53c81b59d032cfd203146c55084079f9c4af2d",
+    "stance_shift_m": [
+      0.0,
+      0.06,
+      0.0
+    ],
+    "limits": {
+      "wrist_flex": [
+        -30,
+        30
+      ],
+      "wrist_dev": [
+        -15,
+        15
+      ],
+      "elbow": [
+        30,
+        130
+      ],
+      "forearm": [
+        -50,
+        50
+      ],
+      "MCP_max": [
+        68,
+        80,
+        84,
+        91
+      ],
+      "PIP": [
+        0,
+        85
+      ],
+      "DIP": [
+        0,
+        65
+      ]
+    },
+    "before": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": 0.0,
+            "max": 0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": 0.0,
+            "max": 0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 5.38,
+            "max": 5.38,
+            "frames": 833,
+            "worst": 0
+          },
+          "前臂旋转": {
+            "min": -0.45,
+            "max": -0.45,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 2.46,
+            "p99": 1.96,
+            "worst": 529,
+            "frames": 0
+          }
+        },
+        "bad": 833,
+        "cross": 0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -37.53,
+            "max": 43.46,
+            "frames": 351,
+            "worst": 832
+          },
+          "腕侧偏": {
+            "min": -43.02,
+            "max": 39.9,
+            "frames": 374,
+            "worst": 532
+          },
+          "肘屈曲": {
+            "min": 29.95,
+            "max": 125.4,
+            "frames": 0,
+            "worst": 832
+          },
+          "前臂旋转": {
+            "min": -80.99,
+            "max": 81.02,
+            "frames": 449,
+            "worst": 367
+          },
+          "食指掌指": {
+            "min": -4.0,
+            "max": 94.0,
+            "frames": 439,
+            "worst": 673
+          },
+          "食指近指间": {
+            "min": 21.14,
+            "max": 100.0,
+            "frames": 273,
+            "worst": 260
+          },
+          "食指远指间": {
+            "min": 12.27,
+            "max": 66.76,
+            "frames": 10,
+            "worst": 242
+          },
+          "中指掌指": {
+            "min": -4.0,
+            "max": 94.0,
+            "frames": 290,
+            "worst": 691
+          },
+          "中指近指间": {
+            "min": 10.74,
+            "max": 100.0,
+            "frames": 364,
+            "worst": 255
+          },
+          "中指远指间": {
+            "min": 6.98,
+            "max": 66.51,
+            "frames": 20,
+            "worst": 613
+          },
+          "无指掌指": {
+            "min": -4.0,
+            "max": 93.84,
+            "frames": 53,
+            "worst": 202
+          },
+          "无指近指间": {
+            "min": 6.35,
+            "max": 100.0,
+            "frames": 546,
+            "worst": 551
+          },
+          "无指远指间": {
+            "min": 4.13,
+            "max": 67.16,
+            "frames": 23,
+            "worst": 457
+          },
+          "小指掌指": {
+            "min": -4.0,
+            "max": 94.0,
+            "frames": 212,
+            "worst": 60
+          },
+          "小指近指间": {
+            "min": -3.0,
+            "max": 100.0,
+            "frames": 413,
+            "worst": 273
+          },
+          "小指远指间": {
+            "min": -1.95,
+            "max": 66.32,
+            "frames": 62,
+            "worst": 375
+          },
+          "肘横移": {
+            "max": 14.68,
+            "p99": 12.57,
+            "worst": 349,
+            "frames": 101
+          }
+        },
+        "bad": 825,
+        "cross": 833
+      }
+    },
+    "after": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": -9.72,
+            "max": -9.72,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": -13.44,
+            "max": -13.44,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 30.3,
+            "max": 30.3,
+            "frames": 0,
+            "worst": 0
+          },
+          "前臂旋转": {
+            "min": 49.8,
+            "max": 49.8,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 1.67,
+            "p99": 1.24,
+            "worst": 529,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "wrist_speed_peak_mm_frame": 22.5,
+        "wrist_accel_peak_mm_frame2": 5.18,
+        "cross": 0,
+        "peak_steps": {
+          "L_Upperarm": 0.0,
+          "L_Forearm": 0.0,
+          "L_Hand": 0.0,
+          "L_Thumb1": 0.0,
+          "L_Thumb2": 0.0,
+          "L_Thumb3": 0.0,
+          "L_Index1": 0.0,
+          "L_Index2": 0.0,
+          "L_Index3": 0.0,
+          "L_Mid1": 0.0,
+          "L_Mid2": 0.0,
+          "L_Mid3": 0.0,
+          "L_Ring1": 0.0,
+          "L_Ring2": 0.0,
+          "L_Ring3": 0.0,
+          "L_Pinky1": 0.0,
+          "L_Pinky2": 0.0,
+          "L_Pinky3": 0.0
+        }
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -29.8,
+            "max": 29.8,
+            "frames": 0,
+            "worst": 189
+          },
+          "腕侧偏": {
+            "min": -14.8,
+            "max": 14.71,
+            "frames": 0,
+            "worst": 398
+          },
+          "肘屈曲": {
+            "min": 38.16,
+            "max": 122.36,
+            "frames": 0,
+            "worst": 211
+          },
+          "前臂旋转": {
+            "min": -49.24,
+            "max": 49.74,
+            "frames": 0,
+            "worst": 752
+          },
+          "食指掌指": {
+            "min": 10.25,
+            "max": 52.03,
+            "frames": 0,
+            "worst": 718
+          },
+          "食指近指间": {
+            "min": 22.3,
+            "max": 58.49,
+            "frames": 0,
+            "worst": 658
+          },
+          "食指远指间": {
+            "min": 7.12,
+            "max": 41.4,
+            "frames": 0,
+            "worst": 670
+          },
+          "中指掌指": {
+            "min": 5.56,
+            "max": 50.16,
+            "frames": 0,
+            "worst": 380
+          },
+          "中指近指间": {
+            "min": 15.26,
+            "max": 61.03,
+            "frames": 0,
+            "worst": 90
+          },
+          "中指远指间": {
+            "min": 8.93,
+            "max": 45.23,
+            "frames": 0,
+            "worst": 819
+          },
+          "无指掌指": {
+            "min": 7.88,
+            "max": 49.88,
+            "frames": 0,
+            "worst": 44
+          },
+          "无指近指间": {
+            "min": 8.1,
+            "max": 55.0,
+            "frames": 0,
+            "worst": 86
+          },
+          "无指远指间": {
+            "min": 5.24,
+            "max": 38.0,
+            "frames": 0,
+            "worst": 86
+          },
+          "小指掌指": {
+            "min": 0.0,
+            "max": 48.77,
+            "frames": 0,
+            "worst": 69
+          },
+          "小指近指间": {
+            "min": 1.97,
+            "max": 55.0,
+            "frames": 0,
+            "worst": 85
+          },
+          "小指远指间": {
+            "min": 1.27,
+            "max": 38.0,
+            "frames": 0,
+            "worst": 85
+          },
+          "肘横移": {
+            "max": 6.7,
+            "p99": 5.87,
+            "worst": 216,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "wrist_speed_peak_mm_frame": 25.18,
+        "wrist_accel_peak_mm_frame2": 5.92,
+        "cross": 0,
+        "peak_steps": {
+          "R_Upperarm": 4.14,
+          "R_Forearm": 5.7,
+          "R_Hand": 3.68,
+          "R_Thumb1": 3.1,
+          "R_Thumb2": 2.47,
+          "R_Thumb3": 2.95,
+          "R_Index1": 3.36,
+          "R_Index2": 3.03,
+          "R_Index3": 3.87,
+          "R_Mid1": 3.04,
+          "R_Mid2": 3.34,
+          "R_Mid3": 2.96,
+          "R_Ring1": 2.75,
+          "R_Ring2": 2.13,
+          "R_Ring3": 1.74,
+          "R_Pinky1": 2.64,
+          "R_Pinky2": 2.01,
+          "R_Pinky3": 1.78
+        }
+      }
+    },
+    "contacts": [
+      {
+        "event": 0,
+        "side": "R",
+        "start": 159,
+        "end": 827,
+        "object": "watering_can",
+        "replay_pad_drift_p95_mm": 74.38,
+        "contact_fraction": 0.9117,
+        "worst_frame": 222,
+        "distance_p95_mm": 4.59,
+        "hand_depth_max_mm": 1.77,
+        "depth_worst_frame": 194
+      }
+    ],
+    "refinement": "contact-stance-0.7",
+    "temporal_solve": true,
+    "sequence_contact_parent": "2a021e203fb9fa44431ac1b05898c7e101787f9e2d2675e17c98e01e4121fb73"
+  },
+  "external_inputs": [
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+      "expected_sha256": "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+      "expected_sha256": "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "camera_source",
+      "path": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001/lmdb",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+      "expected_sha256": "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+      "expected_sha256": "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "liquid_surface",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/watering_plants_right_arm/liquid/surface.npz",
+      "expected_sha256": "40e5e0188384370fa819994bca28b6bf99745336aa3f2df91d1192a5b90a0d0b",
+      "status": "requires_runtime_check"
+    }
+  ],
+  "scope": "Local render receipts match motion/cameras/videos; remote assets not checked"
+}

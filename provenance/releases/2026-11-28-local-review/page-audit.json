@@ -1,0 +1,386 @@
+{
+  "page_sha256": "ff75a14375ba7f8ad519757088d1e3da5bea74874b62100553231f95e39639de",
+  "tasks": 90,
+  "embedded": {
+    "pick_the_package_on_conveyor": {
+      "v": "5794f75dc9bf80069cd9c4c626862e19a6bb89ffdebf45464f5430018e845499",
+      "cfg": "006cecfb1bc6b800453cdb76ddf7acfc5b6ff1dd22037354280b36e2759f2659"
+    },
+    "pour_Baijiu_right_arm": {
+      "v": "6541dac44cb49431b5897c3bad800038afb005ad9b422bb061ddc3ffe33117ae",
+      "cfg": "5d3fce3635ba25657db3bc546c930e60d829f137256499caef22afd660b711cd"
+    },
+    "pour_Baijiu_left_arm": {
+      "v": "86c5fef9fdd80a970a8cab5444ac81e2638a3a3a7c2793a5663a4505a87abfb1",
+      "cfg": "4ec2605a6f56e67d12a16163aedb1db98b5450d30698d085225ef0d171931652"
+    },
+    "pour_redwine_right_arm": {
+      "v": "ebb8654613b118cd3c7b327209988c87bcb2daa3e01a6a34ce6e5e5e7e52c471",
+      "cfg": "b839efdefd7d8801e1de2bec087871456f9e91873a49421f74cde4064157ab43"
+    },
+    "pour_redwine_left_arm": {
+      "v": "66259aee12c340c7d9358aba750c8bf94e623fa81a8c8893aeb81586d92fc0ea",
+      "cfg": "16655d431381cec58784da8af87832485fa89c80d5f49669cd7883df612a647b"
+    },
+    "recovery_pick_objects_right_arm": {
+      "v": "da173da9d74bbf90210e0d7d89394ce67705a60649c8beffd1901240c367bfc2",
+      "cfg": "884fbc0b69111a11ef3e2b805efdd1722594a2710303aa9221ddd01a5613fdfb"
+    },
+    "recovery_pick_objects_left_arm": {
+      "v": "9ea88ee03524193e98bc00f286884d51d2c7c3350d87ec8ba747a362ba932047",
+      "cfg": "8e268181c59465e63b27c1074de9f446f3f5fd55b23f6921c7616d0b61c7ca9d"
+    },
+    "hang_the_cup_on_rack_right_arm": {
+      "v": "d281a11a1b672f8ba5da2d4f893031da9edb190b564a8dda4209f94f54abe6f9",
+      "cfg": "1ebd26af8526f28a2bbb76b1fcb9a6b4fff8930fdf6626d8ea40a07b297d17d0"
+    },
+    "hang_the_cup_on_rack_left_arm": {
+      "v": "155d3a72e7615b19946296d68b1423d0512c47c823b654cb67f0bd9222b8f7fa",
+      "cfg": "a5d7f3095225be653030e4f26ace7f8487afcffc7af87aadc0e5aa202c43b5c7"
+    },
+    "insert_the_flower_in_vase_right_arm": {
+      "v": "a36bfb791429c62eb09fd6f655355be016df86ce934c8c8db2c0ed34cf534231",
+      "cfg": "655ed9cb3bf0fbb496bee47e032ce6e529e38daac4c5ad404b4eb1f082980ceb"
+    },
+    "insert_the_flower_in_vase_left_arm": {
+      "v": "4aba101f26cdd765530921b68e81b2397c66d1cf06b29b28f716a2e3fa116483",
+      "cfg": "05439ecfb3fd5d3b5b41b70c0feef0568b073f9a9a25fba9dfde1553ae93ecfe"
+    },
+    "insert_the_markpen_in_penholder_right_arm": {
+      "v": "aeccfa7f39adb6a3c0bf3c01e07ac027d7a3d1651bc13edecd844774fc720d07",
+      "cfg": "fa70b08a3bd64a29f9ae6d09993e8ad43fc81d12b47f7cba745591bf4afc7d02"
+    },
+    "insert_the_markpen_in_penholder_left_arm": {
+      "v": "c4f440ab8d70a65b7ce4cb4c3728235ef9eeb9cf776a490ec11b6f809332cccb",
+      "cfg": "4309f40cb99e0e554055217dde2e9662086b5f2766c7d98529eec2c7307a8290"
+    },
+    "pick_the_priced_item": {
+      "v": "78a3becf895d7e3df6bfd290b410b612feb78127073a0d119701d0cb39ae30f4",
+      "cfg": "6d0a14027b2a2ec15bbe72a0071502ccf6413cb4027a918c24e36fc7c970ba41",
+      "eye": "2aa1352aa482c7dc4b8fe14cdb54a34953d633c73720205daa36b16769dc9a7b"
+    },
+    "organize_the_glues_language": {
+      "v": "0ada800f10386f4d236f2b07ac8eb9b8452bb3660f26f37f263a5f9699427eeb",
+      "cfg": "887da3d7edf923e10dc757df3c85d47054718a9809592b446b3e83cab91062a7"
+    },
+    "organize_the_teaboxes_language": {
+      "v": "a5caf8c2f7be3cbefc9055fd4d51a105bc1619304426d4e05767a125e468de82",
+      "cfg": "2291de832b784eaa493789993505dc1b0f924600b003396344bd9886694f94fa"
+    },
+    "arrange_the_tableware": {
+      "v": "bc08187a93cb5281f0f2e98e86fa7b1e9abdfd920accad3e2098f62c3473e9dc",
+      "cfg": "1028b0504a3275c7341408a7949434965c73883fe121ead8c82b5b735f5cfb15"
+    },
+    "collect_the_shoes": {
+      "v": "67909281d42c3f212a2cb5ab30dc34ec63a691981f06a4ce5c9920e106ebeb5b",
+      "cfg": "8b719d7ca77f4c50b2e65c4e2962098b45fabc3b1a20af88ebd37ac2b8c38049",
+      "eye": "27affa9d527f81d4a2c1b6363ac4bc6a163341826b554c2cd16cec2f9ba1d501"
+    },
+    "store_the_toothbrushes_part1": {
+      "v": "8fd9d3970b804f2feea6aa2b319f9f49f0b9bc25441eb8375205763ffa9bd65d",
+      "cfg": "1ea1659e4d40d6fb7bde700e95e2cbd81df20bdce1df77674e1f290d9f02ee7c"
+    },
+    "store_the_toothbrushes_part2": {
+      "v": "4c6cee72939eac070e5974d0e17c00e51fb566985d4d458ea5c01ee84095fd31",
+      "cfg": "b334aac28f8aa23e4c41c9ede496c95fe2c834ba7e2c7752083181c92efc55f8"
+    },
+    "organize_the_colorful_cups": {
+      "v": "f71248f92489134deccaac435aa32812d28fa4ea2647693b8b79c948a62f6595",
+      "cfg": "8ed93202805dacb491433113d4f887097f2f91c12b16c9cedd926a41580006c5",
+      "eye": "6f50c174fe1dc1487785407aea2fda28cb9b59cf686c8362aea894a077191ce8"
+    },
+    "sort_the_tray_on_rack": {
+      "v": "1b5bf41a6da124bc58d1aaae58ae6f0c10ba0d51a9c5a4377f4879500e345f81",
+      "cfg": "cbdf1b7395927fb7336c9e1113ba37a8bb5924e23b27589ece28f767c6f6d4b8"
+    },
+    "sort_the_table_waste": {
+      "v": "127f3760e0ed42c86719b8e5ec17c704f143d1d5315158d648a0d8a3e83d21cf",
+      "cfg": "1fe56d9a35fe374d7af75492830bb28c772d01a2acda138c8ebe76edab254d51",
+      "eye": "3bb9838632c3640a6ca8ddcb825251db7e7ec3a6940dbffea77e301cb73aef88"
+    },
+    "organize_the_brushes": {
+      "v": "299050994e6f34443a340035c845adea6a1edc813dbcc9c72cc1c7cb0da1e371",
+      "cfg": "8a90a83b0bcad23f58abe1418c8042447d1c5487b0e066e1ef33bcb2e9b40db3",
+      "eye": "3dbd35fb74a09c70f41eafcbcceba18502e1d4e12ae1c59f7b11061f66df5b1b"
+    },
+    "organize_the_alarm_clocks": {
+      "v": "feef43d9358432ed48d29f06f46542aa198a5d2a9a20b813512d634b5d7ec640",
+      "cfg": "5f37b44d053fd7c6c670c06144fdcf837e27baf74318fe6eebfd3f55612ddc0c",
+      "eye": "e5814cf00ea3544fe7d7a5cd23735fd637fe1b2d27d38d56ec053b66184d4cda"
+    },
+    "watering_plants_right_arm": {
+      "v": "2ee0a86de6fc942c88f9fcac05a834d44cdecc372fa8d749b6bf754072ce40bd",
+      "cfg": "eb08515c594ad17feee54acda09d19e95ac1214a902b47031171ca758cb00ae0"
+    },
+    "watering_plants_left_arm": {
+      "v": "d582df9be3aa4498bd14ca89c7e4683bc2feddd96b8e38b78da668dd8e909401",
+      "cfg": "f2848b82debffe9c7d8cac74c20d6e8f180bb8a1e0c2b57a2e1e537b3448bb0c"
+    },
+    "flip_the_package_on_conveyor": {
+      "v": "d0da4f1a3d963b5f41c419b58816827e8e5be98031ce6ae1fa24fcbf2c180149",
+      "cfg": "8d76128f70b08677a139b596c622a9986a6d3fdcb45a31edd85fefe7a0c8638e"
+    },
+    "open_the_microwave_from_scratch": {
+      "v": "e3d74e66e112f7de665b8000e1bfe902eda21e67babbee76edc73b5f698073bd",
+      "cfg": "562a7e13c643f1f1267296d95a958ca1ea8f843a551931c035d0a7cb2c7c99ca"
+    },
+    "close_the_trashcan": {
+      "v": "ba09cd63683fe5a51a8fbe4e81c94ab5f223930f8f3b557e56d13ea44108fd87",
+      "cfg": "500faaa7d41319677b63a27122656688e63417645221377a33feb01c4dd07a2c",
+      "eye": "7248ed8dd0006c0b7ff01895ae988abbdbe50985f5f17143f8b960e00676158e"
+    },
+    "close_the_microwave_right_arm": {
+      "v": "16f255553edf88d6c54ea0d6e8a0ad2b9bd1c783e9e2aeb1afea4b0f36f71fb8",
+      "cfg": "3d61e1e938931d1fa67b8960b96bb0ae8b874ba8d0b2f77b56bdb4ef0c6e8ed1"
+    },
+    "close_the_microwave_right_arm_part1": {
+      "v": "0f90d61016ea4db9f4deccce0e2a3854dc8573065adc91c00fd6c772fb8513de",
+      "cfg": "391aadb67e58e46fa71bc3748475e82ca8700212ab82ed1688571f7549505bc8"
+    },
+    "close_the_microwave_right_arm_part2": {
+      "v": "d1d913490e7d53ad150c71efdc4e2e63c098fcd16a7548a513436b6d96bdfdc9",
+      "cfg": "4f4f66698c1578b4fa6ade0e7d54d997342ea562a52df69d34f2d7d062699475"
+    },
+    "close_the_microwave_left_arm": {
+      "v": "a1c2e11943e0990f1ea489e2a11581a65ac2ccd4fd08e45066dfd8e5c2bc374d",
+      "cfg": "c5e1225fb31d2e0b59b310fc647a52898c8c4cf5badcbf34b24a195c29741f14"
+    },
+    "close_the_microwave_left_arm_part1": {
+      "v": "5c19c9d9f9389baafa8cf913611553d9dafae3b52bd384bb4d0eefef7fea9756",
+      "cfg": "804551d30098f39473b5c6e898a08757e464b542d5f8909b4e68426189d442d9"
+    },
+    "close_the_microwave_left_arm_part2": {
+      "v": "876fb1120873b60aaf560fae95f2d107e170ab315425ffe927730e7dbba30763",
+      "cfg": "c3a412866a7e0a2ffe9cb96ad5d8faa33df315bfdedb7a6ba017a933aebe17f4"
+    },
+    "close_the_microwave_part1": {
+      "v": "030becd2155d9ba1c6ea7b4529b52443973c920fd888c9dbb253e4e36ef915fa",
+      "cfg": "222be9afa40f67652a62772b743987fc5c48a71ac5132c2a072f10179f95e2e9",
+      "eye": "30b0d2ffc8f042bc93c3d6be2474b201cdef729d5b58e407ff4eaac3e9bf986b"
+    },
+    "close_the_microwave_part2": {
+      "v": "635e79ec462459d8aa7f6aa7e0345f60195b87a0b9cb4247bcbe3a3ef0762907",
+      "cfg": "0cc9e9163fea0061c6584d8f687d1501cf881873392fa17cfbb14b52ae34e71d",
+      "eye": "be1847e27295a97b0f9a49b0e13242bd1acdf7c6f9e16afb9f907d47d5daff01"
+    },
+    "close_the_package": {
+      "v": "9584632610851a38f0c77da626e5b138c5c556609647de72502c87770a1de926",
+      "cfg": "18c9e584dff57b9c767f230753a8e8172cdd727d50feacccd53ccb02e33a7d6c"
+    },
+    "close_the_electriccooker": {
+      "v": "3fd604496dc354d8f26638b222c29dee29df2b1c88345f56d62e8c52ae66e2ea",
+      "cfg": "12d17756788b7c2a59ddef7bfbb63204ccb85852c40e8904dae0f2c5e6748b0a",
+      "eye": "6dabb70554a80c9c2e84e50e452741bcb61979c1137d458e9f5ec4d926edea90"
+    },
+    "close_the_laptop": {
+      "v": "32b580ca7e9c548100948fa46ccc779142c184ad4a19b93595f30a64d54dc55c",
+      "cfg": "7f74adbd91aa0d75c33ad937bd5115af98dd278b5813f089c84b497d74429969",
+      "eye": "a2dbd6a77b10b8437c93c274f7c6476bc4f6836630e51d99b2ab9588b6659e8f"
+    },
+    "open_the_microwave_right_arm": {
+      "v": "1421ab1daaf3f904df681254f0c7633dd781dae1ba03fe8d2e1199f84e468904",
+      "cfg": "d37e4038477dc53284a6cd0af9c8ffca963fccab484392e643552428982e8184"
+    },
+    "open_the_microwave_right_arm_part1": {
+      "v": "9bfabe27abb46e201b47a65ca8aa3b4c753eaceec682d413f5a3b5e1e757b013",
+      "cfg": "f8476dfbc8c665bebdbd21f71252731abe117f1026138a4882beedfda28761b1"
+    },
+    "open_the_microwave_right_arm_part2": {
+      "v": "72a8b65798272d281fe9437747b75c2b93aa973eb144e2de6a832858e5a18be1",
+      "cfg": "06293df260236c44c93774435048eeabea426b681c18959242e93059d9839ba6"
+    },
+    "open_the_microwave_left_arm": {
+      "v": "60ed5e399a511d77380dd29ad79710a29cad96d3dd093d202042c6390b38cba3",
+      "cfg": "e987e1511d03655bc10fb8c11ba247c6bb53ef75d30266c77c3b4643420796e4"
+    },
+    "open_the_microwave_left_arm_part1": {
+      "v": "d73a40b22f868fb9858829d759120fc8f7ff5024e78288bc7c741a320e70834d",
+      "cfg": "19f9ae0d642e19d048727ce44a03d322fb73599e0ec617c05c3da4cc54881e36"
+    },
+    "open_the_microwave_left_arm_part2": {
+      "v": "24b5c493e2d6a728696dd033dd3c914dd5fd2c64dc54af1e6e30d540aa6cf2be",
+      "cfg": "d92a187e02ef6fa8c6be6ecd1861b01ef39419861c9129c6c824ab16e7ec1bb3"
+    },
+    "open_the_microwave_part1": {
+      "v": "cc93e2562574765751a0c80285b99c5d09e215ddf83951eff775468a91b5be08",
+      "cfg": "85aa48a5c2d16b84c326e18ea026e62fb6c7233accf810a4de0e2bb9b2fe451c",
+      "eye": "2ac23a3d98ef1fd2f44def988b0f15a2ae9124832e4ccb0159f03c0045bd1b0b"
+    },
+    "open_the_microwave_part2": {
+      "v": "9b88f01766e1a852fd01869c6215930eaebd6f74ebadbd0ce418c12dea3d8a19",
+      "cfg": "1405dfe21a21ca58b0d1933b4208e1fca74ea5748483f285ab40da13f2427696",
+      "eye": "e16db6dd73115b491ef3469ece0bbc3a8eacb239aa8205c6e43f9891ef23102a"
+    },
+    "open_the_trashcan": {
+      "v": "d79f0eb0e41043d48a2299b7c0711931e2f1f3a373d757032046d73a3483505e",
+      "cfg": "011d1bd6ea01fdde592af5081d4616e5f23766b498781a9312263a1827f9746a",
+      "eye": "4aaf0ab27ae0e262a995dfd2843f5fcf7566d661601cb0af1ef9e2074bec9101"
+    },
+    "open_the_laptop": {
+      "v": "0e0121e4638023770d71a88382103cb67040b233379d82f7c88e5c0af0a47f10",
+      "cfg": "ae3cd957ceaabe463b5499d132cb4364e9c78a738fef6c6c70bfae4933b20254",
+      "eye": "600c3676976c755341213be41e848f4512040524789f72e70863bd92ca7c1c68"
+    },
+    "pull_the_storagefurniture_right_arm_top": {
+      "v": "d12e609a25d1117e08bd844d3be7798b2b16c29952302fd7f3384ab33ef55c21",
+      "cfg": "21380403246b209d41a447ba9cf19e27273389afdfe2297b3c61d093fb73e7b4"
+    },
+    "pull_the_storagefurniture_right_arm_bottom": {
+      "v": "4b22f27fe569c09f5a3da0c96080cb5c362188a046d973b930d0a4a242daca2b",
+      "cfg": "b5eefab9b82100d07ffa53f7bc132d1fb675f018ef5f7bcfa3ea9ebe93e2ddc1"
+    },
+    "pull_the_storagefurniture_right_arm_middle": {
+      "v": "02fd693225455063e0f29e5843d4bdb126f483a4b54cdd702c7236abbb5430f5",
+      "cfg": "f100c1a506c55a53ed60a390b5be6cef00c175d0b435d0e42a969ccb1b617ca1"
+    },
+    "pull_the_storagefurniture_left_arm_top": {
+      "v": "e5bc226f9389d9d31f02abe3dc1f275de1db443b15a5c24404daed87f6aed694",
+      "cfg": "3d394521867be9c75f42526f124760787d33be105d7be4c840b63f1f20bf78d5"
+    },
+    "pull_the_storagefurniture_left_arm_bottom": {
+      "v": "5604c627723a4acb494c32b456e70b31ccc2590596fb7107d57587385f51e279",
+      "cfg": "ca3e78218c2f32a0917de4079201656ce6d51ead1f1edd1de8b25da0124815ca"
+    },
+    "pull_the_storagefurniture_left_arm_middle": {
+      "v": "17cac7ecea36e7d7c067ffa9d4e8d9e9c9dffd6e064225338f28287c89028417",
+      "cfg": "45290adfb223eaaefb4ac12df9844eab70662ae09585d33e4a80efc2ed67d7cb"
+    },
+    "push_the_storagefurniture_right_arm_top": {
+      "v": "8add8fa91b2ad28bc9554e389b4c375d7bce8de8224006bb5e7f110dc4f89aea",
+      "cfg": "b02d37ad3c9022b2fb305d375740ff5f54232bf7941a7e07b50576d40de0880f"
+    },
+    "push_the_storagefurniture_right_arm_bottom": {
+      "v": "3d2da496089f5f60d05dfe3c2849f45bc0bf30d879ee5163b525abfe8fca8596",
+      "cfg": "c78d378505fa3c7343bdc5a52f08e613952d2e1448a3b31641f3a46aaa9373a9"
+    },
+    "push_the_storagefurniture_right_arm_middle": {
+      "v": "d3089f7af781caf24dee18364948fdc2c7ae37573ddb3ae8a9b3aeca8b2fbabf",
+      "cfg": "16e29d32269aaa840e3da3b920916a7f8b405ea00c11c56227e2fd05dc342d07"
+    },
+    "push_the_storagefurniture_left_arm_top": {
+      "v": "48f7eac2971fd43110baa7ab75d5e778440bdccb1946259420b555903d1608e9",
+      "cfg": "83e85160904c1252f0402f15a706fe0f2ce1ef7f6e5a70eb9cb9340942826afb"
+    },
+    "push_the_storagefurniture_left_arm_bottom": {
+      "v": "5a7a57441e56f71ef9db62745b33c2f19984a734dccb35dad28408471213b9dc",
+      "cfg": "0db688b9fe324a7b1455f839a3cf535620f3e4a6611726cb807b8618752ff354"
+    },
+    "push_the_storagefurniture_left_arm_middle": {
+      "v": "027696df0aa9f7b1635a8b3bbd1e2c865d645af2bf9f9008b817eb42a4fa8448",
+      "cfg": "58f17721885668c162c64d29b808098edfdf8868606128a8aa814cc065699482"
+    },
+    "open_the_pot": {
+      "v": "53acc5abaf5a1062bbc5b1bcc46e7c6d0cc8ebc8ac62ae699b5d94f8fc780b0c",
+      "cfg": "80cb9a3bae56ecc4300bdfe707ea9c7210344093b7d3a467fa088d45d28d025a",
+      "eye": "5c0bf2faa68b536612ae4a16383a209f8da05f50841ff155523c3860f4cb54ad"
+    },
+    "heat_the_food_in_the_microwave": {
+      "v": "95f582c5f69c43fce889ccfd342c9ecf9bb706639aa5ced00696a042330d654b",
+      "cfg": "b31e9b836f56f0d47889f5fea230f2676eae15da98742d57d92bc6516bd6f777"
+    },
+    "close_the_pot": {
+      "v": "17962b6e5ebd45ccf2cf69573dd7d305b9549912e00e08fb1545c6a468510c4e",
+      "cfg": "e3064de8636dd5cf3ce3d302d1b69f3e9ca5b5daa764abd4d2e048f7c431c0b3",
+      "eye": "14284399d179a8fb4eaaab24f41b0c65eabcf7f319bfaf89a3a648c4bf9754e3"
+    },
+    "rotate_the_right_hearth_right_arm_counterclockwise": {
+      "v": "62a8b8370e7188a911f141e01ccc7b805c4e0af649813f7baad4ca9b70cbe15b",
+      "cfg": "e636309995dc9441ca8df24890e93d0bbe3e3f2e3ed5158acb440a4a1ea56e3e"
+    },
+    "rotate_the_right_hearth_right_arm_clockwise": {
+      "v": "130f8fe35b24b22a343568e10eeb9502485f05f3f9560599798754f84c661f3d",
+      "cfg": "fe60d485239082de8e55683019391b45239f57587b984866e00dd56734f243ca"
+    },
+    "rotate_the_right_hearth_left_arm_counterclockwise": {
+      "v": "f53895157eb35c1a5497f63f4252022c5f6aa151eeafdeeb2dffd66f1959a48e",
+      "cfg": "249b6f741177280d1da8b3f9802c41703bea7da90eb8d098795590da17284b61"
+    },
+    "rotate_the_right_hearth_left_arm_clockwise": {
+      "v": "ade8ba28a3d045058e9408785c71b1e854deed7dd185fbe4d4d17767a71a8613",
+      "cfg": "6ccaf757b4a433cb7badb55177c94504d8ab541eb1a04105caf9d2bb8c9ee798"
+    },
+    "rotate_the_left_hearth_right_arm_counterclockwise": {
+      "v": "c33287439320adf07abad342adfe3edc5af95cc5698246e0f727bb9e3b919cd6",
+      "cfg": "ccb5a8ceb156646efa7da9ffd34b74a14d6b675fc7b3a12d2fe4e5ff8806e82b"
+    },
+    "rotate_the_left_hearth_right_arm_clockwise": {
+      "v": "3cfa3dec4936906e07fe1c00badab72078f6154bcd861c49b08e11491634d765",
+      "cfg": "0bf1fdd0cfb8d36fe0e85951b880aa411b585e4da136adebb3b739d3644bc44c"
+    },
+    "rotate_the_left_hearth_left_arm_counterclockwise": {
+      "v": "e721e8213400a93c93efe66cfb67546ebfe908b755aabf3a783b97fb945281e5",
+      "cfg": "d77ec2e335a06218d49303d3b43ec28f8a0dc79e5930d7bffbb7a6c876f1874c"
+    },
+    "rotate_the_left_hearth_left_arm_clockwise": {
+      "v": "0b01dc8c2057c2c60a058bd618842eacf57b7525effd5160a3f19f9ca47ec2c1",
+      "cfg": "7cb7b2108b4037ce9c168e87edac804634a391658e1d0e48cb8e0179aecc22e7"
+    },
+    "single_pick_right_arm": {
+      "v": "02c116d1f8c7927c5f21909955185deec35e4d868a29f6e3046cb672f8c92baf",
+      "cfg": "06489f22d0aa150dc03f576a091d55fc59490dfa94b3d570f97e3aa45cde7793"
+    },
+    "single_pick_left_arm": {
+      "v": "a132dbb6b9bb5e5a5bbac14b7394c99859795f4ccfbe9d228d5f4ef0ab0b2b73",
+      "cfg": "bdfbc995cf5c16685a9f128a2dfba4611981487a883d2b1e6d755c7fb8429ce3"
+    },
+    "stack_a_beef_sandwich": {
+      "v": "ddabe6b9cfc7c388e9077677eb9fe8605720e8c7e663f45c587c832057db7c24",
+      "cfg": "45b25743082b1ea97f4d646c00e3996500766a3642e26224214e8a7c4ba1b2a7"
+    },
+    "sort_the_rubbish_1l1r": {
+      "v": "1950c11f85517c9cdaabd6919ed9c55795d92fa7fa10d61b68c1fd0249583679",
+      "cfg": "fa61b00bbd8dbc5bea6b52a0a3ef035f699775fcec20b177411031b30907212d"
+    },
+    "sort_the_rubbish_1l2r": {
+      "v": "8276cde580f363bd7b2d12bc8c37dc1711ebb77fd6dd3f08223d3157ee80bb86",
+      "cfg": "e17995a066301e45e1ae1e9aaba798a9dce3e15d1ca1fd4869ac163346be7ba3"
+    },
+    "sort_the_rubbish_2l1r": {
+      "v": "c26bbdc91cf79e93ddcd568f80819ae56b6b393f45069c608161cf00852d8b06",
+      "cfg": "65cf177ffe0c5a862d36d39896d49f313093aa55ece271c0d075667abfa7f7f4"
+    },
+    "sort_the_rubbish_2l2r": {
+      "v": "0317f31e28a3c6891325c4b3a8c1057a66ec9b17ca4e847a37eb42cb5bee85f5",
+      "cfg": "c5c56d9e255dcec8d13b4f3b38f800544a3a32ff1afccc3056eb6e93e35173a6"
+    },
+    "pack_in_objects_part1": {
+      "v": "82f9974b5419b3c781798e7d6a76a10c79edaa9ddaf2aa4cbbb1cb93a3bacc74",
+      "cfg": "b8b230a8ea5edc287fa0a0a473dbf3551371698217f37262ca9b06337fce4977"
+    },
+    "pick_ham_sandwich_on_conveyor": {
+      "v": "06dc8f21d4815e3e134e0bcebb09a2a9adfb010801b70fefd1e6dcf9427b7386",
+      "cfg": "968268edcc3ea5b6d8a2808d482370a1390d89f37bd9f119fb1af7fc050272a2"
+    },
+    "pour_water_right_arm": {
+      "v": "801a6f2a1f293fd5fd7187a3a53b7db6927d0d84d35a5924b5ad1b0dd79a78f0",
+      "cfg": "2ebeb9dfc96a7b2d0b500fee1e833e6c7048ea049ff2787f048ff2958de3a2d0"
+    },
+    "pour_water_left_arm": {
+      "v": "1fa12e952e9342ca2acc417ba5dd4b3e598ac2648686e4a82e53443c5f54b4e3",
+      "cfg": "b7caf80a3803abb72481734664ee8905afe5c73831bac31eaac79d0444d19754"
+    },
+    "fold_towels": {
+      "v": "d2a2f1fb5e93b21ea4f8fb55411c30de73559a51b4b9d2578275864f8581c4c4",
+      "cfg": "81ac0bef78a6d235a087dfcb7b7349c6bc925674dcdb2b0a84929d533769923c"
+    },
+    "fold_short_shirts": {
+      "v": "e7c3ec7e9d33cc8e3de6fa797f627ca1d859544ac24476a55ff8ecf7904fc553",
+      "cfg": "0711d1d17ac923a0bebe1b1a5a937882b007e87e9ff0fbea70d96a3af83cb60f"
+    },
+    "fold_short_pants": {
+      "v": "2d924386cc87035a8063fed7c6e20f4c204fb7cccae2aa5b55cc701c4a78dbdf",
+      "cfg": "93fea49e2a0ea0f6b5455cbab7ee080cd22808f89d85e6928807654c58ab6a15"
+    },
+    "stack_the_boxes_right_left": {
+      "v": "85a1c8cbc86ec7ea76925ab099453dfb643970235fdcb53b54a91a7a4910518f",
+      "cfg": "219e97b673953599d79b289c679e80f62fccdbf3f332424aa628784157b79daa"
+    },
+    "stack_the_boxes_left_right": {
+      "v": "607c1b9bfe3144e9ff96a558b36f254137df9cbb9fdce52cbff8d1c7614bc1db",
+      "cfg": "0fc0e5eb51f88cbb11bbfa6b764dead4a7c39a5610f10edda68bacdff0b829a3"
+    }
+  },
+  "issues": [],
+  "status": "matches_frozen_local_cache",
+  "bundles_bytes": 63354578
+}

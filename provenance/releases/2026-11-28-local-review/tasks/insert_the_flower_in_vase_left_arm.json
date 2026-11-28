@@ -1,0 +1,828 @@
+{
+  "task": {
+    "key": "insert_the_flower_in_vase_left_arm",
+    "cat": "基础操作",
+    "frames": 400,
+    "episode": "episode_000000",
+    "name": "把花插进花瓶 · 左手",
+    "recorded_view": "tasks",
+    "source": "1c57f06da1d84965d48a14c3a3360860693e290fd8effcc014e27559eb451249",
+    "events": [
+      {
+        "side": "L",
+        "object": "oo3d_object1",
+        "start": 106,
+        "end_exclusive": 352
+      }
+    ],
+    "inputs": {
+      "tasks": [
+        "1c57f06da1d84965d48a14c3a3360860693e290fd8effcc014e27559eb451249",
+        "ed65969090adac667c4475b0581ced05ae8d1a3e979c36926b020518b929b03f",
+        "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+        "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708"
+      ],
+      "front": [
+        "1c57f06da1d84965d48a14c3a3360860693e290fd8effcc014e27559eb451249",
+        "837365ab6c902d1e108eeed021994687e2f78c54934d63502029a3d604983602",
+        "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+        "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708"
+      ]
+    }
+  },
+  "motion_sha256": "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+  "views": {
+    "tasks": {
+      "input": {
+        "key": "insert_the_flower_in_vase_left_arm",
+        "category": "basic_tasks",
+        "frames": 400,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/final/insert_the_flower_in_vase_left_arm/worker.npz",
+        "worker_sha256": "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm/scene.usda",
+        "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm",
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower",
+        "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "400"
+        },
+        "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/data/chunk-000/episode_000000.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/left_hand_simple_arena_0723/0000001",
+        "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower/trajectory.npz",
+        "convention": "generation camera2env_head in USD optical axes",
+        "crosscheck": {},
+        "K": [
+          323.3450127395618,
+          323.3450127395618,
+          319.55,
+          182.18
+        ],
+        "first_camera_to_world_cv": [
+          [
+            0.9999554883914148,
+            -0.00432841909464024,
+            0.00838367604507677,
+            -0.014464936308646807
+          ],
+          [
+            -0.00881734181767594,
+            -0.7449377677746404,
+            0.6670756903277221,
+            -0.5440014311582675
+          ],
+          [
+            0.003357933763180382,
+            -0.6671199194530752,
+            -0.744942774546988,
+            1.4926161766290265
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 1.6504486701720453e-05,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "insert_the_flower_in_vase_left_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+          "ed65969090adac667c4475b0581ced05ae8d1a3e979c36926b020518b929b03f",
+          "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+          "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708"
+        ],
+        "output_sha256": "b283d84b05cc7b1067d496d63fc06fb8ecc4af03332b70f2492c4e26e8870951",
+        "frames": 400,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 7.78381346933088e-07,
+        "scene_tracks": 3,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/insert_the_flower_in_vase_left_arm/tasks/pair.mp4"
+    },
+    "front": {
+      "input": {
+        "key": "insert_the_flower_in_vase_left_arm",
+        "category": "basic_tasks",
+        "frames": 400,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/final/insert_the_flower_in_vase_left_arm/worker.npz",
+        "worker_sha256": "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm/scene.usda",
+        "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm",
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower",
+        "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "400"
+        },
+        "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/data/chunk-000/episode_000000.parquet",
+        "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/left_hand_simple_arena_0723/0000001",
+        "camera_source": "Fixed level camera normal to measured tabletop edge",
+        "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+        "crosscheck": {},
+        "K": [
+          763.8574315801455,
+          763.8574315801455,
+          320.0,
+          71.8552454742793
+        ],
+        "first_camera_to_world_cv": [
+          [
+            -1.0,
+            -0.0,
+            -0.0,
+            0.007892305962741375
+          ],
+          [
+            0.0,
+            -0.0,
+            -1.0,
+            2.081671047210693
+          ],
+          [
+            0.0,
+            -1.0,
+            -0.0,
+            1.7094069910049439
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 0.0,
+        "view": "front",
+        "full_body": true,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "insert_the_flower_in_vase_left_arm",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+          "837365ab6c902d1e108eeed021994687e2f78c54934d63502029a3d604983602",
+          "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+          "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708"
+        ],
+        "output_sha256": "cdf390b66f37363c8497d7b8b9a778e6426eecbf37a2106a4496f94799c84e84",
+        "frames": 400,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 7.78381346933088e-07,
+        "scene_tracks": 3,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/insert_the_flower_in_vase_left_arm/front/pair.mp4"
+    }
+  },
+  "video": {
+    "key": "insert_the_flower_in_vase_left_arm",
+    "frames": 400,
+    "sources": [
+      "hstack-640x360-30p-crf16-v1",
+      "b283d84b05cc7b1067d496d63fc06fb8ecc4af03332b70f2492c4e26e8870951",
+      "cdf390b66f37363c8497d7b8b9a778e6426eecbf37a2106a4496f94799c84e84"
+    ],
+    "sha256": "4aba101f26cdd765530921b68e81b2397c66d1cf06b29b28f716a2e3fa116483",
+    "episode": "episode_000000"
+  },
+  "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/videos/insert_the_flower_in_vase_left_arm.mp4",
+  "analysis": {
+    "key": "insert_the_flower_in_vase_left_arm",
+    "source": "1c57f06da1d84965d48a14c3a3360860693e290fd8effcc014e27559eb451249",
+    "worker_sha256": "e9f5945a45f13015ff82152524baaef8f7b0d6fab59240bc42e37fcb08eea844",
+    "stance_shift_m": [
+      0.0,
+      0.0,
+      -0.06
+    ],
+    "limits": {
+      "wrist_flex": [
+        -30,
+        30
+      ],
+      "wrist_dev": [
+        -15,
+        15
+      ],
+      "elbow": [
+        30,
+        130
+      ],
+      "forearm": [
+        -50,
+        50
+      ],
+      "MCP_max": [
+        68,
+        80,
+        84,
+        91
+      ],
+      "PIP": [
+        0,
+        85
+      ],
+      "DIP": [
+        0,
+        65
+      ]
+    },
+    "before": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": -26.29,
+            "max": 31.92,
+            "frames": 42,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": -33.3,
+            "max": 39.48,
+            "frames": 301,
+            "worst": 116
+          },
+          "肘屈曲": {
+            "min": 23.72,
+            "max": 80.59,
+            "frames": 97,
+            "worst": 137
+          },
+          "前臂旋转": {
+            "min": 14.91,
+            "max": 80.86,
+            "frames": 107,
+            "worst": 381
+          },
+          "食指掌指": {
+            "min": 3.43,
+            "max": 77.75,
+            "frames": 272,
+            "worst": 246
+          },
+          "食指近指间": {
+            "min": -0.37,
+            "max": 25.24,
+            "frames": 10,
+            "worst": 76
+          },
+          "食指远指间": {
+            "min": -1.57,
+            "max": 12.52,
+            "frames": 25,
+            "worst": 71
+          },
+          "中指掌指": {
+            "min": 0.85,
+            "max": 73.58,
+            "frames": 0,
+            "worst": 14
+          },
+          "中指近指间": {
+            "min": 4.29,
+            "max": 72.02,
+            "frames": 0,
+            "worst": 382
+          },
+          "中指远指间": {
+            "min": 0.15,
+            "max": 52.54,
+            "frames": 0,
+            "worst": 385
+          },
+          "无指掌指": {
+            "min": -0.12,
+            "max": 65.54,
+            "frames": 1,
+            "worst": 384
+          },
+          "无指近指间": {
+            "min": 3.73,
+            "max": 75.26,
+            "frames": 0,
+            "worst": 382
+          },
+          "无指远指间": {
+            "min": 0.76,
+            "max": 80.96,
+            "frames": 273,
+            "worst": 341
+          },
+          "小指掌指": {
+            "min": 0.5,
+            "max": 51.04,
+            "frames": 0,
+            "worst": 256
+          },
+          "小指近指间": {
+            "min": 4.32,
+            "max": 83.99,
+            "frames": 0,
+            "worst": 254
+          },
+          "小指远指间": {
+            "min": 3.45,
+            "max": 80.83,
+            "frames": 273,
+            "worst": 127
+          },
+          "肘横移": {
+            "max": 10.77,
+            "p99": 9.13,
+            "worst": 384,
+            "frames": 10
+          }
+        },
+        "bad": 379,
+        "cross": 0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": 0.0,
+            "max": 0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": -0.0,
+            "max": -0.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 27.5,
+            "max": 27.5,
+            "frames": 400,
+            "worst": 0
+          },
+          "前臂旋转": {
+            "min": 0.06,
+            "max": 0.06,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 1.52,
+            "p99": 1.36,
+            "worst": 355,
+            "frames": 0
+          }
+        },
+        "bad": 400,
+        "cross": 0
+      }
+    },
+    "after": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": -29.0,
+            "max": 19.48,
+            "frames": 0,
+            "worst": 380
+          },
+          "腕侧偏": {
+            "min": -14.8,
+            "max": 14.8,
+            "frames": 0,
+            "worst": 388
+          },
+          "肘屈曲": {
+            "min": 57.75,
+            "max": 97.15,
+            "frames": 0,
+            "worst": 360
+          },
+          "前臂旋转": {
+            "min": 11.01,
+            "max": 49.8,
+            "frames": 0,
+            "worst": 332
+          },
+          "食指掌指": {
+            "min": 18.72,
+            "max": 66.58,
+            "frames": 0,
+            "worst": 107
+          },
+          "食指近指间": {
+            "min": 0.97,
+            "max": 23.43,
+            "frames": 0,
+            "worst": 82
+          },
+          "食指远指间": {
+            "min": 0.0,
+            "max": 12.45,
+            "frames": 0,
+            "worst": 138
+          },
+          "中指掌指": {
+            "min": 1.92,
+            "max": 63.38,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 7.91,
+            "max": 85.0,
+            "frames": 0,
+            "worst": 313
+          },
+          "中指远指间": {
+            "min": 1.19,
+            "max": 65.0,
+            "frames": 0,
+            "worst": 140
+          },
+          "无指掌指": {
+            "min": 11.71,
+            "max": 65.54,
+            "frames": 0,
+            "worst": 76
+          },
+          "无指近指间": {
+            "min": 19.79,
+            "max": 75.26,
+            "frames": 0,
+            "worst": 133
+          },
+          "无指远指间": {
+            "min": 12.13,
+            "max": 65.0,
+            "frames": 0,
+            "worst": 124
+          },
+          "小指掌指": {
+            "min": 0.5,
+            "max": 48.5,
+            "frames": 0,
+            "worst": 136
+          },
+          "小指近指间": {
+            "min": 22.34,
+            "max": 83.99,
+            "frames": 0,
+            "worst": 145
+          },
+          "小指远指间": {
+            "min": 17.87,
+            "max": 65.0,
+            "frames": 0,
+            "worst": 124
+          },
+          "肘横移": {
+            "max": 7.42,
+            "p99": 7.23,
+            "worst": 380,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "cross": 0,
+        "peak_steps": {
+          "L_Upperarm": 2.42,
+          "L_Forearm": 2.29,
+          "L_Hand": 2.56,
+          "L_Thumb1": 2.58,
+          "L_Thumb2": 1.28,
+          "L_Thumb3": 2.2,
+          "L_Index1": 2.94,
+          "L_Index2": 1.13,
+          "L_Index3": 0.45,
+          "L_Mid1": 3.44,
+          "L_Mid2": 3.31,
+          "L_Mid3": 2.34,
+          "L_Ring1": 3.08,
+          "L_Ring2": 3.36,
+          "L_Ring3": 3.27,
+          "L_Pinky1": 2.58,
+          "L_Pinky2": 3.63,
+          "L_Pinky3": 2.91
+        },
+        "wrist_speed_peak_mm_frame": 14.15,
+        "wrist_accel_peak_mm_frame2": 4.77
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -21.97,
+            "max": -21.97,
+            "frames": 0,
+            "worst": 0
+          },
+          "腕侧偏": {
+            "min": -5.57,
+            "max": -5.57,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘屈曲": {
+            "min": 61.66,
+            "max": 61.66,
+            "frames": 0,
+            "worst": 290
+          },
+          "前臂旋转": {
+            "min": 48.15,
+            "max": 48.15,
+            "frames": 0,
+            "worst": 73
+          },
+          "食指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "食指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "中指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "无指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指掌指": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指远指间": {
+            "min": 18.0,
+            "max": 18.0,
+            "frames": 0,
+            "worst": 0
+          },
+          "肘横移": {
+            "max": 1.9,
+            "p99": 1.66,
+            "worst": 355,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "cross": 0,
+        "peak_steps": {
+          "R_Upperarm": 0.0,
+          "R_Forearm": 0.0,
+          "R_Hand": 0.0,
+          "R_Thumb1": 0.0,
+          "R_Thumb2": 0.0,
+          "R_Thumb3": 0.0,
+          "R_Index1": 0.0,
+          "R_Index2": 0.0,
+          "R_Index3": 0.0,
+          "R_Mid1": 0.0,
+          "R_Mid2": 0.0,
+          "R_Mid3": 0.0,
+          "R_Ring1": 0.0,
+          "R_Ring2": 0.0,
+          "R_Ring3": 0.0,
+          "R_Pinky1": 0.0,
+          "R_Pinky2": 0.0,
+          "R_Pinky3": 0.0
+        },
+        "wrist_speed_peak_mm_frame": 4.51,
+        "wrist_accel_peak_mm_frame2": 0.74
+      }
+    },
+    "contacts": [
+      {
+        "event": 0,
+        "side": "L",
+        "start": 106,
+        "end": 352,
+        "object": "oo3d_object1",
+        "replay_pad_drift_p95_mm": 13.27,
+        "contact_fraction": 1.0,
+        "worst_frame": 349,
+        "distance_p95_mm": 0.57,
+        "hand_depth_max_mm": 0.76,
+        "depth_worst_frame": 312
+      }
+    ],
+    "refinement": "contact-stance-0.7",
+    "temporal_solve": true
+  },
+  "external_inputs": [
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm/scene.usda",
+      "expected_sha256": "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "layout",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+      "expected_sha256": "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/data/chunk-000/episode_000000.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/left_hand_simple_arena_0723/0000001",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "camera_source",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower/trajectory.npz",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm/scene.usda",
+      "expected_sha256": "c0d1fcb33a96cc6843e0bf4ce9f109dce768ec3f6d35b86e5aea54d81ad6e89d",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "layout",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_left_arm",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+      "expected_sha256": "7a3eb51ee1355beceb9e50a265c48beb7ecd181cbdfe2fb6182a3429b50fd708",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_left_arm/data/chunk-000/episode_000000.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/left_hand_simple_arena_0723/0000001",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    }
+  ],
+  "scope": "Local render receipts match motion/cameras/videos; remote assets not checked"
+}

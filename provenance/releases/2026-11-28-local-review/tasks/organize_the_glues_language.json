@@ -1,0 +1,887 @@
+{
+  "task": {
+    "key": "organize_the_glues_language",
+    "cat": "基础操作",
+    "frames": 1345,
+    "episode": "episode_000000",
+    "name": "按指令整理胶水",
+    "recorded_view": "tasks",
+    "source": "fe5cb554dd1ed2ac3b87aad71e223ff66db68c890ecddc412ec5689588692db5",
+    "events": [
+      {
+        "side": "L",
+        "object": "base0",
+        "begin": 589,
+        "end": 749,
+        "source_onset": 594,
+        "local_contact": [
+          3.182600021362278,
+          -1.9509000778197907,
+          -190.10369873046875
+        ]
+      },
+      {
+        "side": "L",
+        "object": "base2",
+        "begin": 1013,
+        "end": 1202,
+        "source_onset": 1018,
+        "local_contact": [
+          2.9748001098632812,
+          -2.7866001129150964,
+          -189.98829650878903
+        ]
+      },
+      {
+        "side": "R",
+        "object": "base1",
+        "begin": 127,
+        "end": 301,
+        "source_onset": 132,
+        "local_contact": [
+          1.9929999113082895,
+          -1.8681999444961332,
+          -189.85090637207028
+        ]
+      }
+    ],
+    "inputs": {
+      "tasks": [
+        "fe5cb554dd1ed2ac3b87aad71e223ff66db68c890ecddc412ec5689588692db5",
+        "5559fdce459d5b6e5598258e822ba31753608ca9fffac369058f065aeea52cb9",
+        "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+        "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659"
+      ],
+      "front": [
+        "fe5cb554dd1ed2ac3b87aad71e223ff66db68c890ecddc412ec5689588692db5",
+        "602f4b8cd873a24dbafa6ec48f9745eaf9a4b8bd59be336a2cd17b860c5dccf6",
+        "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+        "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659"
+      ]
+    }
+  },
+  "motion_sha256": "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+  "views": {
+    "tasks": {
+      "input": {
+        "key": "organize_the_glues_language",
+        "category": "basic_tasks",
+        "frames": 1345,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/release/organize_the_glues_language/worker.npz",
+        "worker_sha256": "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language/scene.usda",
+        "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language",
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/organize_the_glues_language",
+        "robot": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/matched_rigid/organize_the_glues_language/robot.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "1345"
+        },
+        "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+        "raw": "/manip-oss/genmanip/demonstrations/SimBox/Lift2/collect_three_glues/render/2025-10-16_16_34_47_457071",
+        "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+        "convention": "published OpenCV camera to robot to environment",
+        "crosscheck": {},
+        "K": [
+          323.3450012207031,
+          323.3450012207031,
+          320.0,
+          180.0
+        ],
+        "first_camera_to_world_cv": [
+          [
+            -8.223570832577298e-06,
+            -0.8660269861884305,
+            0.49999725911824455,
+            -0.16168999671936035
+          ],
+          [
+            -0.9999999999637589,
+            8.223570832577298e-06,
+            -2.2034852158459017e-06,
+            -0.006577800959348679
+          ],
+          [
+            -2.2034852158459017e-06,
+            -0.49999725911824455,
+            -0.8660269862246719,
+            1.4999808073043823
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 3.121502190452126e-05,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "organize_the_glues_language",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+          "5559fdce459d5b6e5598258e822ba31753608ca9fffac369058f065aeea52cb9",
+          "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+          "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659"
+        ],
+        "output_sha256": "1d33d2098109bee9564238939d03e6ab6c537254f88ba5dcbb21326f729ecde6",
+        "frames": 1345,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 2.1135253902571094e-06,
+        "scene_tracks": 7,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/organize_the_glues_language/tasks/pair.mp4"
+    },
+    "front": {
+      "input": {
+        "key": "organize_the_glues_language",
+        "category": "basic_tasks",
+        "frames": 1345,
+        "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-all-anatomy/release/organize_the_glues_language/worker.npz",
+        "worker_sha256": "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+        "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language/scene.usda",
+        "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language",
+        "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/organize_the_glues_language",
+        "robot": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/matched_rigid/organize_the_glues_language/robot.mp4",
+        "video": {
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "30/1",
+          "nb_frames": "1345"
+        },
+        "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+        "raw": "/manip-oss/genmanip/demonstrations/SimBox/Lift2/collect_three_glues/render/2025-10-16_16_34_47_457071",
+        "camera_source": "Fixed level camera normal to measured tabletop edge",
+        "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+        "crosscheck": {},
+        "K": [
+          715.551385509409,
+          715.551385509409,
+          320.0,
+          73.33665346319628
+        ],
+        "first_camera_to_world_cv": [
+          [
+            0.0010502315719354105,
+            -0.0,
+            -0.9999994485066706,
+            2.2446980301181725
+          ],
+          [
+            0.9999994485066707,
+            -0.0,
+            0.0010502315719354103,
+            -0.00560275375597589
+          ],
+          [
+            -0.0,
+            -1.0,
+            -0.0,
+            1.703982253074646
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_motion_m": 0.0,
+        "view": "front",
+        "full_body": true,
+        "idle_release_renderer": true
+      },
+      "render": {
+        "key": "organize_the_glues_language",
+        "guard_settings": null,
+        "external_surface": null,
+        "ego_mesh": null,
+        "sleeve_start": null,
+        "cloth_points_sha256": null,
+        "inputs": [
+          "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+          "602f4b8cd873a24dbafa6ec48f9745eaf9a4b8bd59be336a2cd17b860c5dccf6",
+          "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+          "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659"
+        ],
+        "output_sha256": "6d9c0f3f9f6085ad0419906207606213c9b71208ef6c39a4edfd109fd545e689",
+        "frames": 1345,
+        "max_camera_matrix_error": 0.0,
+        "max_pts_error_s": 2.1135253902571094e-06,
+        "scene_tracks": 7,
+        "intrinsics": "per-frame pinhole; symmetric overscan and off-axis crop"
+      },
+      "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/organize_the_glues_language/front/pair.mp4"
+    }
+  },
+  "video": {
+    "key": "organize_the_glues_language",
+    "frames": 1345,
+    "sources": [
+      "hstack-640x360-30p-crf16-v1",
+      "1d33d2098109bee9564238939d03e6ab6c537254f88ba5dcbb21326f729ecde6",
+      "6d9c0f3f9f6085ad0419906207606213c9b71208ef6c39a4edfd109fd545e689"
+    ],
+    "sha256": "0ada800f10386f4d236f2b07ac8eb9b8452bb3660f26f37f263a5f9699427eeb",
+    "episode": "episode_000000"
+  },
+  "video_path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/review/videos/organize_the_glues_language.mp4",
+  "analysis": {
+    "key": "organize_the_glues_language",
+    "source": "fe5cb554dd1ed2ac3b87aad71e223ff66db68c890ecddc412ec5689588692db5",
+    "worker_sha256": "a88d647c2fbc2f52b30ef0e64ff646ddcfd8344354fdb853180762444197f49d",
+    "stance_shift_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "limits": {
+      "wrist_flex": [
+        -30,
+        30
+      ],
+      "wrist_dev": [
+        -15,
+        15
+      ],
+      "elbow": [
+        30,
+        130
+      ],
+      "forearm": [
+        -50,
+        50
+      ],
+      "MCP_max": [
+        68,
+        80,
+        84,
+        91
+      ],
+      "PIP": [
+        0,
+        85
+      ],
+      "DIP": [
+        0,
+        65
+      ]
+    },
+    "before": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": -57.07,
+            "max": 31.64,
+            "frames": 156,
+            "worst": 689
+          },
+          "腕侧偏": {
+            "min": -55.76,
+            "max": 24.35,
+            "frames": 453,
+            "worst": 719
+          },
+          "肘屈曲": {
+            "min": 1.46,
+            "max": 107.9,
+            "frames": 700,
+            "worst": 490
+          },
+          "前臂旋转": {
+            "min": -4.0,
+            "max": 81.26,
+            "frames": 144,
+            "worst": 1214
+          },
+          "食指掌指": {
+            "min": 2.32,
+            "max": 46.62,
+            "frames": 0,
+            "worst": 1240
+          },
+          "食指近指间": {
+            "min": 8.39,
+            "max": 60.11,
+            "frames": 0,
+            "worst": 770
+          },
+          "食指远指间": {
+            "min": 2.25,
+            "max": 47.3,
+            "frames": 0,
+            "worst": 769
+          },
+          "中指掌指": {
+            "min": 16.32,
+            "max": 80.35,
+            "frames": 3,
+            "worst": 1002
+          },
+          "中指近指间": {
+            "min": 7.07,
+            "max": 27.49,
+            "frames": 0,
+            "worst": 1012
+          },
+          "中指远指间": {
+            "min": 2.71,
+            "max": 30.16,
+            "frames": 0,
+            "worst": 752
+          },
+          "无指掌指": {
+            "min": 29.88,
+            "max": 70.57,
+            "frames": 0,
+            "worst": 579
+          },
+          "无指近指间": {
+            "min": -0.43,
+            "max": 45.08,
+            "frames": 166,
+            "worst": 615
+          },
+          "无指远指间": {
+            "min": -1.07,
+            "max": 33.37,
+            "frames": 169,
+            "worst": 616
+          },
+          "小指掌指": {
+            "min": 36.68,
+            "max": 60.27,
+            "frames": 0,
+            "worst": 1083
+          },
+          "小指近指间": {
+            "min": 25.79,
+            "max": 53.22,
+            "frames": 0,
+            "worst": 769
+          },
+          "小指远指间": {
+            "min": 20.74,
+            "max": 39.43,
+            "frames": 0,
+            "worst": 770
+          },
+          "肘横移": {
+            "max": 17.41,
+            "p99": 10.59,
+            "worst": 1139,
+            "frames": 80
+          }
+        },
+        "bad": 1190,
+        "cross": 0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -33.72,
+            "max": 41.48,
+            "frames": 35,
+            "worst": 245
+          },
+          "腕侧偏": {
+            "min": -61.78,
+            "max": 7.79,
+            "frames": 192,
+            "worst": 260
+          },
+          "肘屈曲": {
+            "min": 0.22,
+            "max": 97.73,
+            "frames": 1072,
+            "worst": 137
+          },
+          "前臂旋转": {
+            "min": -80.98,
+            "max": 0.45,
+            "frames": 119,
+            "worst": 326
+          },
+          "食指掌指": {
+            "min": -1.14,
+            "max": 36.01,
+            "frames": 18,
+            "worst": 334
+          },
+          "食指近指间": {
+            "min": 17.68,
+            "max": 55.63,
+            "frames": 0,
+            "worst": 1178
+          },
+          "食指远指间": {
+            "min": 11.14,
+            "max": 47.22,
+            "frames": 0,
+            "worst": 102
+          },
+          "中指掌指": {
+            "min": 22.6,
+            "max": 45.52,
+            "frames": 0,
+            "worst": 406
+          },
+          "中指近指间": {
+            "min": 22.69,
+            "max": 58.28,
+            "frames": 0,
+            "worst": 330
+          },
+          "中指远指间": {
+            "min": 18.23,
+            "max": 28.92,
+            "frames": 0,
+            "worst": 490
+          },
+          "无指掌指": {
+            "min": 25.0,
+            "max": 51.03,
+            "frames": 0,
+            "worst": 92
+          },
+          "无指近指间": {
+            "min": 13.01,
+            "max": 38.19,
+            "frames": 0,
+            "worst": 252
+          },
+          "无指远指间": {
+            "min": 5.12,
+            "max": 33.42,
+            "frames": 0,
+            "worst": 223
+          },
+          "小指掌指": {
+            "min": -2.68,
+            "max": 17.58,
+            "frames": 1080,
+            "worst": 65
+          },
+          "小指近指间": {
+            "min": 17.68,
+            "max": 43.15,
+            "frames": 0,
+            "worst": 1178
+          },
+          "小指远指间": {
+            "min": 17.05,
+            "max": 29.9,
+            "frames": 0,
+            "worst": 1224
+          },
+          "肘横移": {
+            "max": 8.84,
+            "p99": 5.25,
+            "worst": 222,
+            "frames": 1
+          }
+        },
+        "bad": 1302,
+        "cross": 0
+      }
+    },
+    "after": {
+      "L": {
+        "joints": {
+          "腕屈伸": {
+            "min": -29.71,
+            "max": 15.84,
+            "frames": 0,
+            "worst": 1113
+          },
+          "腕侧偏": {
+            "min": -14.8,
+            "max": 14.81,
+            "frames": 0,
+            "worst": 1047
+          },
+          "肘屈曲": {
+            "min": 30.3,
+            "max": 103.07,
+            "frames": 0,
+            "worst": 17
+          },
+          "前臂旋转": {
+            "min": -49.27,
+            "max": 49.81,
+            "frames": 0,
+            "worst": 760
+          },
+          "食指掌指": {
+            "min": 2.48,
+            "max": 64.24,
+            "frames": 0,
+            "worst": 1242
+          },
+          "食指近指间": {
+            "min": 8.96,
+            "max": 49.53,
+            "frames": 0,
+            "worst": 775
+          },
+          "食指远指间": {
+            "min": 3.32,
+            "max": 64.51,
+            "frames": 0,
+            "worst": 1156
+          },
+          "中指掌指": {
+            "min": 18.26,
+            "max": 77.85,
+            "frames": 0,
+            "worst": 1033
+          },
+          "中指近指间": {
+            "min": 0.03,
+            "max": 27.32,
+            "frames": 0,
+            "worst": 1172
+          },
+          "中指远指间": {
+            "min": 0.0,
+            "max": 30.16,
+            "frames": 0,
+            "worst": 731
+          },
+          "无指掌指": {
+            "min": 32.4,
+            "max": 68.11,
+            "frames": 0,
+            "worst": 1007
+          },
+          "无指近指间": {
+            "min": 0.0,
+            "max": 43.42,
+            "frames": 0,
+            "worst": 597
+          },
+          "无指远指间": {
+            "min": 0.0,
+            "max": 32.92,
+            "frames": 0,
+            "worst": 601
+          },
+          "小指掌指": {
+            "min": 37.66,
+            "max": 60.27,
+            "frames": 0,
+            "worst": 1186
+          },
+          "小指近指间": {
+            "min": 26.43,
+            "max": 53.22,
+            "frames": 0,
+            "worst": 774
+          },
+          "小指远指间": {
+            "min": 21.33,
+            "max": 39.42,
+            "frames": 0,
+            "worst": 773
+          },
+          "肘横移": {
+            "max": 7.66,
+            "p99": 7.19,
+            "worst": 1263,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "peak_steps": {
+          "L_Upperarm": 3.409,
+          "L_Forearm": 5.118,
+          "L_Hand": 2.865,
+          "L_Thumb1": 2.676,
+          "L_Thumb2": 1.298,
+          "L_Thumb3": 1.23,
+          "L_Index1": 2.542,
+          "L_Index2": 3.492,
+          "L_Index3": 3.177,
+          "L_Mid1": 4.388,
+          "L_Mid2": 1.54,
+          "L_Mid3": 1.959,
+          "L_Ring1": 2.586,
+          "L_Ring2": 3.518,
+          "L_Ring3": 2.41,
+          "L_Pinky1": 1.375,
+          "L_Pinky2": 2.4,
+          "L_Pinky3": 1.6
+        },
+        "wrist_speed_peak_mm_frame": 22.2,
+        "wrist_accel_peak_mm_frame2": 2.81,
+        "cross": 0
+      },
+      "R": {
+        "joints": {
+          "腕屈伸": {
+            "min": -23.85,
+            "max": 22.56,
+            "frames": 0,
+            "worst": 352
+          },
+          "腕侧偏": {
+            "min": -14.88,
+            "max": -2.56,
+            "frames": 0,
+            "worst": 310
+          },
+          "肘屈曲": {
+            "min": 30.3,
+            "max": 87.99,
+            "frames": 0,
+            "worst": 714
+          },
+          "前臂旋转": {
+            "min": -49.8,
+            "max": 28.28,
+            "frames": 0,
+            "worst": 62
+          },
+          "食指掌指": {
+            "min": -0.0,
+            "max": 38.25,
+            "frames": 0,
+            "worst": 334
+          },
+          "食指近指间": {
+            "min": 17.68,
+            "max": 53.05,
+            "frames": 0,
+            "worst": 1179
+          },
+          "食指远指间": {
+            "min": 11.61,
+            "max": 47.39,
+            "frames": 0,
+            "worst": 100
+          },
+          "中指掌指": {
+            "min": 22.6,
+            "max": 51.02,
+            "frames": 0,
+            "worst": 408
+          },
+          "中指近指间": {
+            "min": 22.81,
+            "max": 54.93,
+            "frames": 0,
+            "worst": 331
+          },
+          "中指远指间": {
+            "min": 17.23,
+            "max": 28.72,
+            "frames": 0,
+            "worst": 282
+          },
+          "无指掌指": {
+            "min": 25.61,
+            "max": 47.75,
+            "frames": 0,
+            "worst": 93
+          },
+          "无指近指间": {
+            "min": 13.01,
+            "max": 37.84,
+            "frames": 0,
+            "worst": 133
+          },
+          "无指远指间": {
+            "min": 5.12,
+            "max": 33.42,
+            "frames": 0,
+            "worst": 135
+          },
+          "小指掌指": {
+            "min": 0.0,
+            "max": 16.59,
+            "frames": 0,
+            "worst": 0
+          },
+          "小指近指间": {
+            "min": 17.68,
+            "max": 43.06,
+            "frames": 0,
+            "worst": 1179
+          },
+          "小指远指间": {
+            "min": 17.14,
+            "max": 29.15,
+            "frames": 0,
+            "worst": 1223
+          },
+          "肘横移": {
+            "max": 6.41,
+            "p99": 5.21,
+            "worst": 369,
+            "frames": 0
+          }
+        },
+        "bad": 0,
+        "peak_steps": {
+          "R_Upperarm": 4.228,
+          "R_Forearm": 4.038,
+          "R_Hand": 2.265,
+          "R_Thumb1": 2.042,
+          "R_Thumb2": 1.834,
+          "R_Thumb3": 2.056,
+          "R_Index1": 3.181,
+          "R_Index2": 3.226,
+          "R_Index3": 3.139,
+          "R_Mid1": 1.996,
+          "R_Mid2": 2.461,
+          "R_Mid3": 0.785,
+          "R_Ring1": 1.835,
+          "R_Ring2": 2.007,
+          "R_Ring3": 2.04,
+          "R_Pinky1": 1.267,
+          "R_Pinky2": 1.315,
+          "R_Pinky3": 0.634
+        },
+        "wrist_speed_peak_mm_frame": 16.24,
+        "wrist_accel_peak_mm_frame2": 4.15,
+        "cross": 0
+      }
+    },
+    "contacts": [
+      {
+        "event": 0,
+        "side": "L",
+        "start": 589,
+        "end": 749,
+        "object": "base0",
+        "replay_pad_drift_p95_mm": 10.4,
+        "contact_fraction": 1.0,
+        "worst_frame": 743,
+        "distance_p95_mm": 0.89,
+        "hand_depth_max_mm": 3.63,
+        "depth_worst_frame": 733
+      },
+      {
+        "event": 1,
+        "side": "L",
+        "start": 1013,
+        "end": 1202,
+        "object": "base2",
+        "replay_pad_drift_p95_mm": 19.94,
+        "contact_fraction": 1.0,
+        "worst_frame": 1131,
+        "distance_p95_mm": 1.34,
+        "hand_depth_max_mm": 3.71,
+        "depth_worst_frame": 1151
+      },
+      {
+        "event": 2,
+        "side": "R",
+        "start": 127,
+        "end": 301,
+        "object": "base1",
+        "replay_pad_drift_p95_mm": 11.91,
+        "contact_fraction": 0.9943,
+        "worst_frame": 164,
+        "distance_p95_mm": 1.56,
+        "hand_depth_max_mm": 2.74,
+        "depth_worst_frame": 300
+      }
+    ],
+    "refinement": "contact-stance-0.7",
+    "temporal_solve": true,
+    "girdle_smoothing_frames": 2,
+    "sequence_contact_parent": "d9df66e564900a2eb116ef0bdd3042395b0041d3f8e1eeb345a5fcb763acf47d",
+    "material_grasp": true
+  },
+  "external_inputs": [
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language/scene.usda",
+      "expected_sha256": "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "layout",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/organize_the_glues_language",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/matched_rigid/organize_the_glues_language/robot.mp4",
+      "expected_sha256": "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/genmanip/demonstrations/SimBox/Lift2/collect_three_glues/render/2025-10-16_16_34_47_457071",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "camera_source",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "stage",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language/scene.usda",
+      "expected_sha256": "c454ebf55ec62aa582c6c15c6436f0a5c2ca303782295050cce5feece31d0edc",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "layout",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/organize_the_glues_language",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "original",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/organize_the_glues_language",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "robot",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/matched_rigid/organize_the_glues_language/robot.mp4",
+      "expected_sha256": "d01686a90bde4e611671241e39983c355e2aa614023559a3bd2f5e370a4fa659",
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "parquet",
+      "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/basic_tasks/organize_the_glues_language/episode_000000.parquet",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    },
+    {
+      "role": "raw",
+      "path": "/manip-oss/genmanip/demonstrations/SimBox/Lift2/collect_three_glues/render/2025-10-16_16_34_47_457071",
+      "expected_sha256": null,
+      "status": "requires_runtime_check"
+    }
+  ],
+  "scope": "Local render receipts match motion/cameras/videos; remote assets not checked"
+}

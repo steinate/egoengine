@@ -1,0 +1,573 @@
+{
+  "key": "watering_plants_left_arm",
+  "source": "869382bb7a37e261e910580c3e4bed938a2083665b573f8604ad7d4f824c9069",
+  "worker_sha256": "b70e239589acccb6a5c85be34e3f92d713760c03218d1cc1a66cfe1bab5c532f",
+  "stance_shift_m": [
+    0.09,
+    -0.06,
+    -0.12
+  ],
+  "limits": {
+    "wrist_flex": [
+      -30,
+      30
+    ],
+    "wrist_dev": [
+      -15,
+      15
+    ],
+    "elbow": [
+      30,
+      130
+    ],
+    "forearm": [
+      -50,
+      50
+    ],
+    "MCP_max": [
+      68,
+      80,
+      84,
+      91
+    ],
+    "PIP": [
+      0,
+      85
+    ],
+    "DIP": [
+      0,
+      65
+    ]
+  },
+  "before": {
+    "L": {
+      "joints": {
+        "腕屈伸": {
+          "min": -75.54,
+          "max": 16.51,
+          "frames": 213,
+          "worst": 517
+        },
+        "腕侧偏": {
+          "min": -53.02,
+          "max": 26.54,
+          "frames": 456,
+          "worst": 402
+        },
+        "肘屈曲": {
+          "min": 9.39,
+          "max": 121.13,
+          "frames": 29,
+          "worst": 831
+        },
+        "前臂旋转": {
+          "min": -96.02,
+          "max": 28.59,
+          "frames": 170,
+          "worst": 522
+        },
+        "食指掌指": {
+          "min": 1.39,
+          "max": 34.57,
+          "frames": 0,
+          "worst": 477
+        },
+        "食指近指间": {
+          "min": 26.73,
+          "max": 60.42,
+          "frames": 0,
+          "worst": 139
+        },
+        "食指远指间": {
+          "min": 14.82,
+          "max": 42.06,
+          "frames": 0,
+          "worst": 79
+        },
+        "中指掌指": {
+          "min": 5.64,
+          "max": 55.66,
+          "frames": 0,
+          "worst": 132
+        },
+        "中指近指间": {
+          "min": 10.29,
+          "max": 58.01,
+          "frames": 0,
+          "worst": 127
+        },
+        "中指远指间": {
+          "min": 2.16,
+          "max": 34.31,
+          "frames": 0,
+          "worst": 127
+        },
+        "无指掌指": {
+          "min": 10.26,
+          "max": 50.84,
+          "frames": 0,
+          "worst": 139
+        },
+        "无指近指间": {
+          "min": 30.33,
+          "max": 61.98,
+          "frames": 0,
+          "worst": 130
+        },
+        "无指远指间": {
+          "min": 19.72,
+          "max": 42.54,
+          "frames": 0,
+          "worst": 652
+        },
+        "小指掌指": {
+          "min": 43.2,
+          "max": 59.34,
+          "frames": 0,
+          "worst": 131
+        },
+        "小指近指间": {
+          "min": 5.47,
+          "max": 63.03,
+          "frames": 0,
+          "worst": 663
+        },
+        "小指远指间": {
+          "min": 3.55,
+          "max": 49.63,
+          "frames": 0,
+          "worst": 538
+        },
+        "肘横移": {
+          "max": 22.3,
+          "p99": 11.99,
+          "worst": 826,
+          "frames": 29
+        }
+      },
+      "bad": 567,
+      "cross": 0
+    },
+    "R": {
+      "joints": {
+        "腕屈伸": {
+          "min": -0.0,
+          "max": -0.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "腕侧偏": {
+          "min": -0.0,
+          "max": -0.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "肘屈曲": {
+          "min": 5.69,
+          "max": 5.69,
+          "frames": 832,
+          "worst": 0
+        },
+        "前臂旋转": {
+          "min": 0.42,
+          "max": 0.42,
+          "frames": 0,
+          "worst": 15
+        },
+        "食指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "食指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "食指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "肘横移": {
+          "max": 3.17,
+          "p99": 1.47,
+          "worst": 409,
+          "frames": 0
+        }
+      },
+      "bad": 832,
+      "cross": 0
+    }
+  },
+  "after": {
+    "L": {
+      "joints": {
+        "腕屈伸": {
+          "min": -29.8,
+          "max": -5.44,
+          "frames": 0,
+          "worst": 272
+        },
+        "腕侧偏": {
+          "min": -14.8,
+          "max": 14.8,
+          "frames": 0,
+          "worst": 627
+        },
+        "肘屈曲": {
+          "min": 35.69,
+          "max": 105.59,
+          "frames": 0,
+          "worst": 819
+        },
+        "前臂旋转": {
+          "min": -49.8,
+          "max": 31.84,
+          "frames": 0,
+          "worst": 608
+        },
+        "食指掌指": {
+          "min": 0.0,
+          "max": 34.36,
+          "frames": 0,
+          "worst": 663
+        },
+        "食指近指间": {
+          "min": 27.46,
+          "max": 64.7,
+          "frames": 0,
+          "worst": 161
+        },
+        "食指远指间": {
+          "min": 15.28,
+          "max": 42.34,
+          "frames": 0,
+          "worst": 80
+        },
+        "中指掌指": {
+          "min": -0.0,
+          "max": 55.52,
+          "frames": 0,
+          "worst": 626
+        },
+        "中指近指间": {
+          "min": 10.74,
+          "max": 65.92,
+          "frames": 0,
+          "worst": 127
+        },
+        "中指远指间": {
+          "min": 2.47,
+          "max": 44.46,
+          "frames": 0,
+          "worst": 127
+        },
+        "无指掌指": {
+          "min": 13.36,
+          "max": 50.32,
+          "frames": 0,
+          "worst": 141
+        },
+        "无指近指间": {
+          "min": 30.33,
+          "max": 61.73,
+          "frames": 0,
+          "worst": 129
+        },
+        "无指远指间": {
+          "min": 19.72,
+          "max": 42.42,
+          "frames": 0,
+          "worst": 163
+        },
+        "小指掌指": {
+          "min": 43.5,
+          "max": 59.0,
+          "frames": 0,
+          "worst": 130
+        },
+        "小指近指间": {
+          "min": 5.47,
+          "max": 62.68,
+          "frames": 0,
+          "worst": 463
+        },
+        "小指远指间": {
+          "min": 3.55,
+          "max": 49.43,
+          "frames": 0,
+          "worst": 431
+        },
+        "肘横移": {
+          "max": 4.04,
+          "p99": 3.64,
+          "worst": 402,
+          "frames": 0
+        }
+      },
+      "bad": 0,
+      "wrist_speed_peak_mm_frame": 11.55,
+      "wrist_accel_peak_mm_frame2": 2.65,
+      "cross": 0,
+      "peak_steps": {
+        "L_Upperarm": 2.1,
+        "L_Forearm": 3.34,
+        "L_Hand": 2.08,
+        "L_Thumb1": 2.61,
+        "L_Thumb2": 2.61,
+        "L_Thumb3": 3.97,
+        "L_Index1": 3.96,
+        "L_Index2": 3.76,
+        "L_Index3": 4.05,
+        "L_Mid1": 3.96,
+        "L_Mid2": 4.27,
+        "L_Mid3": 3.98,
+        "L_Ring1": 4.06,
+        "L_Ring2": 2.68,
+        "L_Ring3": 1.91,
+        "L_Pinky1": 2.28,
+        "L_Pinky2": 4.42,
+        "L_Pinky3": 3.01
+      }
+    },
+    "R": {
+      "joints": {
+        "腕屈伸": {
+          "min": -29.8,
+          "max": -29.8,
+          "frames": 0,
+          "worst": 0
+        },
+        "腕侧偏": {
+          "min": -14.8,
+          "max": -14.8,
+          "frames": 0,
+          "worst": 0
+        },
+        "肘屈曲": {
+          "min": 87.51,
+          "max": 87.72,
+          "frames": 0,
+          "worst": 13
+        },
+        "前臂旋转": {
+          "min": 34.43,
+          "max": 34.73,
+          "frames": 0,
+          "worst": 0
+        },
+        "食指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "食指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "食指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "中指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "无指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指掌指": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指近指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "小指远指间": {
+          "min": 18.0,
+          "max": 18.0,
+          "frames": 0,
+          "worst": 0
+        },
+        "肘横移": {
+          "max": 2.85,
+          "p99": 2.34,
+          "worst": 396,
+          "frames": 0
+        }
+      },
+      "bad": 0,
+      "wrist_speed_peak_mm_frame": 8.56,
+      "wrist_accel_peak_mm_frame2": 1.35,
+      "cross": 0,
+      "peak_steps": {
+        "R_Upperarm": 0.03,
+        "R_Forearm": 0.06,
+        "R_Hand": 0.0,
+        "R_Thumb1": 0.0,
+        "R_Thumb2": 0.0,
+        "R_Thumb3": 0.0,
+        "R_Index1": 0.0,
+        "R_Index2": 0.0,
+        "R_Index3": 0.0,
+        "R_Mid1": 0.0,
+        "R_Mid2": 0.0,
+        "R_Mid3": 0.0,
+        "R_Ring1": 0.0,
+        "R_Ring2": 0.0,
+        "R_Ring3": 0.0,
+        "R_Pinky1": 0.0,
+        "R_Pinky2": 0.0,
+        "R_Pinky3": 0.0
+      }
+    }
+  },
+  "contacts": [
+    {
+      "event": 0,
+      "side": "L",
+      "start": 157,
+      "end": 828,
+      "object": "watering_can",
+      "replay_pad_drift_p95_mm": 14.06,
+      "contact_fraction": 1.0,
+      "worst_frame": 744,
+      "distance_p95_mm": 0.1,
+      "hand_depth_max_mm": 0.78,
+      "depth_worst_frame": 204
+    }
+  ],
+  "refinement": "contact-stance-1.0",
+  "temporal_solve": true,
+  "girdle_smoothing_frames": 2,
+  "sequence_contact_parent": "801c4aa403e3c1c857140bef26b9999c9237811068de39ef626bd511cde9d707",
+  "worker_skin_sha256": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+  "scene_renderer_sha256": "07d6a97b60132df640dd72c05fdaab846d95808e7f9023c5545659a84a1c6edb",
+  "episode": "episode_000025",
+  "task": "watering_plants_left_arm",
+  "views": {
+    "tasks": [
+      "b70e239589acccb6a5c85be34e3f92d713760c03218d1cc1a66cfe1bab5c532f",
+      "b11b20ed0e3d86a50e63f262930d9fb3ea67f69f47977cc75020f67983e06bad",
+      "6ec0db0ef4b1a15bc05b433e675a33022e06ffa6699b2d0edfe82d397cf628ba",
+      "0ea667a9dc0d9277bb16656bc8489148f6bf0f8c20519657e30d034c5686ca98"
+    ],
+    "front": [
+      "b70e239589acccb6a5c85be34e3f92d713760c03218d1cc1a66cfe1bab5c532f",
+      "1255f5318ffa0848dd505eabe59d7a6b3e784d3778b62a3a176d4f014e401c85",
+      "6ec0db0ef4b1a15bc05b433e675a33022e06ffa6699b2d0edfe82d397cf628ba",
+      "0ea667a9dc0d9277bb16656bc8489148f6bf0f8c20519657e30d034c5686ca98"
+    ]
+  },
+  "frame_rate": 30,
+  "video": {
+    "key": "watering_plants_left_arm",
+    "frames": 832,
+    "sources": [
+      "hstack-640x360-30p-crf16-v1",
+      "51faaae6c90c614c58fa2e3fc52d7a7e80cce478ed81d8c373b3e9dec35229a6",
+      "35d9538d63eae075ea49ec9368d60ffcfcaf29d221dd68b2f7dc56cf395831e5"
+    ],
+    "sha256": "d582df9be3aa4498bd14ca89c7e4683bc2feddd96b8e38b78da668dd8e909401",
+    "episode": "episode_000025"
+  },
+  "worker_eye_video": null,
+  "source_archive": "InternData-A1-逐任务IK/watering_plants_left_arm.zip"
+}

@@ -6,11 +6,16 @@ Uses only the Python standard library; never starts a simulator or changes input
 """
 
 import argparse
+import base64
 import hashlib
+import io
 import json
+import mmap
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import zipfile
 
 
 def digest(path):
@@ -151,6 +156,94 @@ def verify(args):
     print(f"SNAPSHOT_OK: {len(manifest['files'])} files; does not certify external runtime assets")
 
 
+def capture_page(args):
+    """Preserve the exact embedded replay packages, not a reconstruction of them."""
+    manifest = read(args.snapshot / 'manifest.json')
+    records = {p.stem: read(p) for p in (args.evidence / 'tasks').glob('*.json')}
+    seen, code, config, bundles = {}, {}, {}, {}
+    pattern = rb'<script type="application/octet-stream" id="(v|cfg|eye)-([a-zA-Z0-9_]+)">([^<]+)</script>'
+    with args.page.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as page:
+        match = re.search(rb'<script type="application/json" id="data">([^<]+)</script>', page)
+        require(match is not None, 'Missing gallery task index')
+        rows = {r['k']: r for r in json.loads(match[1])}
+        require(rows.keys() == records.keys(), 'Gallery and frozen task keys differ')
+        page_hash = hashlib.sha256(page).hexdigest()
+        for match in re.finditer(pattern, page):
+            kind, key = match[1].decode(), match[2].decode()
+            require(key in records and kind not in seen.get(key, {}), 'Unknown/duplicate gallery entry')
+            raw = base64.b64decode(match[3], validate=True)
+            h = hashlib.sha256(raw).hexdigest()
+            seen.setdefault(key, {})[kind] = h
+            record = records[key]
+            if kind == 'v':
+                require(h == record['video']['sha256'], f'Gallery video differs: {key}')
+            elif kind == 'cfg':
+                with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                    require(archive.testzip() is None, f'Corrupt ZIP: {key}')
+                    cfg = json.loads(archive.read('config.json'))
+                    motion = hashlib.sha256(archive.read('worker.npz')).hexdigest()
+                    require(motion == cfg['worker_sha256'] == record['motion_sha256'] == rows[key]['sha'],
+                            f'Gallery motion mismatch: {key}')
+                    require(cfg['video']['sha256'] == record['video']['sha256'], f'Gallery config/video: {key}')
+                    for view in cfg['views']:
+                        receipt = json.loads(archive.read(view + '/render.json'))
+                        camera = hashlib.sha256(archive.read(view + '/extrinsics.npz')).hexdigest()
+                        require(receipt['inputs'] == record['views'][view]['render']['inputs'] and
+                                receipt['inputs'][0] == motion and receipt['inputs'][1] == camera,
+                                f'Gallery camera mismatch: {key}/{view}')
+                    for name, field in [('worker_skin.py', 'worker_skin_sha256'),
+                                        ('camera_renderer.py', 'scene_renderer_sha256')]:
+                        require(field in cfg and hashlib.sha256(archive.read(name)).hexdigest() == cfg[field],
+                                f'Pinned renderer mismatch: {key}/{name}')
+                    # Public Git retains small code and configuration; private checkpoint
+                    # retains original ZIP including motion/cameras and licensed scene refs.
+                    methods = {}
+                    for name in archive.namelist():
+                        suffix = Path(name).suffix
+                        if suffix not in ('.py', '.cc', '.cpp', '.sh', '.js', '.yaml', '.yml'):
+                            continue
+                        data = archive.read(name)
+                        sha = hashlib.sha256(data).hexdigest()
+                        relative = 'published-code/' + sha + suffix
+                        target = args.evidence / relative
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        if target.exists():
+                            require(digest(target) == sha, 'Code blob collision')
+                        else:
+                            target.write_bytes(data)
+                        methods[name] = {'sha256': sha, 'blob': relative}
+                    code[key] = methods
+                    config[key] = cfg
+                    write(args.evidence / 'published-configs' / (key + '.json'), cfg)
+                relative = 'published-bundles/' + key + '.zip'
+                target = args.snapshot / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.exists():
+                    require(digest(target) == h, 'Refusing to replace a different replay bundle')
+                else:
+                    target.write_bytes(raw)
+                bundles[relative] = {'sha256': h, 'bytes': len(raw)}
+        require(all({'v', 'cfg'} <= seen.get(key, {}).keys() for key in rows), 'Missing embedded video/config')
+        for key, kinds in seen.items():
+            eye = config[key].get('worker_eye_video')
+            require(bool(eye) == ('eye' in kinds), f'Supplementary view missing: {key}')
+            if eye:
+                require(eye['sha256'] == kinds['eye'], f'Supplementary video mismatch: {key}')
+        require(hashlib.sha256(page).hexdigest() == page_hash, 'Gallery changed during audit')
+    manifest['files'].update(bundles)
+    manifest['page'] = {'path': str(args.page), 'sha256': page_hash,
+                        'status': 'embedded_media_motion_cameras_and_renderer_sources_verified'}
+    manifest['caveats'] = [c for c in manifest['caveats'] if not c.startswith('Renderer source at freeze')]
+    manifest['caveats'].append('Use exact published-bundles renderer sources for replay; code/ captures working files at freeze time.')
+    write(args.snapshot / 'manifest.json', manifest)
+    write(args.evidence / 'manifest.json', manifest)
+    write(args.evidence / 'published-code-index.json', code)
+    write(args.evidence / 'page-audit.json', {'page_sha256': page_hash, 'tasks': len(rows),
+          'embedded': seen, 'issues': [], 'status': 'matches_frozen_local_cache',
+          'bundles_bytes': sum(r['bytes'] for r in bundles.values())})
+    print(f'GALLERY_OK: {len(rows)} embedded triplets and exact replay bundles preserved')
+
+
 def runtime(args):
     record = read(args.record)
     mappings = []
@@ -195,6 +288,11 @@ def main():
     p = commands.add_parser('verify')
     p.add_argument('--snapshot', type=Path, required=True)
     p.set_defaults(func=verify)
+    p = commands.add_parser('capture-page')
+    p.add_argument('--snapshot', type=Path, required=True)
+    p.add_argument('--evidence', type=Path, required=True)
+    p.add_argument('--page', type=Path, required=True)
+    p.set_defaults(func=capture_page)
     p = commands.add_parser('check-runtime')
     p.add_argument('--record', type=Path, required=True)
     p.add_argument('--map-root', action='append', default=[])
