@@ -125,3 +125,6 @@ MUJOCO_LOG.TXT
 !/work/a1-hoi-refinement/viewer.html
 !/work/a1-recorded-camera/viewer.html
 !/work/a1-three-view-review/viewer.html
+
+# Shared task-level IK policy; generated motions stay outside the repository.
+!/work/a1-generic-ik-v1/rule.json
