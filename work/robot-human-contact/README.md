@@ -27,12 +27,15 @@ frames. Do not replace the approved gallery with its outputs automatically.
    bounded root translation, with source-time velocity and smoothness terms.
    Approach follows the robot reference; hold follows object-local contact;
    retreat follows the source robot and finger closure uses common smooth phase
-   functions. Contact-anchored bidirectional IK initializes the bounded temporal
-   pass initializes the trajectory. The window backend uses bidirectional pose
+   functions. Contact-anchored bidirectional IK initializes the trajectory.
+   The window backend uses bidirectional pose
    seeds with a global velocity-bound projection, so a poor initial frame cannot
    simply propagate through a causal filter. No frame edits.
    Native hand samples supply SDF collision Jacobians during approach, hold and
    release; inactive-hand samples move with the shared body root.
+   Actual contact targets take priority over the wrist initialization. The
+   source robot wrist is a motion cue, not human wrist ground truth. Contact
+   costs ramp through approach/release using the same rule in every job.
 5. Independently check complete native-skin trajectories, source hashes, exact
    official cameras, time, bone lengths, contact gaps and scene penetration.
    Geometry passing is **not** visual approval or physical force validation.
@@ -155,6 +158,27 @@ Server experiment directory: `RUN/robot-human-contact-v1/`.
   three parcel episodes; adds pose-seed projection and optimizer scaling fixes.
 - `cross-batch08/`: the same cohort, adding native-hand surface constraints and
   geometry-derived contact patches. It saves its own immutable code snapshot.
+- `cross-batch09/`: the same cohort, prioritizing contacts over wrist seeds and
+  using phase-dependent contact weights. This is still the development cohort;
+  repeated tuning on it is not evidence of held-out generalization.
+
+Completed reports:
+
+| Run | Jobs | Result |
+| --- | ---: | --- |
+| `all-batch06` | 90 | 66 missing expected caches, 2 extraction failures, 2 unsupported contacts, 3 failed static fits, 8 failed motion solves, 9 failed geometry checks |
+| `cross-batch07` | 8 | 4 failed motion solves, 2 failed geometry checks, 2 failed static fits |
+| `cross-batch08` | 8 | 4 failed motion solves, 1 failed geometry check, 2 failed static fits, 1 fit-result serialization error |
+| `cross-batch09` | 8 | 6 failed motion solves, 2 failed static fits; 10/12 static grasps passed, zero complete clips passed |
+
+None of these runs produced an accepted complete clip. Batch 06's detailed
+classification is in `all-batch06-detailed-report.json`, produced separately
+with the newer reporter; the original experiment results are retained.
+Batch 09 demonstrates that increasing contact priority alone did not repair
+the trajectory optimizer: it terminated on QP infeasibility or iteration limits
+for every job that reached refinement. This branch is an experimental baseline,
+not a recommended production configuration or an improvement over approved
+videos. Do not scale this failure mode to the full dataset.
 
 Read each directory's `batch.json`, `results.json`, stage logs and per-job
 `verification.json`. A process exit of zero means the batch completed, not that
@@ -166,8 +190,13 @@ end-to-end 4090 production throughput has been established.
 The original support-root AABB can encompass a warehouse. `support_cache.py`
 therefore identifies the connected horizontal faces actually hit by source
 contact rays, instead of filling the whole root AABB with a table-height slab.
-Full support-mesh signed distances assume closed geometry; open scene meshes
-require additional topology/triangle-intersection verification before acceptance.
+Full support-mesh signed distances assume closed geometry. The latest verifier
+checks native-hand edges and swept vertices against open support triangles
+instead of interpreting their ambiguous signed distances as penetration depth.
+This fixes an invalid measurement, not the underlying motion. Rechecking parcel
+episode 000003 from batch 08 still rejected 15 hand-frame rows: four with open
+support intersections and eleven with contact gaps above 10 mm. The verifier
+hash and limitations are recorded separately; old reports are not overwritten.
 
 Learned natural-grasp candidates remain an important missing component:
 [GrabNet](https://github.com/otaheri/GrabNet) and
@@ -176,3 +205,29 @@ neither pretrained model nor MANO is loaded in this experiment. Geometry and
 joint bounds alone do not establish human-like motion. The official SPIDER MPC
 and HOI-Retarget NLP are also not executed here; their method ideas and the
 actual reused ContactOpt/Mink code are distinguished above.
+
+## Generalization contract and next integration decision
+
+The intended reusable mapping is robot grasp region/timing → human grasp
+candidates → object-frame contact fitting → bounded continuous arm motion.
+Grasp candidates must be selected using the original region and scene geometry;
+an unconstrained object-grasp generator can choose an unreachable opposite side.
+Learned candidates from GrabNet are a proposed replacement for the weak grasp
+initialization, not an already integrated dependency. Its official inference
+requires pretrained CoarseNet/RefineNet and MANO models.
+[GOAL](https://github.com/otaheri/GOAL) is also relevant as a whole-body grasp and
+approach prior, but is not a drop-in continuation model for a fixed pouring,
+drawer or cloth trajectory. No GOAL model is executed here.
+
+Task-level adapters may describe geometry/contact semantics (rigid object,
+articulated link, deforming material point). They must not contain episode IDs,
+hand-authored world offsets, frame numbers or copied successful human motions.
+Record automatically derived episode contacts and solutions as outputs, not as
+new tuned input rules. Freeze one policy, then evaluate fresh episodes across
+different scenes; keep every failure in the denominator. After development on
+the eight-job cohort, a separate held-out cohort is required.
+
+The renderer is downstream of validation. Production acceptance also needs
+full ego/front visual review, including camera occlusion and naturalness. No
+end-to-end render throughput or production completion date is claimed until
+complete clips pass. More GPUs cannot fix a systematically invalid mapping.

@@ -19,6 +19,7 @@ def fk(local, parents, world):
 class Skin:
     def __init__(self, cache, prior, side):
         z = np.load(cache)
+        self.triangles = z["tri"]
         ids = z["ids"]
         w = z["weights"]
         self.names = [v.split("/")[-1] for v in prior["names"]]

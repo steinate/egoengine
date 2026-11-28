@@ -155,6 +155,7 @@ def run(run_root, contacts, grasps, source, out, window_backend=False):
     targets = {}
     pads = {}
     active = {}
+    closure_weight = {}
     for s in sides:
         ev = []
         for i, e in enumerate(record["events"]):
@@ -200,11 +201,27 @@ def run(run_root, contacts, grasps, source, out, window_backend=False):
         targets[s] = goals
         pads[s] = ps
         active[s] = mask
+        weight = np.zeros(n)
+        for e in ev:
+            b, end = e["contact_start"], e["end_exclusive"]
+            for f in range(n):
+                if f < b:
+                    a = ease((times[f] - times[b] + 0.5) / 0.5)
+                elif f < end:
+                    a = 1.0
+                else:
+                    a = 1 - ease((times[f] - times[min(end, n - 1)]) / 0.8)
+                weight[f] = max(weight[f], a)
+        closure_weight[s] = weight
         for frame in ["wrist", "pad0", "pad1"]:
             t = mink.FrameTask(
                 s + "_" + frame,
                 "site",
-                position_cost=500,
+                position_cost=(
+                    config["rule"]["wrist_position_cost"]
+                    if frame == "wrist"
+                    else config["rule"]["contact_cost"]
+                ),
                 orientation_cost=(
                     config["rule"]["wrist_orientation_cost"] if frame == "wrist" else 0
                 ),
@@ -225,10 +242,15 @@ def run(run_root, contacts, grasps, source, out, window_backend=False):
         k = 0
         for s in sides:
             goal = targets[s][f]
+            weight = closure_weight[s][f]
+            tasks[k].set_position_cost(
+                100 * (1 - weight) + config["rule"]["wrist_position_cost"] * weight
+            )
             tasks[k].set_target(mink.SE3.from_matrix(goal))
             k += 1
             for j, pad in enumerate(pads[s][f]):
                 model.site_pos[model.site(s + "_pad" + str(j)).id] = pad
+                tasks[k].set_position_cost(config["rule"]["contact_cost"] * weight)
                 tasks[k].set_target(
                     mink.SE3.from_translation(goal[:3, :3] @ pad + goal[:3, 3])
                 )

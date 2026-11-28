@@ -20,13 +20,20 @@ def verify(run, contacts, folder):
     support_trees = []
     if report.get("support_cache"):
         import open3d as o3d
+        import trimesh
         from surface_cache import mesh_scene
 
         supports = json.loads(Path(report["support_cache"]).read_text())
         assert supports["source_contacts_sha256"] == sha(contacts / "contacts.json")
         for s in supports["supports"]:
             assert sha(s["mesh"]) == s["mesh_sha256"]
-            support_trees.append(mesh_scene(np.load(s["mesh"])["tri"]))
+            tri = np.load(s["mesh"])["tri"]
+            mesh = trimesh.Trimesh(
+                vertices=tri.reshape(-1, 3),
+                faces=np.arange(len(tri) * 3).reshape(-1, 3),
+                process=True,
+            )
+            support_trees.append((mesh_scene(tri), bool(mesh.is_watertight)))
     worker = np.load(folder / "worker.npz")
     rig = np.load(run / "human41/output/worker-mocap-prior.npz")
     assert sha(job["trajectory"]) == record["source_trajectory_sha256"]
@@ -53,6 +60,20 @@ def verify(run, contacts, folder):
     rows = []
     for side in "LR":
         skin = Skin(run / "a1-slender-grip" / ("skin-" + side + ".npz"), rig, side)
+        edges = np.unique(
+            np.sort(
+                np.concatenate(
+                    [
+                        skin.triangles[:, [0, 1]],
+                        skin.triangles[:, [1, 2]],
+                        skin.triangles[:, [2, 0]],
+                    ]
+                ),
+                axis=1,
+            ),
+            axis=0,
+        )
+        previous_xyz = None
         events = []
         for i, event in enumerate(record["events"]):
             if event["side"] != side:
@@ -82,6 +103,7 @@ def verify(run, contacts, folder):
             )
             depth = 0.0
             support_depth = 0.0
+            support_crossings = 0
             gap = None
             for path, T, sdf in fields:
                 if len(T) != len(G):
@@ -111,11 +133,32 @@ def verify(run, contacts, folder):
                     )
                     gap = float(min(max(D[0, 0], D[1, 1]), max(D[0, 1], D[1, 0])))
             if support_trees:
-                for tree in support_trees:
-                    sd = tree.compute_signed_distance(
-                        o3d.core.Tensor(xyz.astype("f")), nthreads=1, nsamples=3
-                    ).numpy()
-                    support_depth = max(support_depth, -float(sd.min()) * 1000)
+                for tree, closed in support_trees:
+                    if closed:
+                        sd = tree.compute_signed_distance(
+                            o3d.core.Tensor(xyz.astype("f")), nthreads=1, nsamples=3
+                        ).numpy()
+                        support_depth = max(support_depth, -float(sd.min()) * 1000)
+                    else:
+                        # Signed inside/outside is undefined for open meshes.
+                        # Check surface intersections and swept vertices instead.
+                        starts, ends = xyz[edges[:, 0]], xyz[edges[:, 1]]
+                        if previous_xyz is not None:
+                            starts = np.concatenate([starts, previous_xyz])
+                            ends = np.concatenate([ends, xyz])
+                        delta = ends - starts
+                        length = np.linalg.norm(delta, axis=1)
+                        use = length > 0.0002
+                        t = tree.cast_rays(
+                            o3d.core.Tensor(np.c_[starts[use], delta[use]].astype("f")),
+                            nthreads=1,
+                        )["t_hit"].numpy()
+                        support_crossings += int(
+                            (
+                                (t * length[use] > 0.0001)
+                                & ((1 - t) * length[use] > 0.0001)
+                            ).sum()
+                        )
             else:
                 for support in record["supports"]:
                     lo, hi = np.asarray(support["bounds"])
@@ -129,29 +172,35 @@ def verify(run, contacts, folder):
                     crossings=cross,
                     object_depth_mm=depth,
                     support_depth_mm=support_depth,
+                    support_surface_crossings=support_crossings,
                     contact_gap_mm=gap,
                 )
             )
+            previous_xyz = xyz
     failures = [
         r
         for r in rows
         if r["crossings"]
         or r["object_depth_mm"] > 4
         or r["support_depth_mm"] > 4
+        or r["support_surface_crossings"] > 0
         or (r["contact_gap_mm"] is not None and r["contact_gap_mm"] > 10)
     ]
     arm_ok = all(
         r["joint_limits_satisfied"]
         and r["proxy_clearance_min_mm"] >= -1
-        and r["hold_wrist_error_p95_mm"] <= 10
-        and r["hold_wrist_error_max_mm"] <= 20
         and r["joint_speed_peak_deg_s"]
         <= report["rule"]["joint_velocity_degrees_s"] + 0.1
         for r in report["arms"].values()
     )
+    # The wrist seed is not human ground truth. Judge actual fingertip contacts
+    # and skin penetration above; retain wrist tracking errors as diagnostics.
     if report.get("whole_body"):
         arm_ok = (
-            arm_ok and report["shared_root_speed_peak_m_s"] <= 0.12 * np.sqrt(3) + 0.001
+            arm_ok
+            and report["shared_root_speed_peak_m_s"]
+            <= report.get("shared_root_velocity_limit_m_s_per_axis", 0.12) * np.sqrt(3)
+            + 0.001
         )
     result = dict(
         status=(
@@ -162,6 +211,7 @@ def verify(run, contacts, folder):
         arm_checks_pass=bool(arm_ok),
         arm_metrics=report["arms"],
         worker_sha256=sha(folder / "worker.npz"),
+        verifier_sha256=sha(__file__),
         source_hashes_unchanged=True,
         official_camera_exact=True,
         time_exact=True,
@@ -170,6 +220,10 @@ def verify(run, contacts, folder):
         max_object_depth_mm=max(r["object_depth_mm"] for r in rows),
         max_support_depth_mm=max(r["support_depth_mm"] for r in rows),
         crossing_frames=sum(r["crossings"] > 0 for r in rows),
+        support_surface_crossing_frames=sum(
+            r["support_surface_crossings"] > 0 for r in rows
+        ),
+        open_support_meshes=sum(not closed for _, closed in support_trees),
         failed_rows=failures,
         limitations=[
             "No dynamic force test",

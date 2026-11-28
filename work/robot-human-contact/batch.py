@@ -176,6 +176,8 @@ def main():
             "summary",
             a.data_python,
             "summarize.py",
+            "--coarse-motion",
+            out / "motion",
             "--catalog",
             out / "catalog.json",
             "--contacts",

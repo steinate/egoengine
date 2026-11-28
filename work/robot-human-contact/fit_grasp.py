@@ -38,7 +38,9 @@ def solve(rig, skin, side, event, steps=800, context=None):
     hand_anchors = np.stack([original[ids].mean(0) for ids in skin.tip[:2]])
     targets = np.asarray(event["anchors_object_local_m"])
     center = targets.mean(0)
-    patch_radius_mm = min(20.0, 0.35 * np.linalg.norm(targets[1] - targets[0]) * 1000)
+    patch_radius_mm = float(
+        min(20.0, 0.35 * np.linalg.norm(targets[1] - targets[0]) * 1000)
+    )
     axis = targets[1] - targets[0]
     axis /= np.linalg.norm(axis)
     approach = np.asarray(event["approach_axis_object_local"])
