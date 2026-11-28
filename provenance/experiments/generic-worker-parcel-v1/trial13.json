@@ -1,0 +1,159 @@
+{
+  "code": {
+    "compose.py": "fa841826b13e9681d3ba700eaed99f6410df5d7999283b37863e518527dedc56",
+    "geometry.py": "16e5a34cbbba9aba44ae5659bf7d730bd2228512ef30292faffec404b96b329d",
+    "grasp_fit.py": "8e038ebe227fd86b7ce67964754d5c58e5d08635fd636f2dc64ec5cf4cb34e72",
+    "prepare.py": "41d2bc96536ea7f787a09654d5a1acafcd33992bac7d5f87ae5ce5f7eb1d3f8f",
+    "render_batch.py": "ebf8f988cf34dc10ad4c42f719de8a04a9062fcdea13d006ab0587b64a3abfb0",
+    "render_preview.py": "ef73e296862f2a5eea1da66158bd8d30f017d7d53727cbdb388567d03678211f",
+    "requirements.lock.txt": "8f303fa0174c67e25c87266d844deb2947c3d41cbe25075d594193949f767bb3",
+    "rule.json": "ac0890719e2574b857c56dc912baa70b47dde8d96ccae75189940b17e3934106",
+    "run_batch.py": "50504481294b0b8341206daab087ae62c53c0951e103e12529433ebe06dc6f7b",
+    "solve.py": "b8df9888c9d1b8a01987da525ba0eb8eda4aa9850a1e6d99375dc9f5ad4aec8d",
+    "verify.py": "f45e14845ec9a225f1db77d976ade5c038adce179aa04afd15feb3af71ccef87"
+  },
+  "rule": {
+    "schema": "robot-contact-human-ik/v1",
+    "baseline": "human-ego-review-20261128",
+    "task": "pick_the_package_on_conveyor",
+    "episodes": [
+      "episode_000003",
+      "episode_000006",
+      "episode_000016"
+    ],
+    "object": "package_0",
+    "side": "L",
+    "grasp_region": "demonstrated robot finger surface patches",
+    "grasp_family": "opposed pinch of padded mailer",
+    "gripper_threshold_m": 0.084,
+    "approach_seconds": 3.5,
+    "contact_lead_seconds": 0.1,
+    "shoulder_degrees": [
+      [
+        -150,
+        150
+      ],
+      [
+        -110,
+        110
+      ],
+      [
+        -150,
+        150
+      ]
+    ],
+    "elbow_degrees": [
+      5,
+      140
+    ],
+    "forearm_degrees": [
+      -75,
+      75
+    ],
+    "wrist_degrees": [
+      [
+        -45,
+        45
+      ],
+      [
+        -20,
+        20
+      ]
+    ],
+    "joint_velocity_degrees_s": 120,
+    "stance": "one constant upright root per episode on robot side",
+    "ik_backend": "mink==1.4.0",
+    "qp_solver": "daqp",
+    "iterations_per_frame": 24,
+    "contact_cost": 40,
+    "wrist_position_cost": 40,
+    "wrist_orientation_cost": 10,
+    "posture_cost": 0.03,
+    "minimum_clearance_m": 0.003,
+    "qa": {
+      "pad_error_mm": 6,
+      "penetration_mm": 4,
+      "finger_crossings": 0,
+      "wrist_step_mm": 35,
+      "elbow_step_mm": 12,
+      "wrist_acceleration_mm_frame2": 12
+    },
+    "physical_claim": "kinematic contact plausibility only; recorded object replay",
+    "episode_overrides": false,
+    "clavicle_degrees": [
+      -35,
+      10
+    ]
+  },
+  "start_unix_s": 1795874491.063746,
+  "status": "geometry_rejected",
+  "prepare_python": "/mnt/data/ganwanshui/miniconda3/envs/simbox/bin/python",
+  "ik_python": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-generic-ik-v1/env/bin/python",
+  "run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+  "results": {
+    "episode_000003": {
+      "episode": "episode_000003",
+      "worker_sha256": "2e4f1b87d073fbf1befe09d8e25dba9237ef7232b16a66ff6ab8ba65d3da4eaa",
+      "frames": 414,
+      "source_trajectory_unchanged": true,
+      "source_scene_unchanged": true,
+      "official_camera_exact": true,
+      "time_axis_exact": true,
+      "bone_lengths_preserved": true,
+      "body_root_constant": true,
+      "proxy_clearance_min_mm": 1.845624072323762,
+      "proxy_collision_frames": [],
+      "hand_object_penetration_all_frames_max_mm": 12.514451499828068,
+      "hand_object_penetration_hold_max_mm": 12.514451499828068,
+      "hand_belt_penetration_max_mm": 14.996022060128622,
+      "finger_cross_frames": [],
+      "coarse_solver_pass": false,
+      "visual_review": "pending",
+      "dynamic_physics": "not_required_not_tested",
+      "geometry_pass": false
+    },
+    "episode_000006": {
+      "episode": "episode_000006",
+      "worker_sha256": "d9164833d8d1eea5d7faccef5a6ce2a3bcc9779d74886dfbdb8f588ce201b189",
+      "frames": 383,
+      "source_trajectory_unchanged": true,
+      "source_scene_unchanged": true,
+      "official_camera_exact": true,
+      "time_axis_exact": true,
+      "bone_lengths_preserved": true,
+      "body_root_constant": true,
+      "proxy_clearance_min_mm": 2.999999999999434,
+      "proxy_collision_frames": [],
+      "hand_object_penetration_all_frames_max_mm": 20.984966056117504,
+      "hand_object_penetration_hold_max_mm": 14.498901729558492,
+      "hand_belt_penetration_max_mm": 14.999504234453509,
+      "finger_cross_frames": [],
+      "coarse_solver_pass": false,
+      "visual_review": "pending",
+      "dynamic_physics": "not_required_not_tested",
+      "geometry_pass": false
+    },
+    "episode_000016": {
+      "episode": "episode_000016",
+      "worker_sha256": "7f529c3a25249692ff71a9794f00c4ceeef86831ddf6cef9742f7c2c21894208",
+      "frames": 432,
+      "source_trajectory_unchanged": true,
+      "source_scene_unchanged": true,
+      "official_camera_exact": true,
+      "time_axis_exact": true,
+      "bone_lengths_preserved": true,
+      "body_root_constant": true,
+      "proxy_clearance_min_mm": 15.71183562768131,
+      "proxy_collision_frames": [],
+      "hand_object_penetration_all_frames_max_mm": 21.73960520503548,
+      "hand_object_penetration_hold_max_mm": 5.658386238692778,
+      "hand_belt_penetration_max_mm": 14.9999767561666,
+      "finger_cross_frames": [],
+      "coarse_solver_pass": false,
+      "visual_review": "pending",
+      "dynamic_physics": "not_required_not_tested",
+      "geometry_pass": false
+    }
+  },
+  "wall_seconds": 62.89660906791687
+}

@@ -37,10 +37,11 @@ def verify(run, root, ep):
     assert np.allclose(worker['local'][:,:,:3,3],rig['base'][:,:3,3],atol=1e-6)
     model=mujoco.MjModel.from_xml_path(str(out/'ik-model.xml'));data=mujoco.MjData(model)
     params=np.load(out/'ik-parameters.npz')['q'];clearances=[]
-    for q in params:
+    for f,q in enumerate(params):
+        data.mocap_pos[0]=z['camera2env_head'][f,:3,3]
         data.qpos[:]=q;mujoco.mj_forward(model,data)
         clearances.append(min(mujoco.mj_geomDistance(model,data,model.geom(a).id,model.geom(b).id,1.,None)
-                              for a in ('forearm_geom','wrist_geom') for b in ('torso','belt')))
+                              for a,b in [(a,b) for a in ('forearm_geom','wrist_geom') for b in ('torso','belt')]+[(a,'camera_guard') for a in ('upper_arm','forearm_geom','wrist_geom')]))
     field=run/'a1-hoi-quality/pick_the_package_on_conveyor/objects/package_0/field.npz';_,sdf=field_data(field)
     sk=Skin(run/'a1-slender-grip/skin-L.npz',rig,'L');cross=[];penetration=[];table=[]
     rotations=Rotation.from_quat(z['package_0/orientation'][:,[1,2,3,0]]).as_matrix()

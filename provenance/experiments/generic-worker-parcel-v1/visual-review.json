@@ -1,0 +1,13 @@
+{
+  "trial11": {
+    "episode_000003": {
+      "status": "rejected",
+      "evidence": "private inspect003.jpg / frames 285, 306, 340",
+      "reason": "Sleeve crosses official camera, obscuring the grasp at lift. Do not publish."
+    }
+  },
+  "trial13": {
+    "status": "pending_render_and_visual_review",
+    "shared_change": "Seven active arm collision pairs; camera safety volume follows each original camera extrinsic. No episode overrides."
+  }
+}

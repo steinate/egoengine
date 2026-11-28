@@ -58,6 +58,8 @@ def build_model(rest, base, parents, names, world, pads, scene, rule):
     chest = g[ix('Spine02'),:3,3]
     ET.SubElement(wb, 'geom', name='torso', type='capsule',
                   fromto=vector(np.r_[chest+[0,0,-.24], chest+[0,0,-.02]]), size='.105')
+    camera_body=ET.SubElement(wb,'body',name='camera_guard_body',mocap='true',pos=vector(scene['head_camera_position']))
+    ET.SubElement(camera_body,'geom',name='camera_guard',type='sphere',size='.085')
     lo,hi = np.asarray(scene['support_bounds'])
     ET.SubElement(wb, 'geom', name='belt', type='box',
                   pos=vector((lo+hi)/2), size=vector((hi-lo)/2))
@@ -113,10 +115,11 @@ def set_targets(pad_tasks, wrist_task, target, pad_local):
 
 def broad_limits(model, rule):
     collision=mink.CollisionAvoidanceLimit(
-        model,geom_pairs=[(['forearm_geom','wrist_geom'],['torso','belt'])],
+        model,geom_pairs=[(['forearm_geom','wrist_geom'],['torso','belt']),
+                          (['upper_arm','forearm_geom','wrist_geom'],['camera_guard'])],
         minimum_distance_from_collisions=rule['minimum_clearance_m'],collision_detection_distance=.07)
-    if len(collision.geom_id_pairs) != 4:
-        raise RuntimeError('Expected four active collision pairs; check geometry masks')
+    if len(collision.geom_id_pairs) != 7:
+        raise RuntimeError('Expected seven active collision pairs; check geometry masks')
     return [mink.ConfigurationLimit(model),collision]
 
 
@@ -168,7 +171,8 @@ def solve_episode(args,ep,rule,here):
     start=max(0,contact-round(rule['approach_seconds']/dt))
     fingers=[ix('L_'+d+str(j)) for d in ('Thumb','Index','Mid','Ring','Pinky') for j in (1,2,3)]
     world=prepared['world'].copy();world[:3,:3]=np.diag([-1.,-1.,1.])
-    g0=fk(base[None],parents,world)[0];scene=meta['scene'];robot=np.asarray(scene['robot_position'])
+    g0=fk(base[None],parents,world)[0];scene=dict(meta['scene']);robot=np.asarray(scene['robot_position'])
+    scene['head_camera_position']=z['camera2env_head'][0,:3,3].tolist()
     target_y=min(robot[1]+.08,scene['near_edge_y']-.16)
     best=None;trials=[]
     sample=np.unique(np.linspace(contact,end-1,9).astype(int))
@@ -192,6 +196,8 @@ def solve_episode(args,ep,rule,here):
             worst=0.;elbow_pen=0.;rotation_error=0.;minimum_bend=10.;seedq=None;key_q=[]
             try:
                 for f in sample:
+                    cfg.data.mocap_pos[0]=z['camera2env_head'][f,:3,3]
+                    mujoco.mj_forward(model,cfg.data)
                     set_targets(pt,wt,target[f],pads)
                     for _ in range(150):
                         v=mink.solve_ik(cfg,tasks,.02,rule['qp_solver'],limits=limits,damping=1e-5)
@@ -228,6 +234,8 @@ def solve_episode(args,ep,rule,here):
     clear=target[contact].copy()
     clear[:3,3]=[target[contact,0,3],scene['near_edge_y']-.10,scene['support_z']+.20]
     cfg.update(seedq)
+    cfg.data.mocap_pos[0]=z['camera2env_head'][contact,:3,3]
+    mujoco.mj_forward(model,cfg.data)
     set_targets(pt,wt,clear,pads)
     post.set_target(seedq)
     for _ in range(180):
@@ -237,6 +245,8 @@ def solve_episode(args,ep,rule,here):
     cfg.update(q0)
     sequence=[];qs=[];errors=[]
     for f in range(n):
+        cfg.data.mocap_pos[0]=z['camera2env_head'][f,:3,3]
+        mujoco.mj_forward(model,cfg.data)
         desired=target[f].copy()
         posture_target=guide[f]
         if f < contact:

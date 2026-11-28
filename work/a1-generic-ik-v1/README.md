@@ -90,9 +90,26 @@ verification confirms unchanged scene/object inputs, timestamps and official
 camera matrices. Native bone lengths are preserved, roots are stationary and
 no digit intersections were detected. Arm proxy clearance is positive in all
 three clips after fixing MuJoCo collision masks (zero masks had caused Mink to
-exclude the requested pairs; construction now fails if all four are not active).
+exclude the requested pairs; construction now fails if requested pairs are not active).
 
 Surface-contact and hand/belt checks still reject this checkpoint. Do not label
 it physically validated or promote it into the approved gallery. Full videos
 are for a separate visual assessment of task-level reasonableness. This is an
 experimental shared solver, not a completed production conversion of 90 tasks.
+
+### Camera safety revision (trial13)
+
+Trial11 was visually rejected: the sleeve crossed the official camera during
+lift in episode 000003. The common model now includes a camera safety sphere
+against upper arm, forearm and wrist (seven active collision pairs total). It
+follows the original per-frame camera translation via a MuJoCo mocap body;
+rendered camera matrices are unchanged. This avoids treating tiny recorded
+camera movements as perfectly stationary. The three-episode solve and check
+completed in about 63 seconds with cached grasp candidates on this server;
+this is not an end-to-end rendering benchmark.
+
+Use `render_batch.py --run ... --output ...` with the IK Python to render all
+selected views, validate every receipt, and compose triplets. The wrapper pins
+the preserved renderer and skin-binding hashes. `review_page.py` makes an
+independent self-contained HTML from downloaded per-episode triplets and
+configs. Neither script updates the original gallery.
