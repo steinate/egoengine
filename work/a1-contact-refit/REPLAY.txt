@@ -1,0 +1,14 @@
+InternData-A1 / Worker / Isaac Sim 4.1
+
+index.json 每一行对应当前网页的一个任务。updated 表示采用本轮重新计算的动作，status 表示按质检标准评估的演示质量。每条都有原生 Worker 逐帧骨骼动画、两个机位的标定以及独立配置。metrics.json 记录发布前后的事件帧数及运动学指标。一个源帧可能同时属于两个交互事件。
+
+在已部署 InternDataEngine、原始场景和 Worker 资产的服务器上解压本包，执行下列命令。将路径换为本机实际位置。默认输出在工作区 a1-refit-replay 下。
+python3 replay_release.py --run-root /mnt/data/pengjiaqi/egoengine-workspace/run --task sort_the_rubbish_1l2r --check-only
+python3 replay_release.py --run-root /mnt/data/pengjiaqi/egoengine-workspace/run --task sort_the_rubbish_1l2r
+如原数据挂载位置不同，添加 --mount /sim-oss=/新机器/挂载点。每个视角的 pair.mp4 左栏是记录的机械臂、右栏是 Worker。重放使用已保存的关节解，无须重新优化。原数据集、Isaac Sim 和 Worker 授权资产须由现有部署提供。
+
+solver 目录保存投影、优化、时序、复验和发布代码。本轮使用原生 Worker 的关节和网格，借鉴 ContactOpt 的接触区域优化及 PhysHOI 的接触事件表示。统计来自记录轨迹重放。没有训练强化学习策略，也没有使用 VPoser 预训练模型。
+
+更新的任务还包含 joint-solution.npz。该文件记录修改过的关节索引及每帧本地变换。使用 --verify-saved-ik 原版worker.npz --check-only 可从原版骨架重新装配关节解，逐元素比对本次成片使用的动画。参与姿态先验试验的任务在配置中记录 Worker 动作库及其哈希。
+
+批量核对全部任务可执行 python3 verify_bundle.py --run-root /mnt/data/pengjiaqi/egoengine-workspace/run。此命令需要 NumPy 和更新任务的原骨架文件。proof 中保存从发布包独立重渲染传送带包裹全部 462 帧的对照结果。部分任务目录附 surface-contact 文件，报告握持区间每隔两帧的指面对向接触比例和距表面 2 mm 以内的皮肤面积。该面积为几何估计。

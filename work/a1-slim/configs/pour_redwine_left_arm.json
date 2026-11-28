@@ -1,0 +1,494 @@
+{
+ "key": "pour_redwine_left_arm",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-recorded-camera/grip-review/selected/pour_redwine_left_arm/worker.npz",
+ "source_sha256": "7fa3f750927f26b48720de96af2275f0bdc1433eb4e3e09b66642c94d6598e61",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/videos/chunk-000/images.rgb.head/episode_000013.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/data/chunk-000/episode_000013.parquet",
+ "source_frames": 685,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm",
+ "interaction_windows": [
+  {
+   "gripper_close": 125,
+   "motion_onset": 117,
+   "side": "L",
+   "object": "decanter",
+   "start": 114,
+   "end_exclusive": 685
+  }
+ ],
+ "matched_motion_path": "a1-idle-review/accepted/pour_redwine_left_arm",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/pour_redwine_left_arm",
+   "method": null,
+   "worker_sha256": "9c80f6b1a66c02bee954d7a7a577c2a62c7920eeb4e60f99350625a01b9b125a",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/pour_redwine_left_arm",
+   "method": "project local angular increments around registered exterior grasp",
+   "worker_sha256": "050f520773f12a24b5758d4d560fe24519a9d9164d584709cdf98a4ef3abe745",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/pour_redwine_left_arm",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+   "matches_release": true
+  }
+ ],
+ "solver_evidence": {
+  "skin-check.json": {
+   "before": {
+    "peak_inside_mm": 1.47,
+    "over_3mm": 0,
+    "deepest_frame": 265,
+    "opposed_skin_frames": 570,
+    "hold_frames": 571,
+    "opposed_fraction": 0.9982,
+    "local_step_deg": 1.55,
+    "local_15_frames_deg": 15.61,
+    "world_step_deg": 2.26,
+    "lowest_skin_above_table_mm": 97.21
+   },
+   "after": {
+    "peak_inside_mm": 1.47,
+    "over_3mm": 0,
+    "deepest_frame": 265,
+    "opposed_skin_frames": 570,
+    "hold_frames": 571,
+    "opposed_fraction": 0.9982,
+    "local_step_deg": 1.55,
+    "local_15_frames_deg": 15.61,
+    "world_step_deg": 2.26,
+    "lowest_skin_above_table_mm": 97.16
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/fit.json"
+ },
+ "selected_method": "Contact-preserving Worker IK with body-side rest",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/fit.json",
+   "sha256": "9a4df1d61a16e3eeaacc6490239d559aea58866b8c920bc03eedc9be789d6675"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/motion.npz",
+   "sha256": "2ef873f6fee943957d83322eb22cec588018f09041e80d490e4536f1bf765f33"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "42224d457a8013426ff95576ace5915b31cfa18ebdd5083c555d1fc0e14f1e9a",
+  "result_arrays": {
+   "local": "7293f9fb5267b4c704ccaecbfba04b4694f6f0a35ac40a53d617e1cd092020b9",
+   "world_transform": "3dcb298c032af13169545a987af516c8aa80a5f93d9dc8471635290f9fdc9051",
+   "ego": "b9d8e415f69ebace6a7c495747815bf67df1b8387ae4c8b4b202bc77b072f1c8",
+   "time": "43edac9c191bc7f75a82fa0c6258cc4d458f05a12637cc398735895f58cb37bb",
+   "source_frame": "e470fc4590cdb3f0a038abc8c90b55b4855cb382745c30fd75fcf6f2af32c953"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   56,
+   59,
+   62,
+   65,
+   77,
+   78,
+   79,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "pour_redwine_left_arm",
+    "category": "basic_tasks",
+    "frames": 685,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-idle-review/accepted/pour_redwine_left_arm/worker.npz",
+    "worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/wine_l",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/videos/chunk-000/images.rgb.head/episode_000013.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "685"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/data/chunk-000/episode_000013.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/pour_redwine_left/0000001",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/wine_l/trajectory.npz",
+    "convention": "generation camera2env_head in USD optical axes",
+    "crosscheck": {},
+    "K": [
+     323.3450127395618,
+     323.3450127395618,
+     319.55,
+     182.18
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9991373749524631,
+      0.04083661419034569,
+      0.0075416784981980345,
+      -0.01452667362642094
+     ],
+     [
+      0.026430036729396943,
+      -0.7654056605942288,
+      0.6430051538586565,
+      -0.3079674919649185
+     ],
+     [
+      0.032030596803432315,
+      -0.6422511546675342,
+      -0.7658247157128288,
+      1.1199445658573222
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 4.762575115548573e-05,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "3da2b8b81f1c480123f91a19d5e63cc434bee7a26b084a2dcdac7c3529b885b8",
+   "stage_sha256": "5996523485d5be6de5528429c80cb113e3ce5c022ba9f374057cbda12d729e95",
+   "robot_sha256": "2397f0f9ae99f7525a3a91ba68b907ecc4f11a5e004f049b85a8342d94fc1a4f",
+   "video_sha256": "bd57f6bccc1f8429f57c81f0a743e01f3fb3f6c24af2bb8a8144321a7578741b",
+   "frames": 685,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "pour_redwine_left_arm",
+    "category": "basic_tasks",
+    "frames": 685,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-slim/published/pour_redwine_left_arm/worker.npz",
+    "worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/pour_redwine_left_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/wine_l",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/videos/chunk-000/images.rgb.head/episode_000013.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "685"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/data/chunk-000/episode_000013.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/pour_redwine_left/0000001",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     715.4716757635879,
+     715.4716757635879,
+     320.0,
+     70.84438784073934
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -1.0,
+      -0.0,
+      -0.0,
+      0.018911220133304596
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      2.253343003988266
+     ],
+     [
+      0.0,
+      -1.0,
+      -0.0,
+      1.468801040649414
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 685,
+   "camera_sha256": "976ef88bd4cedede115569c41bd5c7b9a18c34d6d18b4baff8bc2d6fd71baa37",
+   "stage_sha256": "5996523485d5be6de5528429c80cb113e3ce5c022ba9f374057cbda12d729e95",
+   "robot_sha256": "2397f0f9ae99f7525a3a91ba68b907ecc4f11a5e004f049b85a8342d94fc1a4f",
+   "video_sha256": "a28708e809f68268020bab8042eef5811705b65ea5e069e3571b3a19d4a90ca5",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+    "rendered_worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+    "source_camera_sha256": "3da2b8b81f1c480123f91a19d5e63cc434bee7a26b084a2dcdac7c3529b885b8",
+    "frames": 685,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9991437080914835,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      -0.8009680175781246,
+      -0.42455065319824187,
+      0.7443681125797068
+     ],
+     [
+      0.8009680175781253,
+      -0.42455065319824187,
+      0.7443681125797068
+     ],
+     [
+      0.8009680175781253,
+      0.4245506531982424,
+      0.7443681125797068
+     ],
+     [
+      -0.8009680175781246,
+      0.4245506531982424,
+      0.7443681125797068
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     76.73963024038005,
+     29.99999999999998,
+     563.26036975962,
+     330.0
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+  "source_sha256": "7fa3f750927f26b48720de96af2275f0bdc1433eb4e3e09b66642c94d6598e61",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": "project local angular increments around registered exterior grasp",
+  "selected_checkpoint": "a1-idle-review/accepted/pour_redwine_left_arm",
+  "contact_events": [
+   {
+    "gripper_close": 125,
+    "motion_onset": 117,
+    "side": "L",
+    "object": "decanter",
+    "start": 114,
+    "end_exclusive": 685
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/pour_redwine_left_arm",
+  "idle_arm_pass": {
+   "input_worker": "050f520773f12a24b5758d4d560fe24519a9d9164d584709cdf98a4ef3abe745",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  }
+ },
+ "validation": {
+  "worker": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 0.2329246935201401,
+   "eyes": 1.0,
+   "overview": 1.0
+  },
+  "publish": true,
+  "review_reasons": [
+   "official hold crop"
+  ]
+ },
+ "replay_command": "python3 replay.py pour_redwine_left_arm --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py pour_redwine_left_arm --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "7fa3f750927f26b48720de96af2275f0bdc1433eb4e3e09b66642c94d6598e61",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "42224d457a8013426ff95576ace5915b31cfa18ebdd5083c555d1fc0e14f1e9a",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "pour_redwine_left_arm",
+  "frames": 685,
+  "accepted": true,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      114,
+      685
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 685
+   },
+   "R": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      685
+     ]
+    ],
+    "transition": [],
+    "tested_frames": 685,
+    "protected": 0,
+    "unconfirmed_visibility": {
+     "tasks": 0,
+     "eyes": 0
+    },
+    "width": 65,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.36132684706079043,
+     -0.2317244092762796,
+     1.3802823946373841,
+     0.44727818851946843,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "waypoint_elbow": 18,
+    "waypoint_shoulder": 0,
+    "setback": 0.30000000000000004,
+    "peak_limit_excess": -3.999999999999921,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 4.153659710356885e-15,
+    "half": 4.153659710356885e-15
+   }
+  },
+  "previous_worker": "050f520773f12a24b5758d4d560fe24519a9d9164d584709cdf98a4ef3abe745",
+  "worker": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+  "checked_cameras": [
+   "tasks",
+   "eyes"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    },
+    "eyes": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 685,
+     "old_frames_with_vertex_in_frustum": 685,
+     "new_frames_without_separating_plane": 0
+    },
+    "eyes": {
+     "parked": 685,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "3da2b8b81f1c480123f91a19d5e63cc434bee7a26b084a2dcdac7c3529b885b8",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/wine_l/trajectory.npz",
+  "convention": "generation camera2env_head in USD optical axes",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/pour_redwine_left_arm/data/chunk-000/episode_000013.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "7bb1198dc81b8135c667eb58ef5e74369a19eeea9949ff85a52fd8ad7fb3b2b9",
+  "events": [
+   {
+    "side": "L",
+    "begin": 114,
+    "end": 685,
+    "pad_visible_frames": 133,
+    "frames": 571,
+    "longest_out_of_frame": 438,
+    "outside_ranges": [
+     [
+      207,
+      645
+     ]
+    ]
+   }
+  ],
+  "visible_fraction": 0.2329246935201401,
+  "longest_gap": 438
+ }
+}

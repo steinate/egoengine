@@ -1,0 +1,600 @@
+{
+ "key": "close_the_electriccooker",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-refinement/close_the_electriccooker-continuous/worker.npz",
+ "source_sha256": "ac2e356eb7fea8eb7bc2cdfcb5d033353f73d9883b8c9c73266987f4c7a7170c",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/franka/Close_h_0809_v3/electriccooker/0000021/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+ "source_frames": 211,
+ "category": "articulation_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "start": 84,
+   "end_exclusive": 211,
+   "side": "right",
+   "mode": "press",
+   "link": "link0",
+   "digits": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/close_the_electriccooker",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/close_the_electriccooker",
+   "method": null,
+   "worker_sha256": "5b34e5e8006d7f63c650a90df36d8ae6ef78d8263d731303b5320396049c159c",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/close_the_electriccooker",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "b01b50d68eec2de8edfe929a88ed3e139cf6f47c918f2ad95fc12fff949c8019",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/close_the_electriccooker",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06"
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker/scene-check.json",
+   "sha256": "3a4ef455dd64fddc7b245c124c5be236a5f421361ddcca4e569bacd68febe3b3"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "577bcdcf648331f44f9d8250438a4b193bc7b2c2e73dd6232a84206337250102",
+  "result_arrays": {
+   "local": "60d2b07ba00ea9164273023a2bfa734724248f6810466a90f1e59953123fd8ef",
+   "world_transform": "6cf64273367d5a8d1b00d14b78fb1fddef627afe06713772143343acf3db523c",
+   "ego": "5cd04e36a48a391f2f36022163eb62329f6b46e3bf7a3246aaf4564e4e8a6ff8",
+   "front": "16c62ca4b918d05b72de3b41ff5037b1885ac33e408617f723d42a28275850e2",
+   "source_frame": "76b53a327b8bbf10b9896173141d6c6f1924ff87ee2a16e8adb4086864bc019f",
+   "time": "3720baaa68b7ab1e6d2ffa8a5761e18fb8b777ae6a0ee1398807107580c571cc"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "aligned",
+ "views": {
+  "aligned": {
+   "input": {
+    "key": "close_the_electriccooker",
+    "category": "articulation_tasks",
+    "frames": 211,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/close_the_electriccooker/worker.npz",
+    "worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/franka/Close_h_0809_v3/electriccooker/0000021/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "211"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/franka/Close_h_0809_v3/electriccooker/0000021",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 2.981687075887917e-08,
+     "max_axis_error": 6.195980667422774e-08
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.6513894303497263,
+      0.1813715936177482,
+      -0.7367470088552901,
+      0.8019909253343938
+     ],
+     [
+      0.7582139765740474,
+      -0.1193274068596912,
+      0.6409933975478304,
+      -0.7501251995563507
+     ],
+     [
+      0.028343883933369056,
+      -0.9761482033998216,
+      -0.21524708881392934,
+      1.5134694576263428
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "full_body": true,
+    "view": "aligned",
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "4f7bdbc5e7db4860064096f97d219e78d888aec6d56d0fbfaff76bb347485b9a",
+   "stage_sha256": "90486a1191a91988b8b19b3e6650c465c766a811d46d2b3f29b78d1dcca0d70c",
+   "robot_sha256": "3d7d6233e48518e6843991f44c2b81bcfbd791fcc656e468383083c740d387b7",
+   "video_sha256": "d14a3ed37c95a24a8ae7b77ad807c110df7c1cfff72cd99680a165e88df532df",
+   "frames": 211,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "close_the_electriccooker",
+    "category": "articulation_tasks",
+    "frames": 211,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/close_the_electriccooker/worker.npz",
+    "worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_electriccooker",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/franka/Close_h_0809_v3/electriccooker/0000021/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "211"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/franka/Close_h_0809_v3/electriccooker/0000021",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     748.4827387269069,
+     748.4827387269069,
+     319.0029050926408,
+     71.63278395379577
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999919292293,
+      -0.0,
+      -0.0001270493663149297,
+      0.12334200968661238
+     ],
+     [
+      0.00012704936631492973,
+      -0.0,
+      -0.9999999919292292,
+      2.1678810390661405
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      1.437830228805542
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "full_body": true,
+    "view": "front",
+    "idle_release_renderer": true
+   },
+   "frames": 211,
+   "camera_sha256": "d712dc618d27d00add8e837db23361a54c01b9dbfdbfc58c415f0f51f803a2bb",
+   "stage_sha256": "90486a1191a91988b8b19b3e6650c465c766a811d46d2b3f29b78d1dcca0d70c",
+   "robot_sha256": "3d7d6233e48518e6843991f44c2b81bcfbd791fcc656e468383083c740d387b7",
+   "video_sha256": "3c74d3e8f9f61f3819400c59773f28faf6f97bb5bae014deb20517f05dc63952",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+    "rendered_worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+    "source_camera_sha256": "4f7bdbc5e7db4860064096f97d219e78d888aec6d56d0fbfaff76bb347485b9a",
+    "frames": 211,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 0.9999999999999999,
+    "worker_facing_alignment": 0.9992551266307752,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "/World/Table",
+    "world_corners": [
+     [
+      -0.8002015915765076,
+      -0.42156471422676894,
+      0.7474543740027713
+     ],
+     [
+      0.7976843825116484,
+      -0.4217677246288588,
+      0.7474543740027713
+     ],
+     [
+      0.7977913957858307,
+      0.4205290645847175,
+      0.7474543740027713
+     ],
+     [
+      -0.8000945783023253,
+      0.42073207498680737,
+      0.7474543740027713
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999996,
+    "pixel_bounds": [
+     66.51296374021078,
+     29.999999999999993,
+     573.4870362597892,
+     330.0
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+  "source_sha256": "ac2e356eb7fea8eb7bc2cdfcb5d033353f73d9883b8c9c73266987f4c7a7170c",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": {
+   "L": "feasible closest solution",
+   "R": "contact IK"
+  },
+  "selected_checkpoint": "a1-body-contact/final/close_the_electriccooker",
+  "contact_events": [
+   {
+    "start": 84,
+    "end_exclusive": 211,
+    "side": "right",
+    "mode": "press",
+    "link": "link0",
+    "digits": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/close_the_electriccooker",
+  "idle_arm_pass": {
+   "input_worker": "552b8118529cd435fee77c82288d0eb21b1511f34897a803f9f3a10ef0b6935d",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "aligned": 0.968503937007874,
+   "eyes": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py close_the_electriccooker --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py close_the_electriccooker --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "ac2e356eb7fea8eb7bc2cdfcb5d033353f73d9883b8c9c73266987f4c7a7170c",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "577bcdcf648331f44f9d8250438a4b193bc7b2c2e73dd6232a84206337250102",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "close_the_electriccooker",
+  "accepted": true,
+  "frames": 211,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      211
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 211,
+    "unconfirmed_visibility": {
+     "eyes": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.20402555979493917,
+     0.2293451059467107,
+     -1.3904302899869374,
+     0.3941182502420121,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   },
+   "R": {
+    "contacts": [
+     [
+      84,
+      211
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 211
+   }
+  },
+  "limit_excess": -0.8493171676232021,
+  "shoulder": {
+   "L": 15.819052513653645,
+   "R": 61.42807241202544
+  },
+  "axis_excess": 0,
+  "previous_worker": "552b8118529cd435fee77c82288d0eb21b1511f34897a803f9f3a10ef0b6935d",
+  "worker": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+  "checked_cameras": [
+   "eyes"
+  ],
+  "camera_validation": {
+   "L": {
+    "eyes": {
+     "parked": 211,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "eyes": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 5.51,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 22.3,
+    "worst": 3,
+    "severe_frames": 4,
+    "over_10mm": 29
+   },
+   "Rforearm": {
+    "peak_mm": 19.9,
+    "worst": 210,
+    "severe_frames": 0,
+    "over_10mm": 18
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 1,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 210,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.02211197093129158,
+    -0.012505577877163887,
+    0.0
+   ],
+   "seed": "b01b50d68eec2de8edfe929a88ed3e139cf6f47c918f2ad95fc12fff949c8019",
+   "steps": 540,
+   "stride": 2
+  },
+  "validation": {
+   "key": "close_the_electriccooker",
+   "peak": 0.0,
+   "local_excess": -0.9888772877704781,
+   "native_axis_excess": 0,
+   "sides": {
+    "L": {
+     "hold_max": 0.0,
+     "hold_p95": 0.0,
+     "world_step_deg": 6.733238412750705e-15,
+     "world_half_second_deg": 6.733238412750705e-15,
+     "twist": 16.333335086671298,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.2001559989239323,
+     "hold_p95": 0.10080877579699148,
+     "world_step_deg": 1.8974792994206262,
+     "world_half_second_deg": 22.30512811442637,
+     "twist": 58.98619161707795,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 211,
+   "worker": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+   "ok": true
+  },
+  "seed": "b01b50d68eec2de8edfe929a88ed3e139cf6f47c918f2ad95fc12fff949c8019",
+  "target_contact": {
+   "worker": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+   "events": [
+    {
+     "side": "R",
+     "begin": 84,
+     "end": 211,
+     "object": "link0",
+     "mode": "press",
+     "near_p95_mm": 7.538200855255098,
+     "near_max_mm": 13.638389587402344,
+     "two_p95_mm": 7.964313888549773,
+     "two_within_10mm": 0.9606299212598425,
+     "near_worst": 151,
+     "digit_p50_mm": [
+      2.0164742469787598,
+      2.512925148010254,
+      1.7535420656204224
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "4f7bdbc5e7db4860064096f97d219e78d888aec6d56d0fbfaff76bb347485b9a",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/other-release-samples/franka/articulation_tasks/close_the_electriccooker/episode_000002.parquet",
+  "recorded_view": "aligned",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "4dabb7a94d0956898022b1046d38c405e23285887054f7b6c5d37a70a0ea2e06",
+  "events": [
+   {
+    "side": "R",
+    "begin": 84,
+    "end": 211,
+    "pad_visible_frames": 127,
+    "frames": 127,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

@@ -1,0 +1,16 @@
+InternData-A1 单条轨迹外观增强（Isaac Sim 4.1）
+本轮使用新服务器上的官方场景资产与已完成的人手重定向。随机化只在回放阶段生效，机器人源录像可在服务器对应 seed / task 子目录的 pair.mp4 左侧查看。
+
+在已部署服务器重跑这两条完整轨迹
+cd /mnt/data/pengjiaqi/egoengine-workspace/run
+bash run_env41.sh "$PWD/a1-domain-preview/variants.py" --seeds 19 16
+bash run_env41.sh "$PWD/a1-domain-preview/render.py" "$PWD"/a1-domain-preview/seed-{19,16}/*
+每项任务成功时生成 render.json 和 pair.mp4。复用前会检查输入、代码、轨迹与输出文件哈希。
+
+目录依赖
+a1-domain-preview/assets 与 sample_skin.py 来自同级 a1-renderpeople-sample，动作来源见 input.json 的 baseline_input。场景 USD、官方机器人录像与物体运动的路径也在该文件中。官方贴图与 HDR 使用服务器 /sim-oss/myData-A1/sim/official_sim_assets；资产文件名和 SHA256 在 domain.assets 中。配置压缩包保存标定、姿态、脚本和检查结果，原始资产按路径复用。
+
+相对官方光学坐标系的姿态增量是 T_aug[f] = T_recorded[f] @ domain.optical_delta。每条视频内外参扰动固定。两项任务分别从 48 个有限幅度的机位候选里按抓持阶段五指同时入画帧占比挑选。统计使用图像内侧 6 像素边距，未计算逐像素遮挡或接触力。两组仅用于检查渲染外观。
+
+配置统计
+在本仓库运行 ruby work/a1-domain-preview/audit.rb。upstream-configs.json 包含 art、basic、long_horizon、pick_and_place 四个目录下的配置开关。某一任务引用的 arena 找不到时，arena_found 为 false，桌面、地板和墙的开关记为 null。

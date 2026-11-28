@@ -1,0 +1,146 @@
+{
+  "files": {
+    "a1-all-anatomy/bilateral.py": {
+      "blob": "blobs/45363d99e1696f12ac8d3c5078983e68ab621560ed122841fc32b94604533677.py",
+      "sha256": "45363d99e1696f12ac8d3c5078983e68ab621560ed122841fc32b94604533677"
+    },
+    "a1-all-anatomy/candidate_event.py": {
+      "blob": "blobs/8ddeaf67d3ecd0ac404f1ad4159496ca39ab4d9ff89d7feb5c9242f85a053d03.py",
+      "sha256": "8ddeaf67d3ecd0ac404f1ad4159496ca39ab4d9ff89d7feb5c9242f85a053d03"
+    },
+    "a1-all-anatomy/candidate_provenance.py": {
+      "blob": "blobs/ea96a685d4055b0429d5fe6c051b57f8decfa7456902881f5c94d27be841d8fa.py",
+      "sha256": "ea96a685d4055b0429d5fe6c051b57f8decfa7456902881f5c94d27be841d8fa"
+    },
+    "a1-all-anatomy/contact.py": {
+      "blob": "blobs/cb0cb4365ef9a0f2542695bfd0d6c7cf8d2dfceaedaa6b325dc13a241580880e.py",
+      "sha256": "cb0cb4365ef9a0f2542695bfd0d6c7cf8d2dfceaedaa6b325dc13a241580880e"
+    },
+    "a1-all-anatomy/cube_arm.py": {
+      "blob": "blobs/4716945200773d878320b83bb2add36871da505584491110da0ed0387fe99276.py",
+      "sha256": "4716945200773d878320b83bb2add36871da505584491110da0ed0387fe99276"
+    },
+    "a1-all-anatomy/cube_grip.py": {
+      "blob": "blobs/3bd42cde7c16100cac4eb95d92041e8ac3de1612171d12eec2ead2e32acc00eb.py",
+      "sha256": "3bd42cde7c16100cac4eb95d92041e8ac3de1612171d12eec2ead2e32acc00eb"
+    },
+    "a1-all-anatomy/cube_motion.py": {
+      "blob": "blobs/bed73b9ff0ff2d67e8630e24d5665662513c0da88cdf2727a53d3f64d115ff4c.py",
+      "sha256": "bed73b9ff0ff2d67e8630e24d5665662513c0da88cdf2727a53d3f64d115ff4c"
+    },
+    "a1-all-anatomy/digits.cc": {
+      "blob": "blobs/0be32d3a61567b0750ebe90b454e11431c22aa01480fc2e8c57711326ccf8922.cc",
+      "sha256": "0be32d3a61567b0750ebe90b454e11431c22aa01480fc2e8c57711326ccf8922"
+    },
+    "a1-all-anatomy/finalize.py": {
+      "blob": "blobs/745b91740ae76426b4d6fc78629e2dceac096eeaafae6bd274209b4e8d5e445e.py",
+      "sha256": "745b91740ae76426b4d6fc78629e2dceac096eeaafae6bd274209b4e8d5e445e"
+    },
+    "a1-all-anatomy/free_load.py": {
+      "blob": "blobs/f89f9184a21d82822768bfffd502506139cd6c91597d9587cbc9405549995228.py",
+      "sha256": "f89f9184a21d82822768bfffd502506139cd6c91597d9587cbc9405549995228"
+    },
+    "a1-all-anatomy/girdle.py": {
+      "blob": "blobs/b3d52fe65dd9d38d7245254fa7f8463dc3adc3160b22f94cf54f118c30147d07.py",
+      "sha256": "b3d52fe65dd9d38d7245254fa7f8463dc3adc3160b22f94cf54f118c30147d07"
+    },
+    "a1-all-anatomy/kettle_motion.py": {
+      "blob": "blobs/620b0f45ef06a083cc9475cc7d224ae18de3e0fa0394c2977a6a7490c1503547.py",
+      "sha256": "620b0f45ef06a083cc9475cc7d224ae18de3e0fa0394c2977a6a7490c1503547"
+    },
+    "a1-all-anatomy/kettle_wrap.py": {
+      "blob": "blobs/d256a84481794bea8b8d14566d943e67bd205434f5d141bb74bfb65e8b8af085.py",
+      "sha256": "d256a84481794bea8b8d14566d943e67bd205434f5d141bb74bfb65e8b8af085"
+    },
+    "a1-all-anatomy/native-pinch-prior.json": {
+      "blob": "blobs/538c099489daecd50c597785c0a8897b0ba7ab2e87d9548e96d96cdc9801dfa3.json",
+      "sha256": "538c099489daecd50c597785c0a8897b0ba7ab2e87d9548e96d96cdc9801dfa3"
+    },
+    "a1-all-anatomy/native_arm_surface.py": {
+      "blob": "blobs/85f13af347c39dd061a157c61f36c55a0e13b0364cf04695847a89c648266294.py",
+      "sha256": "85f13af347c39dd061a157c61f36c55a0e13b0364cf04695847a89c648266294"
+    },
+    "a1-all-anatomy/native_audit.py": {
+      "blob": "blobs/e537e1eeb95efb0edc954d3586730066651dfbb3060cffeb468e274ea3c63dba.py",
+      "sha256": "e537e1eeb95efb0edc954d3586730066651dfbb3060cffeb468e274ea3c63dba"
+    },
+    "a1-all-anatomy/native_hand_motion.py": {
+      "blob": "blobs/e0550a9ec0e1e3ea5bc6711f82ebcf68eec32de9683da68225440cc35b763996.py",
+      "sha256": "e0550a9ec0e1e3ea5bc6711f82ebcf68eec32de9683da68225440cc35b763996"
+    },
+    "a1-all-anatomy/native_hand_self.py": {
+      "blob": "blobs/785aaba2b7d1e66ffecda71109b165e0c9ab53b251833edeefd9e17441ac3535.py",
+      "sha256": "785aaba2b7d1e66ffecda71109b165e0c9ab53b251833edeefd9e17441ac3535"
+    },
+    "a1-all-anatomy/native_table.py": {
+      "blob": "blobs/1cae528870f114d26ec77f4b5e79c5862ff6b484d462ed59aeda7e69108285e4.py",
+      "sha256": "1cae528870f114d26ec77f4b5e79c5862ff6b484d462ed59aeda7e69108285e4"
+    },
+    "a1-all-anatomy/precision_approach_global.py": {
+      "blob": "blobs/9fd0ea108423c3380cb2d311a7605e677be53201132237934c89cfbbe7e9d610.py",
+      "sha256": "9fd0ea108423c3380cb2d311a7605e677be53201132237934c89cfbbe7e9d610"
+    },
+    "a1-all-anatomy/precision_contact.py": {
+      "blob": "blobs/b411cc8d5991f8c3e9860f1b0e6a696edbf2a85870ca1f5b59da4c88296af60c.py",
+      "sha256": "b411cc8d5991f8c3e9860f1b0e6a696edbf2a85870ca1f5b59da4c88296af60c"
+    },
+    "a1-all-anatomy/precision_motion.py": {
+      "blob": "blobs/375b0691db5a15f427efc4abb2f2fba1eb45ad61073e29c43cff64458a4c479a.py",
+      "sha256": "375b0691db5a15f427efc4abb2f2fba1eb45ad61073e29c43cff64458a4c479a"
+    },
+    "a1-all-anatomy/prepare.py": {
+      "blob": "blobs/b66e606b46aec845782093a715f978a9ae83f944330af22b01c98f38f77cf524.py",
+      "sha256": "b66e606b46aec845782093a715f978a9ae83f944330af22b01c98f38f77cf524"
+    },
+    "a1-all-anatomy/refine.py": {
+      "blob": "blobs/e225654ddddf0aba7e2177d2cac7fba98b108f6b8f59889b787c46acdce88446.py",
+      "sha256": "e225654ddddf0aba7e2177d2cac7fba98b108f6b8f59889b787c46acdce88446"
+    },
+    "a1-all-anatomy/rotation_path.py": {
+      "blob": "blobs/331522caf6c2626f9bf865a9455cb45641db6f8b48d6b8d5a9cab9e7f66ab355.py",
+      "sha256": "331522caf6c2626f9bf865a9455cb45641db6f8b48d6b8d5a9cab9e7f66ab355"
+    },
+    "a1-all-anatomy/sequence_contact.py": {
+      "blob": "blobs/6062cf93662d62fe692670ad9c70deb65a2d64645ea683a52ba62a5dd41e8249.py",
+      "sha256": "6062cf93662d62fe692670ad9c70deb65a2d64645ea683a52ba62a5dd41e8249"
+    },
+    "a1-all-anatomy/solve.py": {
+      "blob": "blobs/e232681bc8c8d70fe309cc794591c7c475f5f0c709412ce319d3feede4802933.py",
+      "sha256": "e232681bc8c8d70fe309cc794591c7c475f5f0c709412ce319d3feede4802933"
+    },
+    "a1-all-anatomy/thumb-constraint-policy.json": {
+      "blob": "blobs/4f766f449321142d4de093288dbd7cce1b3eeae4899b3c342daba2b69c068642.json",
+      "sha256": "4f766f449321142d4de093288dbd7cce1b3eeae4899b3c342daba2b69c068642"
+    },
+    "a1-all-anatomy/torso_fit.py": {
+      "blob": "blobs/0f1bba9f4e26863ba0af6037957e2e7745a878e1e448e044eb48f2e71c5fdb23.py",
+      "sha256": "0f1bba9f4e26863ba0af6037957e2e7745a878e1e448e044eb48f2e71c5fdb23"
+    },
+    "a1-all-anatomy/view_audit.py": {
+      "blob": "blobs/f315bb5ee2f1927d459a0683a28e9de1fcd829d25ee667502c64e88f73c460e4.py",
+      "sha256": "f315bb5ee2f1927d459a0683a28e9de1fcd829d25ee667502c64e88f73c460e4"
+    },
+    "a1-conveyor-grip/geometry.py": {
+      "blob": "blobs/f042ee600e96fe3b4669db7b07cb89f9d440a6c2908c34c9b5e604c3fd95895e.py",
+      "sha256": "f042ee600e96fe3b4669db7b07cb89f9d440a6c2908c34c9b5e604c3fd95895e"
+    },
+    "a1-knob-anatomy/fit.py": {
+      "blob": "blobs/93dfeada52d6c15e122029ad04076f1746ee27b0dc0017748dd716106488ce5e.py",
+      "sha256": "93dfeada52d6c15e122029ad04076f1746ee27b0dc0017748dd716106488ce5e"
+    },
+    "a1-overnight/finger_coordination.py": {
+      "blob": "blobs/4e0186bcd28389af2790adbec8840aed957078310b99d55134db519c21199a11.py",
+      "sha256": "4e0186bcd28389af2790adbec8840aed957078310b99d55134db519c21199a11"
+    },
+    "a1-slender-grip/audit.py": {
+      "blob": "blobs/16e5a34cbbba9aba44ae5659bf7d730bd2228512ef30292faffec404b96b329d.py",
+      "sha256": "16e5a34cbbba9aba44ae5659bf7d730bd2228512ef30292faffec404b96b329d"
+    }
+  },
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "scope": "source snapshot; original rig, geometry and episode assets referenced separately",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  }
+}

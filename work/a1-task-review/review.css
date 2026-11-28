@@ -1,0 +1,17 @@
+.review-bar{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;margin:0 0 .8rem;font-size:.87rem}
+.review-legend{display:inline-flex;align-items:center;gap:.35rem}
+.review-legend::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--ink)}
+[data-state=approved]{--ink:#17603d;--tint:#e2f2e6;--edge:#8db99b}
+[data-state=corrected]{--ink:#225587;--tint:#e8f1fa;--edge:#a0bad2}
+[data-state=untouched]{--ink:#474d53;--tint:#f1f2f2;--edge:#b9bdc0}
+.review-tools{display:flex;gap:.4rem;flex-wrap:wrap}
+.review-tools button{font-size:.8rem;padding:.3rem .55rem}
+#reviewMessage{font-size:.84rem;color:#345343}
+#tasks{gap:.65rem}
+#tasks .task-entry{display:inline-flex;align-items:stretch;max-width:100%;border:1px solid var(--edge);border-radius:.45rem;background:var(--tint);color:var(--ink)}
+#tasks .task-entry button{margin:0;color:inherit;background:transparent;border:0;border-radius:.4rem;font:inherit;text-align:left}
+#tasks .task-entry [data-key]{padding:.46rem .65rem;overflow-wrap:anywhere}
+#tasks .task-entry [data-key][aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
+#tasks .task-entry .mark-review{border-left:1px solid var(--edge);border-radius:0 .4rem .4rem 0;white-space:nowrap;font-size:.78rem;padding:.36rem .5rem}
+#tasks .task-entry button:focus-visible{outline:3px solid #915800;outline-offset:2px}
+#tasks .task-entry button:hover{background:rgba(0,0,0,.06)}

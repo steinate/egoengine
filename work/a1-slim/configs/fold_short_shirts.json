@@ -1,0 +1,852 @@
+{
+ "key": "fold_short_shirts",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/fold_short_shirts/worker.npz",
+ "source_sha256": "8b027809f0b616fc9f81ed8413c8b31e1a10552795b6a1525c90ec550bbf9cb5",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/data/chunk-000/episode_000000.parquet",
+ "source_frames": 1200,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts",
+ "interaction_windows": [
+  {
+   "begin": 91,
+   "end": 390,
+   "vertex": 3133,
+   "source_tip_to_vertex_median_m": 0.0049247750623370905,
+   "side": "L"
+  },
+  {
+   "begin": 510,
+   "end": 1019,
+   "vertex": 351,
+   "source_tip_to_vertex_median_m": 0.016071616536115715,
+   "side": "L"
+  },
+  {
+   "begin": 91,
+   "end": 390,
+   "vertex": 2672,
+   "source_tip_to_vertex_median_m": 0.005712954002794361,
+   "side": "R"
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/fold_short_shirts",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/fold_short_shirts",
+   "method": null,
+   "worker_sha256": "ee4af6252fa12923b11c6989f02adba4a62f2de23c90db57c6281c70411e42c1",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/polished/final/fold_short_shirts",
+   "method": "native-axis, whole-arm and grasp-constrained replanning",
+   "worker_sha256": "6d2152f697c5d5c9edb2579a12959145a1d4c44881809a1ad7926e4cded2bce5",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/fold_short_shirts",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "f142f94f5111e802f8e9fb1078b3850aeaa9682c562b8dd578b07a0b44b9a92a",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/surface/final/fold_short_shirts",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "8407910ebda68ca1c530efac7b31f7e3be419eab6bf899699837327ba35a9ecf",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/upperarm/final/fold_short_shirts",
+   "method": "framewise contact correction with world and local rotation bounds",
+   "worker_sha256": "0de566fefeabeec603e6afb7a9f91c262ae64e1bb44042a42c6dfef743cb39d4",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/settled/final/fold_short_shirts",
+   "method": "native upper-arm and whole-hand velocity projection",
+   "worker_sha256": "980b4be14c6d1a4d393d300e37595d80b0ad79776d29ac15a6bc93430ea0e9a1",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/fold_short_shirts",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "93d851a556454d6065398826543b008cf93049df844723219280a73f35257840",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/special/final/fold_short_shirts",
+   "method": "framewise contact correction with world and local rotation bounds",
+   "worker_sha256": "b29b2fdb0315828ff8bbb9589591319ba2be953f73a8357c750a921a22fb33ab",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/fold_short_shirts",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "3e002b93ecf39325014b41ccd9f62a95affc8af5d1366743ba2d031e9bfdab90",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/fold_short_shirts",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a"
+  }
+ ],
+ "solver_evidence": {
+  "fold-contact.json": {
+   "events": [
+    {
+     "begin": 91,
+     "end": 390,
+     "p95": [
+      1.63,
+      1.61
+     ],
+     "max": [
+      2.17,
+      2.94
+     ],
+     "opposed": 299
+    },
+    {
+     "begin": 510,
+     "end": 1019,
+     "p95": [
+      4.14,
+      2.27
+     ],
+     "max": [
+      8.51,
+      7.52
+     ],
+     "opposed": 500
+    }
+   ],
+   "table_mm": -0.883177751407338,
+   "wrist_deg": [
+    6.42,
+    56.56
+   ],
+   "humeral_deg": 78.44321889206793
+  }
+ },
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/fit.json"
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/fit.json",
+   "sha256": "e805999186c57a401b5292a75e9ab68c475941b35545b7825afef979d69ab6d4"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/motion.npz",
+   "sha256": "f41cbcf6e76f78d7a51b0132786638fd7018338d179966c81e7c335394fbc38e"
+  },
+  {
+   "path": "/sim-oss/myData-A1/Code/Garment/assets/fold_short_shirts/usd/fixed_lift2_short_shirt_tuned_new_12.usd",
+   "sha256": "e701e3535c5961f163629a1a5a11fbeb8f44be2be3c8ea1a5ff73cc18eda561a"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "fbe69ccaedc629d36cc6f229b87447cf7d5cfc080951c927720a161656206b4e",
+  "result_arrays": {
+   "local": "9496a78e1526032019c93f8ca3683d3d47168b82a929a682548f57add12735f0",
+   "world_transform": "748ccd9d7cc50ae1cda4eb0faef9ef863e8edde03e8364adbe0c83a3d5bfa4cd",
+   "ego": "444316a6ee44cb792f55f35452c437aa75a667bcdb4e55db9edbc33771e20acf",
+   "time": "dd98b9ca86c03ffa78c97bc95b771103c68c5f786e158ca44e5f109bf05f3280",
+   "source_frame": "6a8c1289779e2b3adb3cd6316e807196cdb1e4b7a4b0d3de6e3c4ea4261d48b9"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "fold_short_shirts",
+    "category": "basic_tasks",
+    "frames": 1200,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/fold_short_shirts/worker.npz",
+    "worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts",
+    "original": "/sim-oss/myData-A1/Code/Garment/assets/fold_short_shirts/usd",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "1200"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/data/chunk-000/episode_000000.parquet",
+    "raw": null,
+    "camera_source": "/sim-oss/myData-A1/Code/Garment/assets/fold_short_shirts/camera/fixed_lift2_short_shirt_tuned_new_12_exts.npz",
+    "convention": "Garment primary_exts Blender camera matrix_world; K from MeisterRender/render_lift2.py",
+    "crosscheck": {},
+    "K": [
+     323.52,
+     323.17,
+     320.0,
+     180.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.000116856945,
+      -0.743222577,
+      0.669044235,
+      0.45538039713859557
+     ],
+     [
+      -0.9999999920020793,
+      -0.00011680798551878466,
+      4.490377541376886e-05,
+      -0.006577794892306185
+     ],
+     [
+      4.477620979370496e-05,
+      -0.6690442350054219,
+      -0.743222584997917,
+      0.7605099794857879
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "ego_mesh": "left_sleeve",
+    "sleeve_start": 0.25,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "3949ff68d5e510b3a4d83d029dc1eb79847645a687c52b337c3637ed72be07ee",
+   "stage_sha256": "fb9d5e3a4622da7c5c5f5598ddaf4b1eb0d02afeb6a2a994700b8e07522d395a",
+   "robot_sha256": "029aba0124a24e8439a3824ccdd406a415ae469dabcea3f118ef706befa3f05e",
+   "video_sha256": "191691e356fa62eb0e1c4caccddb440102b62ea4eda385d517c46a127ca307c8",
+   "frames": 1200,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "fold_short_shirts",
+    "category": "basic_tasks",
+    "frames": 1200,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/fold_short_shirts/worker.npz",
+    "worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_short_shirts",
+    "original": "/sim-oss/myData-A1/Code/Garment/assets/fold_short_shirts/usd",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "1200"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/data/chunk-000/episode_000000.parquet",
+    "raw": null,
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     297.07454051822424,
+     65.13564240859397
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.0,
+      -0.0,
+      -1.0,
+      3.230366516113281
+     ],
+     [
+      1.0,
+      -0.0,
+      -0.0,
+      -0.05878322944045067
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      0.9610000079870225
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 1200,
+   "camera_sha256": "7d0bbdf960c423258f7247ace35206093181fcdc95d82d52fd7209a6864377b2",
+   "stage_sha256": "fb9d5e3a4622da7c5c5f5598ddaf4b1eb0d02afeb6a2a994700b8e07522d395a",
+   "robot_sha256": "029aba0124a24e8439a3824ccdd406a415ae469dabcea3f118ef706befa3f05e",
+   "video_sha256": "c0d30ffdf70a8c5a35a6c64d82a991f54c4172341c28bcc70e62dd8818719a4a",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+    "rendered_worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+    "source_camera_sha256": "3949ff68d5e510b3a4d83d029dc1eb79847645a687c52b337c3637ed72be07ee",
+    "frames": 1200,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9987692784531838,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      0.3999999761581421,
+      -0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      1.600000023841858,
+      -0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      1.600000023841858,
+      0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      0.3999999761581421,
+      0.6000000238418579,
+      0.4010000079870224
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     85.99999070167536,
+     76.46436340285882,
+     554.0000092983246,
+     283.53563659714115
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+  "source_sha256": "8b027809f0b616fc9f81ed8413c8b31e1a10552795b6a1525c90ec550bbf9cb5",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-fold-release",
+  "method": "bounded left arm around original garment material points",
+  "selected_checkpoint": "a1-body-contact/final/fold_short_shirts",
+  "contact_events": [
+   {
+    "begin": 91,
+    "end": 390,
+    "vertex": 3133,
+    "source_tip_to_vertex_median_m": 0.0049247750623370905,
+    "side": "L"
+   },
+   {
+    "begin": 510,
+    "end": 1019,
+    "vertex": 351,
+    "source_tip_to_vertex_median_m": 0.016071616536115715,
+    "side": "L"
+   },
+   {
+    "begin": 91,
+    "end": 390,
+    "vertex": 2672,
+    "source_tip_to_vertex_median_m": 0.005712954002794361,
+    "side": "R"
+   }
+  ],
+  "prior_checkpoint": "a1-fold-release/cuff25/final/fold_short_shirts",
+  "idle_arm_pass": {
+   "input_worker": "53b7cb07ba17681f4dbaa701b0b4df520c632f96b4b252ff4e16b900e2f827cb",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py fold_short_shirts --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py fold_short_shirts --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "8b027809f0b616fc9f81ed8413c8b31e1a10552795b6a1525c90ec550bbf9cb5",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "fbe69ccaedc629d36cc6f229b87447cf7d5cfc080951c927720a161656206b4e",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "fold_short_shirts",
+  "frames": 1200,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      91,
+      391
+     ],
+     [
+      510,
+      1020
+     ]
+    ],
+    "parked": [
+     [
+      1144,
+      1200
+     ]
+    ],
+    "transition": [
+     [
+      0,
+      80
+     ],
+     [
+      1030,
+      1144
+     ]
+    ],
+    "tested_frames": 56,
+    "protected": 950,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 115,
+    "park_rad": [
+     0.0,
+     0.0,
+     -1.5329714370121321,
+     -1.1891152473912874,
+     -0.3769325914024321,
+     0.12000000000000245,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": 0.02236478914480866,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 6.424142846094312,
+    "half": 56.557152082405416,
+    "twist": 85.38394208764294,
+    "axes": 0.0
+   },
+   "R": {
+    "contacts": [
+     [
+      91,
+      391
+     ]
+    ],
+    "parked": [
+     [
+      490,
+      1200
+     ]
+    ],
+    "transition": [
+     [
+      0,
+      80
+     ],
+     [
+      401,
+      490
+     ]
+    ],
+    "tested_frames": 710,
+    "protected": 321,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -1.5344166382563194,
+     1.1871342764066708,
+     0.3924001385187681,
+     0.12000000000000013,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.039203180652918945,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 6.38864165437496,
+    "half": 66.06377824255162,
+    "twist": 86.16248200225795,
+    "axes": 0.0
+   }
+  },
+  "accepted": true,
+  "previous_worker": "53b7cb07ba17681f4dbaa701b0b4df520c632f96b4b252ff4e16b900e2f827cb",
+  "worker": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 56,
+     "old_frames_with_vertex_in_frustum": 56,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 710,
+     "old_frames_with_vertex_in_frustum": 710,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 8.43,
+    "worst": 49,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 4.39,
+    "worst": 1044,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 136.96,
+    "worst": 67,
+    "severe_frames": 160,
+    "over_10mm": 168
+   },
+   "Rforearm": {
+    "peak_mm": 121.77,
+    "worst": 75,
+    "severe_frames": 265,
+    "over_10mm": 284
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 50,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 1139,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 69,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 73,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.1118924543261528,
+    -0.003491756971925497,
+    -0.0241251140832901
+   ],
+   "yaw_deg": -3.1755575029365013,
+   "seed": "3e002b93ecf39325014b41ccd9f62a95affc8af5d1366743ba2d031e9bfdab90",
+   "steps": 1000,
+   "stride": 1,
+   "scapular_glide": {
+    "L": {
+     "max_mm": 2.36,
+     "step_mm": 0.46
+    },
+    "R": {
+     "max_mm": 3.98,
+     "step_mm": 0.81
+    }
+   },
+   "scapular_source": 30,
+   "digit_closure": [
+    [
+     "R",
+     91,
+     390
+    ]
+   ]
+  },
+  "validation": {
+   "key": "fold_short_shirts",
+   "peak": 0.0,
+   "local_excess": -0.039203180764790346,
+   "native_axis_excess": 0.0,
+   "sides": {
+    "L": {
+     "hold_max": 5.582027038290926,
+     "hold_p95": 0.3062810900964674,
+     "world_step_deg": 5.845261502644916,
+     "world_half_second_deg": 56.043181125973916,
+     "twist": 88.86642871897703,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 44.48459753543502,
+     "hold_p95": 15.431793943688701,
+     "world_step_deg": 6.267423535717188,
+     "world_half_second_deg": 65.97751217722272,
+     "twist": 88.86681839899967,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 1200,
+   "worker": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+   "ok": true,
+   "target_surface_validation": {
+    "unchanged_proximal_pose": false,
+    "target_depths": [],
+    "original_landmark_check_pass": false,
+    "grasp_check": true,
+    "depth_check": true
+   },
+   "finger_refit": {
+    "unchanged_proximal_pose": false,
+    "target_depths": [],
+    "original_landmark_check_pass": false,
+    "grasp_check": true,
+    "depth_check": true
+   }
+  },
+  "seed": "3e002b93ecf39325014b41ccd9f62a95affc8af5d1366743ba2d031e9bfdab90",
+  "target_contact": {
+   "worker": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+   "events": [
+    {
+     "side": "L",
+     "begin": 91,
+     "end": 390,
+     "object": "cloth",
+     "mode": "hold",
+     "near_p95_mm": 1.5342288501190933,
+     "near_max_mm": 2.0678203157036505,
+     "two_p95_mm": 1.67269689301932,
+     "two_within_10mm": 1.0,
+     "near_worst": 92,
+     "digit_p50_mm": [
+      1.5265357535805752,
+      1.464590238449074,
+      18.26148844171439,
+      35.241697779831085,
+      54.43960150127302
+     ]
+    },
+    {
+     "side": "L",
+     "begin": 510,
+     "end": 1019,
+     "object": "cloth",
+     "mode": "hold",
+     "near_p95_mm": 1.8483049751584906,
+     "near_max_mm": 5.693871187528234,
+     "two_p95_mm": 4.074083114108965,
+     "two_within_10mm": 1.0,
+     "near_worst": 992,
+     "digit_p50_mm": [
+      1.503038516271286,
+      1.4850712949447311,
+      12.869679534075136,
+      30.28051853353634,
+      49.35741303353221
+     ]
+    },
+    {
+     "side": "R",
+     "begin": 91,
+     "end": 390,
+     "object": "cloth",
+     "mode": "hold",
+     "near_p95_mm": 2.891014647334629,
+     "near_max_mm": 9.255870914171842,
+     "two_p95_mm": 7.150633339840886,
+     "two_within_10mm": 0.9565217391304348,
+     "near_worst": 185,
+     "digit_p50_mm": [
+      1.1989487253714142,
+      1.0562429688898425,
+      19.230362144700806,
+      33.609214939762346,
+      52.11975930060526
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "3949ff68d5e510b3a4d83d029dc1eb79847645a687c52b337c3637ed72be07ee",
+  "source": "/sim-oss/myData-A1/Code/Garment/assets/fold_short_shirts/camera/fixed_lift2_short_shirt_tuned_new_12_exts.npz",
+  "convention": "Garment primary_exts Blender camera matrix_world; K from MeisterRender/render_lift2.py",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_short_shirts/data/chunk-000/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "a8e49e1078ef7869d77eca08337b48fc300df2f37bc932d09cee87d028b4057a",
+  "events": [
+   {
+    "side": "L",
+    "begin": 91,
+    "end": 390,
+    "pad_visible_frames": 299,
+    "frames": 299,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "L",
+    "begin": 510,
+    "end": 1019,
+    "pad_visible_frames": 509,
+    "frames": 509,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "R",
+    "begin": 91,
+    "end": 390,
+    "pad_visible_frames": 299,
+    "frames": 299,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

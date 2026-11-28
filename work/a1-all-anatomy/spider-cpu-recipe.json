@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "purpose": "Experimental native Worker grasp optimization; not accepted or published",
+  "upstream_provenance": "spider-cpu-provenance.json",
+  "environment": {
+    "mujoco": "3.17.0",
+    "torch": "reuse Isaac Python 2.2.2+cu118",
+    "separate_package_target": "spider-cpu-env",
+    "dependency_versions": {
+      "hydra-core": "1.3.2",
+      "omegaconf": "2.3.0",
+      "loguru": "0.7.3",
+      "antlr4-python3-runtime": "4.9.3",
+      "glfw": "2.9.0",
+      "PyOpenGL": "3.1.10",
+      "absl-py": "2.3.1",
+      "etils": "1.13.0",
+      "tyro": "0.9.24",
+      "pytest": "8.3.5"
+    }
+  },
+  "pipeline": [
+    "spider_worker_export.py: native articulation and source geometry -> scene.xml / scene.npz / export.json",
+    "spider_cpu_launch.py --test: unchanged upstream simulator and runner tests with headless viewer hooks",
+    "spider_cpu_launch.py model_path=... output_dir=... ctrl_dt=0.03333333333333333: official optimizer, physics and recovery",
+    "spider_worker_validate.py: native skin crossings, limits, true contacts against simulated object",
+    "whole arm IK, original object trajectory/camera replay, held-out episode test, visual verification remain mandatory before publishing"
+  ],
+  "constraints": {
+    "protected_tasks": "human-approval.json first 11 basic operations",
+    "source_clock_fps": 30,
+    "physics_substeps_per_source_frame": 20,
+    "object_actuators": 0,
+    "object_initial_velocity": 0,
+    "object_mass": "measured asset mass; never tuned to make grasp pass",
+    "object_inertia": "uniform-density approximation when original authored inertia unavailable",
+    "full_scene_physics": false,
+    "camera": "official source extrinsics immutable",
+    "finger_torque_profiles": {
+      "legacy": "position and velocity actuators each limited to .18 Nm; sum may reach .36",
+      "functional": "summed joint actuator limits .8/.5/.25 Nm by segment; experimental controller, not physiological calibration"
+    }
+  },
+  "candidate_controls": {
+    "A1_FINGER_SERVO_KP": "1.5 or 5 Nm/rad, keep torque limit",
+    "A1_PAD_COMPRESSION_M": "0 / .0015 / .003: motor target squeeze, actual finger pose determined by physics",
+    "A1_PROXY_WEIGHT": "0 or .67: approximation experiment, full native skin must still pass",
+    "PRECISION_STABLE_SECTION": "object-local accessible shaft section nearest solid-volume centroid, not proof of force closure",
+    "PRECISION_CONTACT_RISE": "candidate normal angle parameter; exact surface verified by SDF",
+    "PRECISION_PALM_ROLL_DEG": "object-relative orientation multistart; no world-space per-frame hand offsets",
+    "A1_NATIVE_CONTACT_GUIDANCE": "opt-in custom native pad-contact and normal-opposition reward added to unmodified upstream tracking; sampler/physics/recovery remain upstream",
+    "PRECISION_CONTACT_WEIGHT": "8: prioritize true affordance contact targets over arm seed compromise",
+    "A1_NATIVE_PALM_CLEARANCE": "dynamic native palm convex-screen penalty, followed by exact triangle intersection check",
+    "A1_ARM_SPLINE_STEP": "12: continuous cubic B-spline arm trajectory candidate; no post-hoc filtering of object or camera",
+    "A1_FREE_STANCE": "constant body translation may vary; source camera remains fixed"
+  },
+  "tests": {
+    "official_cpu_passed": 23,
+    "UI_tests_not_run": 3,
+    "native_export_parity_position_tolerance_m": 2e-06,
+    "native_export_parity_rotation_tolerance_deg": 0.01,
+    "native_contact_reward_displacement_probe": "near .00144 vs .05 m displaced 1.38728; four worlds; passed"
+  },
+  "publication": "No automatic approval from SPIDER success alone; original scene, full native geometry, whole-arm and both views still required"
+}

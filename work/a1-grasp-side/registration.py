@@ -1,0 +1,3 @@
+from targets import *
+for k,name,s in [('stack_the_boxes_left_right','pick_object_right1','R'),('sort_the_rubbish_1l2r','pick_object_left','L'),('store_the_toothbrushes_part2','tooth_paste','R')]:
+ m,d,h,g,e,b,end,tri,T,c,u=frames(k,name,s);sc,tt=Geometry(run,m).get(e);print('geometry',k,'cache',m.get('layout'),'frames',b,end,'rigidity',np.max(abs(tt-np.linalg.inv(T))) if sc else None);p=tri.reshape(-1,3);print('CAD to verify gap mm',np.quantile(sc.compute_distance(o3.core.Tensor(np.ascontiguousarray(p,'f'))).numpy(),[0,.5,.95,1])*1000 if sc else 'dynamic');print('step mm',np.quantile(np.linalg.norm(np.diff(T[b:end,:3,3],axis=0),axis=1),[0,.5,.95,1])*1000)

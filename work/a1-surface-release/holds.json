@@ -1,0 +1,52 @@
+{
+  "push_the_storagefurniture_left_arm_middle": {
+    "version": "a1-contact-refit-v60",
+    "frame": 102,
+    "reason": "全部 89 个操作帧中，抽屉前板及把手都在官方画面左边界外。可辨认的部分是抽屉侧板和背板。"
+  },
+  "open_the_microwave_left_arm_part1": {
+    "version": "a1-contact-refit-v93",
+    "frame": 206,
+    "reason": "已完整重渲染并检查两个视角。左手可见于头部画面左上方，F206 食指和中指离炉门分别为 8.6 和 7.1 毫米。局部门片存在共面的正反三角面，单看法线相反会高估捏持。改试有厚度的边框时，三个候选仍分别有 174、181、177 个穿过目标表面的事件帧。"
+  },
+  "organize_the_teaboxes_language": {
+    "version": "a1-contact-refit-v67",
+    "frame": 189,
+    "reason": "茶盒在 F189、F202 位于官方画面的左缘。第一盒抬起时，正面可见操作手，但头部画面难以辨认夹持手型；改用另一捏点又出现前臂进入躯干。"
+  },
+  "pick_the_priced_item": {
+    "version": "a1-contact-refit-v22",
+    "frame": 155,
+    "reason": "将完整目标网格逐帧投到官方画面，有 197 个交互事件帧整个目标都在画外。"
+  },
+  "sort_the_table_waste": {
+    "version": "a1-contact-refit-v11",
+    "frame": 138,
+    "reason": "将完整目标网格逐帧投到官方画面，有 184 个交互事件帧整个目标都在画外。"
+  },
+  "flip_the_package_on_conveyor": {
+    "version": "a1-contact-refit-v26",
+    "frame": 481,
+    "reason": "将完整目标网格逐帧投到官方画面，有 36 个交互事件帧整个目标都在画外。新解消除了手和前臂进入躯干的超限帧，但仍有 134 个交互事件帧缺少双指支撑。"
+  },
+  "open_the_laptop": {
+    "version": "a1-contact-refit-v33",
+    "frame": 254,
+    "reason": "记录使用外部机位。实测在当前正对桌面的姿态下，把双眼移到该机位会使操作手的目标最远超出臂长 0.873 米。"
+  },
+  "close_the_trashcan": {
+    "version": "a1-contact-refit-v31",
+    "frame": 77,
+    "reason": "记录使用外部机位。实测在当前正对桌面的姿态下，把双眼移到该机位会使操作手的目标最远超出臂长 0.746 米。候选已消除开场右手进入躯干的 13 帧，过渡段的角加速度仍超限。"
+  },
+  "close_the_electriccooker": {
+    "version": "a1-contact-refit-v22",
+    "frame": 84,
+    "reason": "记录使用外部机位。实测在当前正对桌面的姿态下，把双眼移到该机位会使操作手的目标最远超出臂长 0.470 米。"
+  },
+  "close_the_microwave_right_arm": {
+    "version": "a1-contact-refit-v11",
+    "frame": 23,
+    "reason": "在当前回放场景中，用官方机位逐帧射线检查第 17–29 帧，机身遮住了可动炉门；正面录像可见推门。"
+  }
+}

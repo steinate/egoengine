@@ -1,0 +1,716 @@
+{
+ "key": "collect_the_shoes",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/collect_the_shoes/worker.npz",
+ "source_sha256": "032def0fda7506ad79a2409d7a384766045482c7c6b672432555f196b5008d7d",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/videos/chunk-000/images.rgb.head/episode_000017.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/data/chunk-000/episode_000017.parquet",
+ "source_frames": 880,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes",
+ "interaction_windows": [
+  {
+   "side": "L",
+   "object": "base4",
+   "begin": 143,
+   "end": 304,
+   "source_onset": 148,
+   "local_contact": [
+    1.0385493040084457,
+    85.27510070800783,
+    -22.938400268554688
+   ]
+  },
+  {
+   "side": "R",
+   "object": "base0",
+   "begin": 586,
+   "end": 738,
+   "source_onset": 591,
+   "local_contact": [
+    3.7847504615783563,
+    81.5897979736327,
+    -31.67934989929201
+   ]
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/collect_the_shoes",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/collect_the_shoes",
+   "method": null,
+   "worker_sha256": "5cd34c8a75ec8ca9ece801a70f15d40a37728d3c59f2f9540c2c9c1ff4d3b7c9",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/collect_the_shoes",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "c07f0380f4358bf03957999f11b9f607d0b81ed9c8cbe729123e366181342ee2",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/collect_the_shoes",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727"
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/fit.json"
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/fit.json",
+   "sha256": "c4bde586896a54cf19de8224f26fe948262926fc2331189616d58e3aa78c2a6c"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/motion.npz",
+   "sha256": "704b8bee01cecc4fca387d2435e46008789d11752744ec1dd81a7d2e34cb4a64"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/collect_the_shoes/looks.json",
+   "sha256": "4d9245ca4d5384f796fc716090dd141ce4462da1a93396e01ee551afab625768"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "40cc8cf29cb3ac2b880b457f72b69da818e2eafdf49c9c64aae8c006e32543b0",
+  "result_arrays": {
+   "local": "61c9fe17f55f737be269328773fd2b51b6ef9f7e2f6742a15f5cdbe0aeb32c17",
+   "world_transform": "6efd3987117c1d56732756a6405ee143b03e0ad26f4762e74f74cd25afadec27",
+   "ego": "18ad7342bdefa4faba235dc651785c5466cb37b988ada9d910ee5fb0dda72fd3",
+   "time": "0e31a9ecbd54f017647a5cb20f35000fc14d8e3e49ebdb1199018f332217ed13",
+   "source_frame": "00148d51e1cecd3518d85ba0511da2eda674fefafae87460c3ec5ba649ea4841"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "collect_the_shoes",
+    "category": "basic_tasks",
+    "frames": 880,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/collect_the_shoes/worker.npz",
+    "worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/collect_the_shoes",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/videos/chunk-000/images.rgb.head/episode_000017.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "880"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/data/chunk-000/episode_000017.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/collect_two_shoes_1019/render/2025-10-16_17_40_43_258502",
+    "camera_source": "/manip-oss/myData-A1/sim/raw_data/lift2/collect_two_shoes_1019/render/2025-10-16_17_40_43_258502/lmdb",
+    "convention": "GenManip top camera (+X forward, +Z up), verified against recorded 2D TCP trace",
+    "crosscheck": {
+     "tcp_reprojection_p99_native_px": 1.3642420526593924e-12
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     320.0,
+     180.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.00011678590300058411,
+      -0.743222566593808,
+      0.6690442458214299,
+      -0.12168999761343002
+     ],
+     [
+      -0.9999999921760153,
+      -0.00011678590300058411,
+      4.482212305699621e-05,
+      -0.006577800959348679
+     ],
+     [
+      4.482212305699621e-05,
+      -0.6690442458214299,
+      -0.743222574417793,
+      1.454980731010437
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 3.673015103678686e-05,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "b5dc70794f9aa6ef81777d6346cc43c8a0ef622f418759089d38b994ae00267f",
+   "stage_sha256": "979c5e2800dae9b5a72cc929a4de2c022dba9aa0b0a0e64d81c60bc3554753dd",
+   "robot_sha256": "574e40f8a3fd244017a45c53b8ed67563ac4226ac53e103b3172939146ca38b3",
+   "video_sha256": "37966686f3a870ab066e8baf73c3927c521c0e1f99b0b8bf7d293905a853f52f",
+   "frames": 880,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "collect_the_shoes",
+    "category": "basic_tasks",
+    "frames": 880,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/collect_the_shoes/worker.npz",
+    "worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/collect_the_shoes",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/collect_the_shoes",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/videos/chunk-000/images.rgb.head/episode_000017.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "880"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/data/chunk-000/episode_000017.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/collect_two_shoes_1019/render/2025-10-16_17_40_43_258502",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     320.0,
+     89.86803794780803
+    ],
+    "first_camera_to_world_cv": [
+     [
+      4.3711390264377305e-08,
+      -0.0,
+      -0.9999999999999991,
+      2.2084129929542518
+     ],
+     [
+      0.9999999999999991,
+      -0.0,
+      4.3711390264377305e-08,
+      0.004083841402449481
+     ],
+     [
+      -0.0,
+      -1.0,
+      -0.0,
+      1.5680539798736572
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 880,
+   "camera_sha256": "3d624f06a31cf46e39ee08800771e9f274f256b4ffe6b8803efce4e41a9e661e",
+   "stage_sha256": "979c5e2800dae9b5a72cc929a4de2c022dba9aa0b0a0e64d81c60bc3554753dd",
+   "robot_sha256": "574e40f8a3fd244017a45c53b8ed67563ac4226ac53e103b3172939146ca38b3",
+   "video_sha256": "ea389bb806e3500d8e933dc3bd26a509953dd34ebe827f1e946345580543a569",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+    "rendered_worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+    "source_camera_sha256": "b5dc70794f9aa6ef81777d6346cc43c8a0ef622f418759089d38b994ae00267f",
+    "frames": 880,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0000000000000002,
+    "worker_facing_alignment": 0.9999953582354805,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      -0.4806759297834473,
+      0.8510794784333645,
+      0.9880367665104017
+     ],
+     [
+      -0.4806760041770989,
+      -0.85084880896281,
+      0.9880367665104017
+     ],
+     [
+      0.4808818196924617,
+      -0.8508488509938393,
+      0.9880367665104017
+     ],
+     [
+      0.48088189408611326,
+      0.8510794364023352,
+      0.9880367665104017
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 2.0,
+    "pixel_bounds": [
+     54.799999999999955,
+     43.92524308284686,
+     585.2,
+     316.07475691715314
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+  "source_sha256": "032def0fda7506ad79a2409d7a384766045482c7c6b672432555f196b5008d7d",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": {
+   "L": "contact IK",
+   "R": "contact IK"
+  },
+  "selected_checkpoint": "a1-body-contact/final/collect_the_shoes",
+  "contact_events": [
+   {
+    "side": "L",
+    "object": "base4",
+    "begin": 143,
+    "end": 304,
+    "source_onset": 148,
+    "local_contact": [
+     1.0385493040084457,
+     85.27510070800783,
+     -22.938400268554688
+    ]
+   },
+   {
+    "side": "R",
+    "object": "base0",
+    "begin": 586,
+    "end": 738,
+    "source_onset": 591,
+    "local_contact": [
+     3.7847504615783563,
+     81.5897979736327,
+     -31.67934989929201
+    ]
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/collect_the_shoes",
+  "idle_arm_pass": {
+   "input_worker": "ddabb85926b9cbbde30774f43f418e31d3f3d369ed58b9c8418dc8b3447782c5",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py collect_the_shoes --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py collect_the_shoes --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "032def0fda7506ad79a2409d7a384766045482c7c6b672432555f196b5008d7d",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "40cc8cf29cb3ac2b880b457f72b69da818e2eafdf49c9c64aae8c006e32543b0",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "collect_the_shoes",
+  "frames": 880,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      143,
+      305
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      43
+     ],
+     [
+      404,
+      880
+     ]
+    ],
+    "transition": [
+     [
+      43,
+      132
+     ],
+     [
+      315,
+      404
+     ]
+    ],
+    "tested_frames": 519,
+    "protected": 183,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.6238503152882248,
+     0.17763525745725983,
+     -1.3521227902928015,
+     0.489899407835711,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.40250657552068114,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 4.857934179518462,
+    "half": 60.98804149560229,
+    "twist": 89.47468771119696,
+    "axes": 0.0
+   },
+   "R": {
+    "contacts": [
+     [
+      586,
+      739
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      486
+     ],
+     [
+      838,
+      880
+     ]
+    ],
+    "transition": [
+     [
+      486,
+      575
+     ],
+     [
+      749,
+      838
+     ]
+    ],
+    "tested_frames": 528,
+    "protected": 174,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.6386865271605798,
+     -0.12575419629444037,
+     1.316531525233382,
+     0.35253167198282986,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.40749098809943796,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 5.652955565135762,
+    "half": 65.84586450812463,
+    "twist": 43.74507094427193,
+    "axes": 0.0
+   }
+  },
+  "accepted": true,
+  "previous_worker": "ddabb85926b9cbbde30774f43f418e31d3f3d369ed58b9c8418dc8b3447782c5",
+  "worker": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 519,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 528,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 346,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 58.54,
+    "worst": 323,
+    "severe_frames": 33,
+    "over_10mm": 110
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 780,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 29.81,
+    "worst": 770,
+    "severe_frames": 14,
+    "over_10mm": 27
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 346,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 343,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 780,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 7.5,
+    "worst": 771,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.011748986318707466,
+    -0.008371713571250439,
+    0.0
+   ],
+   "seed": "c07f0380f4358bf03957999f11b9f607d0b81ed9c8cbe729123e366181342ee2",
+   "steps": 540,
+   "stride": 2
+  },
+  "validation": {
+   "key": "collect_the_shoes",
+   "peak": 7.5,
+   "local_excess": -0.40749098809943796,
+   "native_axis_excess": 0.0,
+   "sides": {
+    "L": {
+     "hold_max": 0.6535496074545539,
+     "hold_p95": 0.10517825974421408,
+     "world_step_deg": 4.91144254617514,
+     "world_half_second_deg": 61.13976476069835,
+     "twist": 88.4374969249094,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.19470611686950456,
+     "hold_p95": 0.0612524746746641,
+     "world_step_deg": 5.758643359159945,
+     "world_half_second_deg": 65.7682340052357,
+     "twist": 46.177784950639335,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 880,
+   "worker": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+   "ok": true
+  },
+  "seed": "c07f0380f4358bf03957999f11b9f607d0b81ed9c8cbe729123e366181342ee2",
+  "target_contact": {
+   "worker": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+   "events": [
+    {
+     "side": "L",
+     "begin": 143,
+     "end": 304,
+     "object": "base4",
+     "mode": "hold",
+     "near_p95_mm": 0.07513467967510223,
+     "near_max_mm": 0.3440767228603363,
+     "two_p95_mm": 0.26896029710769653,
+     "two_within_10mm": 1.0,
+     "near_worst": 300,
+     "digit_p50_mm": [
+      0.07384444773197174,
+      0.02284759096801281,
+      5.038017749786377,
+      18.47331428527832,
+      39.03569793701172
+     ]
+    },
+    {
+     "side": "R",
+     "begin": 586,
+     "end": 738,
+     "object": "base0",
+     "mode": "hold",
+     "near_p95_mm": 0.054506056383252115,
+     "near_max_mm": 0.09633954614400864,
+     "two_p95_mm": 0.36115351468324647,
+     "two_within_10mm": 1.0,
+     "near_worst": 638,
+     "digit_p50_mm": [
+      0.069840207695961,
+      0.013907767832279205,
+      3.287989616394043,
+      15.671064376831055,
+      35.78512191772461
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "b5dc70794f9aa6ef81777d6346cc43c8a0ef622f418759089d38b994ae00267f",
+  "source": "/manip-oss/myData-A1/sim/raw_data/lift2/collect_two_shoes_1019/render/2025-10-16_17_40_43_258502/lmdb",
+  "convention": "GenManip top camera (+X forward, +Z up), verified against recorded 2D TCP trace",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/collect_the_shoes/data/chunk-000/episode_000017.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "8afbe376bbe8fbd96515cab636e6c045472a5322fcb1fdc43568ecbe6dd72727",
+  "events": [
+   {
+    "side": "L",
+    "begin": 143,
+    "end": 304,
+    "pad_visible_frames": 161,
+    "frames": 161,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "R",
+    "begin": 586,
+    "end": 738,
+    "pad_visible_frames": 152,
+    "frames": 152,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

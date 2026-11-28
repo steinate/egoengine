@@ -1,0 +1,4211 @@
+{
+ "key": "sort_the_rubbish_2l1r",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage-reach/sort_the_rubbish_part3_tablefit/worker.npz",
+ "source_sha256": "23a72b00efe50c3dd1984a805d977e4f5f2e08c3d94c9b9cf6eda0c1270a47e1",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/lift2/Sort_1026/Sort_rubbish_2l1r/2025-10-25_15_35_06_485353/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+ "source_frames": 909,
+ "category": "long_horizon_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "object": "pick_object_left",
+   "side": "L",
+   "start": 466,
+   "end_exclusive": 580
+  },
+  {
+   "object": "pick_object_left2",
+   "side": "L",
+   "start": 704,
+   "end_exclusive": 820
+  },
+  {
+   "object": "pick_object_right",
+   "side": "R",
+   "start": 112,
+   "end_exclusive": 253
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/sort_the_rubbish_2l1r",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/sort_the_rubbish_2l1r",
+   "method": null,
+   "worker_sha256": "470411a497c4352175e4721e3380d8fc1991d7a55d524f2d5e8c23a63009f94c",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/sort_the_rubbish_2l1r",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "4a4bc56b67f09f2cd300063be0a03afa2fdafd6506b410b3b1fc5e6623c4047f",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/precision/final/sort_the_rubbish_2l1r",
+   "method": "framewise contact correction with world and local rotation bounds",
+   "worker_sha256": "73543f37beb3b0701a591aa72f43a990ce1a9f414a1cc08f03ad65fd2ee6a156",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/sort_the_rubbish_2l1r",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "340cacd687cfe4c85239d46ea0d0bf86d3288db14039c63dda382201f40c8de2",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-sort-grasps/accepted/sort_the_rubbish_2l1r",
+   "worker_sha256": "3b4ff7a7edb93e35dbec80810a4dadb66b236aa9e4cc006205cf41621bd07ca7",
+   "matches_release": false,
+   "method": "CAD-surface shape-specific opposition, object-frame transport through commanded release, temporally coupled bounded Worker IK"
+  },
+  {
+   "stage": "a1-sort-posture/sort_the_rubbish_2l1r",
+   "worker_sha256": "23e7007fb5f08def69f1d9833aab80109df601c6a2539e045bd9da73f381828a",
+   "matches_release": false,
+   "method": "Collision-aware Worker standby and approach with native contact grip preserved"
+  },
+  {
+   "stage": "a1-idle-review/accepted/sort_the_rubbish_2l1r",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "830da586997d3f652b009db107bd4684139e2b0a4efb4498e6151ab8ae74f996",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/sort_the_rubbish_2l1r",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900"
+  }
+ ],
+ "solver_evidence": {
+  "sort_grasp_review": {
+   "motion_metrics": {
+    "before": {
+     "L": {
+      "wrist": {
+       "p95_mm_per_frame2": 6.7839350223541155,
+       "peak_mm_per_frame2": 12.837043762207031,
+       "rms_mm_per_frame2": 2.7111242048628306
+      },
+      "elbow": {
+       "p95_mm_per_frame2": 4.566643905639649,
+       "peak_mm_per_frame2": 19.205541610717773,
+       "rms_mm_per_frame2": 2.1949796050912087
+      },
+      "fingertips": {
+       "p95_mm_per_frame2": 9.772925828089495,
+       "peak_mm_per_frame2": 19.182016346657054,
+       "rms_mm_per_frame2": 3.8901428539541083
+      }
+     },
+     "R": {
+      "wrist": {
+       "p95_mm_per_frame2": 2.5863621711730937,
+       "peak_mm_per_frame2": 50.952789306640625,
+       "rms_mm_per_frame2": 2.5204386651753476
+      },
+      "elbow": {
+       "p95_mm_per_frame2": 2.7025914192199703,
+       "peak_mm_per_frame2": 37.67607116699219,
+       "rms_mm_per_frame2": 2.055569999518066
+      },
+      "fingertips": {
+       "p95_mm_per_frame2": 3.5030983351344833,
+       "peak_mm_per_frame2": 60.669439088962534,
+       "rms_mm_per_frame2": 2.975663733136274
+      }
+     },
+     "pick_object_left": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 11.644291988458612,
+       "peak_mm_per_frame2": 19.182016346657054,
+       "rms_mm_per_frame2": 6.0975117502336715
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 12.062355895895854,
+       "peak_mm_per_frame2": 15.478869453641503,
+       "rms_mm_per_frame2": 6.346626391209398
+      }
+     },
+     "pick_object_left2": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 13.872830135900314,
+       "peak_mm_per_frame2": 18.016621422894755,
+       "rms_mm_per_frame2": 8.133814726947653
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 13.963307024194787,
+       "peak_mm_per_frame2": 18.198616140546406,
+       "rms_mm_per_frame2": 8.204456560382646
+      }
+     },
+     "pick_object_right": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 7.557762657432072,
+       "peak_mm_per_frame2": 60.669439088962534,
+       "rms_mm_per_frame2": 7.29876447617913
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 7.842300220167878,
+       "peak_mm_per_frame2": 17.22501789330119,
+       "rms_mm_per_frame2": 3.965677728842447
+      }
+     }
+    },
+    "after": {
+     "L": {
+      "wrist": {
+       "p95_mm_per_frame2": 2.3612173318862912,
+       "peak_mm_per_frame2": 8.09557819366455,
+       "rms_mm_per_frame2": 1.0812103793431758
+      },
+      "elbow": {
+       "p95_mm_per_frame2": 3.3991398572921723,
+       "peak_mm_per_frame2": 8.654680252075195,
+       "rms_mm_per_frame2": 1.4252588438553593
+      },
+      "fingertips": {
+       "p95_mm_per_frame2": 3.783582786252654,
+       "peak_mm_per_frame2": 19.285952658183707,
+       "rms_mm_per_frame2": 1.7578127210808059
+      }
+     },
+     "R": {
+      "wrist": {
+       "p95_mm_per_frame2": 1.7270165562629685,
+       "peak_mm_per_frame2": 11.076128005981445,
+       "rms_mm_per_frame2": 1.0658125010451103
+      },
+      "elbow": {
+       "p95_mm_per_frame2": 2.3101308584213256,
+       "peak_mm_per_frame2": 15.230124473571777,
+       "rms_mm_per_frame2": 1.576624392909852
+      },
+      "fingertips": {
+       "p95_mm_per_frame2": 2.361587989341991,
+       "peak_mm_per_frame2": 12.273221418427315,
+       "rms_mm_per_frame2": 1.2146159775012226
+      }
+     },
+     "pick_object_left": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 4.472157630920426,
+       "peak_mm_per_frame2": 19.285952658183707,
+       "rms_mm_per_frame2": 2.6727870717447115
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 9.684974402534813,
+       "peak_mm_per_frame2": 44.19578416724799,
+       "rms_mm_per_frame2": 5.380128333069999
+      }
+     },
+     "pick_object_left2": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 2.862884857928593,
+       "peak_mm_per_frame2": 7.207429637240114,
+       "rms_mm_per_frame2": 1.515013158161633
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 3.502962505905598,
+       "peak_mm_per_frame2": 11.723148433052,
+       "rms_mm_per_frame2": 1.8390706533174463
+      }
+     },
+     "pick_object_right": {
+      "fingertips_world": {
+       "p95_mm_per_frame2": 6.732427387498401,
+       "peak_mm_per_frame2": 12.273221418427315,
+       "rms_mm_per_frame2": 2.7363354725771587
+      },
+      "fingertips_object": {
+       "p95_mm_per_frame2": 10.336355879149764,
+       "peak_mm_per_frame2": 61.063274816521464,
+       "rms_mm_per_frame2": 7.841049049411538
+      }
+     }
+    }
+   },
+   "published": true,
+   "fully_reviewed": false,
+   "reasons": [
+    "contact framing"
+   ],
+   "normal_opposition": {
+    "pick_object_left": {
+     "fraction": 1.0,
+     "thumb_opposes_two_fraction": 1.0,
+     "held_frames": 114
+    },
+    "pick_object_left2": {
+     "fraction": 1.0,
+     "thumb_opposes_two_fraction": 1.0,
+     "held_frames": 116
+    },
+    "pick_object_right": {
+     "fraction": 0.9929078014184397,
+     "thumb_opposes_two_fraction": 0.9929078014184397,
+     "held_frames": 141
+    }
+   },
+   "recorded_camera": {
+    "pick_object_left": {
+     "held": 114,
+     "fully_outside_frames": 11,
+     "partially_outside_frames": 9
+    },
+    "pick_object_left2": {
+     "held": 116,
+     "fully_outside_frames": 28,
+     "partially_outside_frames": 10
+    },
+    "pick_object_right": {
+     "held": 141,
+     "fully_outside_frames": 0,
+     "partially_outside_frames": 75
+    }
+   },
+   "events": [
+    {
+     "object": "pick_object_left",
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/non_recyclable_garbage/obj_1/Aligned_obj.usd",
+     "side": "L",
+     "start": 466,
+     "end_exclusive": 580,
+     "shape": "rounded",
+     "metrics": [
+      {
+       "label": "before",
+       "wrist_acc_p95_mm_frame2": 6.7839350223541155,
+       "wrist_acc_peak_mm_frame2": 12.837043762207031,
+       "wrist_ang_acc_p95_deg_frame2": 2.201670613970372,
+       "peak_penetration_mm": 12.251053810119629,
+       "p95_penetration_mm": 11.222838973999023,
+       "opposed_thumb_two_fingers": 0.9736842105263158,
+       "wrist_step_deg": 5.735822867791688
+      },
+      {
+       "label": "after",
+       "wrist_acc_p95_mm_frame2": 2.3612173318862912,
+       "wrist_acc_peak_mm_frame2": 8.09557819366455,
+       "wrist_ang_acc_p95_deg_frame2": 1.6953342149537964,
+       "peak_penetration_mm": 0.4064886271953583,
+       "p95_penetration_mm": 0.0,
+       "opposed_thumb_two_fingers": 1.0,
+       "wrist_step_deg": 5.633527286870615
+      }
+     ]
+    },
+    {
+     "object": "pick_object_left2",
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/non_recyclable_garbage/obj_8/Aligned_obj.usd",
+     "side": "L",
+     "start": 704,
+     "end_exclusive": 820,
+     "shape": "irregular",
+     "metrics": [
+      {
+       "label": "before",
+       "wrist_acc_p95_mm_frame2": 6.7839350223541155,
+       "wrist_acc_peak_mm_frame2": 12.837043762207031,
+       "wrist_ang_acc_p95_deg_frame2": 2.201670613970372,
+       "peak_penetration_mm": 7.053082466125488,
+       "p95_penetration_mm": 6.540696740150452,
+       "opposed_thumb_two_fingers": 1.0,
+       "wrist_step_deg": 5.735822867791688
+      },
+      {
+       "label": "after",
+       "wrist_acc_p95_mm_frame2": 2.3612173318862912,
+       "wrist_acc_peak_mm_frame2": 8.09557819366455,
+       "wrist_ang_acc_p95_deg_frame2": 1.6953342149537964,
+       "peak_penetration_mm": 0.3579152226448059,
+       "p95_penetration_mm": 0.0,
+       "opposed_thumb_two_fingers": 1.0,
+       "wrist_step_deg": 5.633527286870615
+      }
+     ]
+    },
+    {
+     "object": "pick_object_right",
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/recyclable_garbage/bottle_2/Aligned_obj.usd",
+     "side": "R",
+     "start": 112,
+     "end_exclusive": 253,
+     "shape": "cylinder",
+     "metrics": [
+      {
+       "label": "before",
+       "wrist_acc_p95_mm_frame2": 2.5863621711730937,
+       "wrist_acc_peak_mm_frame2": 50.952789306640625,
+       "wrist_ang_acc_p95_deg_frame2": 0.7139632658021084,
+       "peak_penetration_mm": 12.288277626037598,
+       "p95_penetration_mm": 11.598389625549316,
+       "opposed_thumb_two_fingers": 0.0,
+       "wrist_step_deg": 6.55768975249914
+      },
+      {
+       "label": "after",
+       "wrist_acc_p95_mm_frame2": 1.7270165562629685,
+       "wrist_acc_peak_mm_frame2": 11.076128005981445,
+       "wrist_ang_acc_p95_deg_frame2": 1.120046611254939,
+       "peak_penetration_mm": 2.640427350997925,
+       "p95_penetration_mm": 1.688768982887268,
+       "opposed_thumb_two_fingers": 0.9929078014184397,
+       "wrist_step_deg": 5.699293680576162
+      }
+     ]
+    }
+   ],
+   "clearance": {
+    "before": {
+     "L": {
+      "table_depth_mm": 171.66466369056283,
+      "frame": 908,
+      "frames_above_3mm": 382
+     },
+     "R": {
+      "table_depth_mm": 184.43042770498687,
+      "frame": 342,
+      "frames_above_3mm": 623
+     },
+     "pick_object_left": {
+      "approach": {
+       "peak_mm": 9.818285942077637,
+       "peak_frame": 462,
+       "above_3mm": 6
+      },
+      "hold": {
+       "peak_mm": 12.251053810119629,
+       "peak_frame": 540,
+       "above_3mm": 114
+      },
+      "release": {
+       "peak_mm": 9.015213966369629,
+       "peak_frame": 580,
+       "above_3mm": 2
+      }
+     },
+     "pick_object_left2": {
+      "approach": {
+       "peak_mm": 5.181468486785889,
+       "peak_frame": 700,
+       "above_3mm": 5
+      },
+      "hold": {
+       "peak_mm": 7.053082466125488,
+       "peak_frame": 773,
+       "above_3mm": 116
+      },
+      "release": {
+       "peak_mm": 6.631824970245361,
+       "peak_frame": 822,
+       "above_3mm": 3
+      }
+     },
+     "pick_object_right": {
+      "approach": {
+       "peak_mm": 13.411258697509766,
+       "peak_frame": 108,
+       "above_3mm": 7
+      },
+      "hold": {
+       "peak_mm": 12.288277626037598,
+       "peak_frame": 136,
+       "above_3mm": 141
+      },
+      "release": {
+       "peak_mm": 11.533930778503418,
+       "peak_frame": 253,
+       "above_3mm": 2
+      }
+     }
+    },
+    "after": {
+     "L": {
+      "table_depth_mm": 0.0,
+      "frame": 0,
+      "frames_above_3mm": 0
+     },
+     "R": {
+      "table_depth_mm": 0.0,
+      "frame": 0,
+      "frames_above_3mm": 0
+     },
+     "pick_object_left": {
+      "approach": {
+       "peak_mm": 0.0,
+       "peak_frame": 421,
+       "above_3mm": 0
+      },
+      "hold": {
+       "peak_mm": 0.4064886271953583,
+       "peak_frame": 467,
+       "above_3mm": 0
+      },
+      "release": {
+       "peak_mm": 0.0,
+       "peak_frame": 580,
+       "above_3mm": 0
+      }
+     },
+     "pick_object_left2": {
+      "approach": {
+       "peak_mm": 1.7665443420410156,
+       "peak_frame": 703,
+       "above_3mm": 0
+      },
+      "hold": {
+       "peak_mm": 0.3579152226448059,
+       "peak_frame": 705,
+       "above_3mm": 0
+      },
+      "release": {
+       "peak_mm": 0.0,
+       "peak_frame": 820,
+       "above_3mm": 0
+      }
+     },
+     "pick_object_right": {
+      "approach": {
+       "peak_mm": 0.7015166878700256,
+       "peak_frame": 111,
+       "above_3mm": 0
+      },
+      "hold": {
+       "peak_mm": 2.640427350997925,
+       "peak_frame": 118,
+       "above_3mm": 0
+      },
+      "release": {
+       "peak_mm": 0.0,
+       "peak_frame": 253,
+       "above_3mm": 0
+      }
+     }
+    }
+   },
+   "wrist": {
+    "L": {
+     "world_step_deg": 5.633526590993979,
+     "world_half_second_deg": 54.23089989041199
+    },
+    "R": {
+     "world_step_deg": 5.699293300322592,
+     "world_half_second_deg": 39.836743797509584
+    }
+   }
+  },
+  "previous_grasp_check_worker": "3b4ff7a7edb93e35dbec80810a4dadb66b236aa9e4cc006205cf41621bd07ca7",
+  "posture": {
+   "source_worker": "3b4ff7a7edb93e35dbec80810a4dadb66b236aa9e4cc006205cf41621bd07ca7",
+   "worker": "23e7007fb5f08def69f1d9833aab80109df601c6a2539e045bd9da73f381828a",
+   "posture": {
+    "frames": 909,
+    "table_min_mm": 5.003921338220363,
+    "old_table_min_mm": 25.105878029860087,
+    "frames_intersecting_table": 0,
+    "closest_surface_in_view_mm": 102.90734717969855,
+    "old_closest_surface_in_view_mm": 38.46439769081625,
+    "peak_skin_or_sleeve_offset_mm": 0.0,
+    "peak_hand_offset_mm": 0.0,
+    "idle": {
+     "L": {
+      "frames": 424,
+      "hand_in_view": 0,
+      "forearm_in_view": 0,
+      "before_hand_in_view": 424
+     },
+     "R": {
+      "frames": 637,
+      "hand_in_view": 0,
+      "forearm_in_view": 0,
+      "before_hand_in_view": 637
+     }
+    },
+    "grips": {
+     "pick_object_right": {
+      "frames": 141,
+      "opposed_within_4p5mm": 140,
+      "max_distal_penetration_mm": 2.6404500007629395,
+      "max_wrist_center_drift_mm": 0.00018671101997824735,
+      "max_wrist_orientation_drift_deg": 0.6267065152959067
+     },
+     "pick_object_left": {
+      "frames": 114,
+      "opposed_within_4p5mm": 114,
+      "max_distal_penetration_mm": 0.4064897298812866,
+      "max_wrist_center_drift_mm": 0.00024027400513659813,
+      "max_wrist_orientation_drift_deg": 0.6704497259968866
+     },
+     "pick_object_left2": {
+      "frames": 116,
+      "opposed_within_4p5mm": 116,
+      "max_distal_penetration_mm": 0.3579222857952118,
+      "max_wrist_center_drift_mm": 0.0002413114259525173,
+      "max_wrist_orientation_drift_deg": 0.32844917423043335
+     }
+    }
+   },
+   "camera": {
+    "max_abs_winding_per_garment": [
+     0.031026305935760844,
+     0.016412337586015176
+    ],
+    "min_optical_centre_distance_mm": 35.28203220053199,
+    "frames_inside_either_garment": 0,
+    "frames": 909
+   },
+   "route": {
+    "stance_offset_m": [
+     0.0,
+     -0.03,
+     0.0
+    ],
+    "sides": {
+     "L": {
+      "transition_lift_deg": 22,
+      "unloaded_upper_arm_world_rotvec_deg": [
+       -50.82841631024945,
+       50.46104843380442,
+       5.428966599152545
+      ],
+      "peak_scapular_residual_mm": 13.323784805834293,
+      "estimated_transition_depth_mm": 10.027292745203642,
+      "idle_margin": 59.38641373385336,
+      "limit": -0.5193867844413642
+     },
+     "R": {
+      "transition_lift_deg": 0,
+      "unloaded_upper_arm_world_rotvec_deg": [
+       -15.00855427142025,
+       23.483174189900254,
+       -57.5701759378648
+      ],
+      "peak_scapular_residual_mm": 6.050372030586004,
+      "estimated_transition_depth_mm": 0.0,
+      "idle_margin": 49.57625813638241,
+      "limit": -0.46243399710279576
+     }
+    },
+    "free_hand_edge_lift": [
+     {
+      "side": "R",
+      "interval": [
+       60,
+       61
+      ],
+      "angle_deg": 1,
+      "depth_mm": -4.375227269374449,
+      "limit": 0.0
+     },
+     {
+      "side": "L",
+      "interval": [
+       416,
+       422
+      ],
+      "angle_deg": 3,
+      "depth_mm": -2.8189429567680446,
+      "limit": 0.0
+     },
+     {
+      "side": "L",
+      "interval": [
+       653,
+       658
+      ],
+      "angle_deg": 3,
+      "depth_mm": -3.655613779282363,
+      "limit": 0.0
+     }
+    ],
+    "display": {
+     "ego_mesh": "forearms"
+    }
+   },
+   "native_hand_silhouette": {
+    "missing_native_hand_faces": 0,
+    "source_hand_faces": 6988,
+    "frames": 909,
+    "worst_disconnected_hand_pixels": 0,
+    "frames_with_over_12_disconnected_pixels": 0,
+    "worst_frame": 0
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/scene-check.json",
+   "sha256": "76dcdebb8b9453d62fe224466e51b535c84953081decd69f7e03e97d5dd5a03c"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/trajectory.npz",
+   "sha256": "2633f1e77433db78010ec5407bc0d3653f0af9d98e4ce1149315b27bc8aba205"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/asset-selection.json",
+   "sha256": "1b9ac7204907c20f89e12d604c9b13ab159fa38cd86ecbfadb4b7cff6bc4a9d4"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "470f0fb5ecad028e9ee1b2933f07e5fe7fcd2ae1e29c7b0ce187d08360a49a3a",
+  "result_arrays": {
+   "local": "65cc0ed54c0a8a8ddd4ec8dadca24ceec0e34265e7adfaaa1f222bca0123bb56",
+   "world_transform": "7432efebeae5014fa415e6799f5ea21b184ce193360b74d08d387cb0fedc157f",
+   "ego": "9de6c1fe47f81977854a12417d697f433b54f96898b61c9d1e7db0544cb9c68b",
+   "front": "e7c17f24e2a6e33f9508ee82f95ee5e06d5553f3cd16d3eaa5d57c4b25d8cbdf",
+   "source_frame": "2a1d2ebdd2804ee494d28dfa3e92473983be6f269e9c7c28ae31005e2d8eee7e",
+   "time": "a442453e745c5fef428573db820e55e446bf3591d6a843e0d7f3ee8c71eb3c75"
+  },
+  "native_joint_indices": [
+   0,
+   9,
+   25,
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "sort_the_rubbish_2l1r",
+    "category": "long_horizon_tasks",
+    "frames": 909,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/sort_the_rubbish_2l1r/worker.npz",
+    "worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Sort_1026/Sort_rubbish_2l1r/2025-10-25_15_35_06_485353/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "909"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Sort_1026/Sort_rubbish_2l1r/2025-10-25_15_35_06_485353",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 1.0536808161227674e-08,
+     "max_axis_error": 5.6609551418035364e-08
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9999441429757914,
+      -0.004829317452665987,
+      -0.009401522288994267,
+      0.032359679229557514
+     ],
+     [
+      0.0028719433192536388,
+      -0.7318928579327307,
+      0.6814136749791787,
+      -0.4179795980453492
+     ],
+     [
+      -0.010171669970072515,
+      -0.6814026138781684,
+      -0.7318381070496527,
+      1.1736932992935178
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.00012548746775975736,
+    "ego_mesh": "forearms",
+    "worker_guard": {
+     "outside_planes": [
+      [
+       0.0,
+       0.0,
+       1.0,
+       -0.7291167506161171
+      ],
+      [
+       -0.0024228938316851545,
+       -0.9999970647884324,
+       -0.0,
+       -0.42216224413690673
+      ],
+      [
+       0.0024960402972241773,
+       -0.9999968848865652,
+       -0.0,
+       -0.42217791148792094
+      ],
+      [
+       -0.002422875535733467,
+       0.9999970648327616,
+       -0.0,
+       -0.4211271428258502
+      ],
+      [
+       0.002496023111380958,
+       0.9999968849294619,
+       -0.0,
+       -0.4211428107195918
+      ],
+      [
+       -0.9999991257555224,
+       -0.001322304121944893,
+       -0.0,
+       -0.42032254875623215
+      ],
+      [
+       -0.9998865924434431,
+       -0.015059955240304668,
+       -0.0,
+       -0.4248171306757998
+      ],
+      [
+       -0.9999924939927836,
+       -0.003874526821767711,
+       -0.0,
+       -0.4210940057702662
+      ],
+      [
+       -0.00024199880269647797,
+       -0.9999999707182893,
+       -0.0,
+       -0.4216663728303499
+      ],
+      [
+       -0.000879436309175044,
+       -0.9999996132958142,
+       -0.0,
+       -0.42175749552000913
+      ],
+      [
+       -0.6932819304020715,
+       -0.7206664727722369,
+       -0.0,
+       -0.5696129299614985
+      ],
+      [
+       -0.5822642391522229,
+       -0.8129996038156986,
+       -0.0,
+       -0.5656957366755819
+      ],
+      [
+       -0.007226777584319191,
+       -0.9999738865019161,
+       -0.0,
+       -0.42376210880475385
+      ],
+      [
+       -0.02913336979812123,
+       -0.9995755332961116,
+       -0.0,
+       -0.43173255044387043
+      ],
+      [
+       0.9999991774991932,
+       -0.0012825758991987285,
+       -0.0,
+       -0.41895759432649665
+      ],
+      [
+       0.999893844181823,
+       -0.014570530782927115,
+       -0.0,
+       -0.4233064725214037
+      ],
+      [
+       0.9999929176251559,
+       -0.0037636019354156227,
+       -0.0,
+       -0.41970764391711474
+      ],
+      [
+       0.0002567754698614648,
+       -0.9999999670331785,
+       -0.0,
+       -0.42166654981440416
+      ],
+      [
+       0.0009057481814332025,
+       -0.9999995898100318,
+       -0.0,
+       -0.4217597799067843
+      ],
+      [
+       0.7089534835837955,
+       -0.7052552432377946,
+       -0.0,
+       -0.5696277308946334
+      ],
+      [
+       0.59752284443732,
+       -0.8018518880538563,
+       -0.0,
+       -0.5672616866077218
+      ],
+      [
+       0.007429640796535597,
+       -0.9999723998379328,
+       -0.0,
+       -0.423824196883602
+      ],
+      [
+       0.030065945419160592,
+       -0.9995479172736303,
+       -0.0,
+       -0.43207072370830235
+      ],
+      [
+       -0.9999991146950704,
+       0.0013306423544530072,
+       -0.0,
+       -0.42032367425272976
+      ],
+      [
+       -0.9998859139051899,
+       0.015104938728216744,
+       -0.0,
+       -0.4248259701786845
+      ],
+      [
+       -0.9999923701320266,
+       0.0039063637480277556,
+       -0.0,
+       -0.4211015506306788
+      ],
+      [
+       -0.00024222266123727912,
+       0.9999999706640907,
+       -0.0,
+       -0.42063024363686535
+      ],
+      [
+       -0.0008705765011016451,
+       0.999999621048206,
+       -0.0,
+       -0.42072006930839595
+      ],
+      [
+       -0.6899900452218641,
+       0.7238188568245026,
+       -0.0,
+       -0.5689292062506133
+      ],
+      [
+       -0.5789051875780649,
+       0.8153948637287369,
+       -0.0,
+       -0.5645733217524995
+      ],
+      [
+       -0.007169338265703897,
+       0.9999742999641701,
+       -0.0,
+       -0.42270797028608215
+      ],
+      [
+       -0.02904693894333067,
+       0.9995780486475393,
+       -0.0,
+       -0.43066897048648356
+      ],
+      [
+       0.999999167403473,
+       0.0012904233261612213,
+       -0.0,
+       -0.4189585817680794
+      ],
+      [
+       0.999892530210869,
+       0.01466042388563365,
+       -0.0,
+       -0.42333085089697475
+      ],
+      [
+       0.9999928594309779,
+       0.0037790325556203135,
+       -0.0,
+       -0.4197102722969987
+      ],
+      [
+       0.0002567745603049173,
+       0.9999999670334121,
+       -0.0,
+       -0.42063042072954704
+      ],
+      [
+       0.0008971602337270088,
+       0.9999995975516764,
+       -0.0,
+       -0.42072241909626384
+      ],
+      [
+       0.7060996250866618,
+       0.7081125047988318,
+       -0.0,
+       -0.569002677573876
+      ],
+      [
+       0.5944978193451943,
+       0.8040972222273925,
+       -0.0,
+       -0.5662143135287128
+      ],
+      [
+       0.0074011946679586145,
+       0.9999726107836588,
+       -0.0,
+       -0.42277966927677696
+      ],
+      [
+       0.029895381924971525,
+       0.999553033180111,
+       -0.0,
+       -0.4309758458806691
+      ],
+      [
+       -0.999999991045311,
+       -0.00013382592347090647,
+       -0.0,
+       -0.42007771869900906
+      ],
+      [
+       -0.9999998846134203,
+       -0.0004803885367153724,
+       -0.0,
+       -0.4201226111596022
+      ],
+      [
+       -0.889444803614348,
+       -0.457042603400858,
+       -0.0,
+       -0.5349108093933473
+      ],
+      [
+       -0.9359291198148066,
+       -0.35218841929098305,
+       -0.0,
+       -0.5160445629427468
+      ],
+      [
+       -0.9029985844330863,
+       -0.4296435225996575,
+       -0.0,
+       -0.5297743982354169
+      ],
+      [
+       -0.912728785291158,
+       -0.40856598549185064,
+       -0.0,
+       -0.5262872652797519
+      ],
+      [
+       0.9999999915995141,
+       -0.000129618562341414,
+       -0.0,
+       -0.418720069174823
+      ],
+      [
+       0.9999998914860333,
+       -0.00046586255650474793,
+       -0.0,
+       -0.4187636271656057
+      ],
+      [
+       0.899930109823384,
+       -0.4360341700294508,
+       -0.0,
+       -0.5307287773900922
+      ],
+      [
+       0.9425065779925265,
+       -0.33418759767654094,
+       -0.0,
+       -0.5112421949391408
+      ],
+      [
+       0.9127437020310778,
+       -0.4085326601418825,
+       -0.0,
+       -0.5252353677383619
+      ],
+      [
+       0.9215758203636479,
+       -0.3881984123113708,
+       -0.0,
+       -0.5216278813265904
+      ],
+      [
+       -0.9999999910453657,
+       0.00013382551526315852,
+       -0.0,
+       -0.4200776845443368
+      ],
+      [
+       -0.9999998823234728,
+       0.0004851319824866509,
+       -0.0,
+       -0.42012310163573247
+      ],
+      [
+       -0.8873707554669542,
+       0.4610565500478299,
+       -0.0,
+       -0.535327376869407
+      ],
+      [
+       -0.9349220629444863,
+       0.3548531192192424,
+       -0.0,
+       -0.5164596006076639
+      ],
+      [
+       -0.9011850012422463,
+       0.4334346473645278,
+       -0.0,
+       -0.5302293698086473
+      ],
+      [
+       -0.911146318274063,
+       0.4120829852051885,
+       -0.0,
+       -0.526747192965887
+      ],
+      [
+       0.9999999910456563,
+       0.0001338233451430935,
+       -0.0,
+       -0.41872003532649976
+      ],
+      [
+       0.9999998914838899,
+       0.000465867157183409,
+       -0.0,
+       -0.41876296430907894
+      ],
+      [
+       0.8980208007941551,
+       0.4399529990135586,
+       -0.0,
+       -0.5311891835338762
+      ],
+      [
+       0.9414982169599224,
+       0.33701796311366994,
+       -0.0,
+       -0.5117211646382736
+      ],
+      [
+       0.9111136934335926,
+       0.4121551135650232,
+       -0.0,
+       -0.5257158281957899
+      ],
+      [
+       0.9202168920002864,
+       0.3914088293298108,
+       -0.0,
+       -0.5220800453281915
+      ],
+      [
+       -0.8380344842664806,
+       -0.5456172680370497,
+       -0.0,
+       -0.5519567935466241
+      ],
+      [
+       -0.8775468496235417,
+       -0.4794909036841025,
+       -0.0,
+       -0.539591607006916
+      ],
+      [
+       -0.8989950608969245,
+       -0.43795876573364206,
+       -0.0,
+       -0.5311485561866024
+      ],
+      [
+       -0.8971734220423069,
+       -0.44167844726780225,
+       -0.0,
+       -0.5317971995466906
+      ],
+      [
+       -0.8937876679479629,
+       -0.448490361796262,
+       -0.0,
+       -0.5331219295556524
+      ],
+      [
+       -0.8956978535260346,
+       -0.44466319297739776,
+       -0.0,
+       -0.5323561038745099
+      ],
+      [
+       -0.9848656547198487,
+       -0.1733194800166555,
+       -0.0,
+       -0.47373477175196427
+      ],
+      [
+       -0.9733101702652679,
+       -0.22949360003755065,
+       -0.0,
+       -0.4885667162985692
+      ],
+      [
+       0.8498148967914224,
+       -0.5270812472393456,
+       -0.0,
+       -0.549267967821475
+      ],
+      [
+       0.8882915042355408,
+       -0.4592800926482226,
+       -0.0,
+       -0.5358325627433125
+      ],
+      [
+       0.9091073705529291,
+       -0.4165618667213059,
+       -0.0,
+       -0.5266613384238313
+      ],
+      [
+       0.9073961628412739,
+       -0.42027634201907244,
+       -0.0,
+       -0.5273544761496475
+      ],
+      [
+       0.9041532888514754,
+       -0.42720818140464073,
+       -0.0,
+       -0.528783461974656
+      ],
+      [
+       0.9059795079585125,
+       -0.42332154582450876,
+       -0.0,
+       -0.5279609061304525
+      ],
+      [
+       0.9861261359132892,
+       -0.16599772308295335,
+       -0.0,
+       -0.4703888183182584
+      ],
+      [
+       0.9754859532977992,
+       -0.2200617070702761,
+       -0.0,
+       -0.48488202793734725
+      ],
+      [
+       -0.8354057156452009,
+       0.5496337783172807,
+       -0.0,
+       -0.5520705530255803
+      ],
+      [
+       -0.8753138397553313,
+       0.48355525220266005,
+       -0.0,
+       -0.539945349707946
+      ],
+      [
+       -0.8971239552721578,
+       0.44177891402469555,
+       -0.0,
+       -0.5315870842429213
+      ],
+      [
+       -0.895223733056142,
+       0.4456169518465668,
+       -0.0,
+       -0.5322460036563691
+      ],
+      [
+       -0.8917668831175335,
+       0.4524951117689996,
+       -0.0,
+       -0.5335633454094674
+      ],
+      [
+       -0.8937156330071466,
+       0.4486338900692133,
+       -0.0,
+       -0.5328022992036409
+      ],
+      [
+       -0.9846505203766022,
+       0.17453753957841434,
+       -0.0,
+       -0.4740213456241259
+      ],
+      [
+       -0.9728860990269047,
+       0.23128475591835246,
+       -0.0,
+       -0.4889515968153395
+      ],
+      [
+       0.8471927880919989,
+       0.5312855915653137,
+       -0.0,
+       -0.5494797934554185
+      ],
+      [
+       0.8862653790391464,
+       0.4631778037823034,
+       -0.0,
+       -0.5362160826825515
+      ],
+      [
+       0.9073450701845455,
+       0.4203866358625142,
+       -0.0,
+       -0.5271577706395547
+      ],
+      [
+       0.905625144661359,
+       0.42407911686039484,
+       -0.0,
+       -0.5278372512095633
+      ],
+      [
+       0.9022987495499626,
+       0.4311113157417396,
+       -0.0,
+       -0.5292669385543882
+      ],
+      [
+       0.9041622906787682,
+       0.4271891292092094,
+       -0.0,
+       -0.5284481236898817
+      ],
+      [
+       0.9859018203144461,
+       0.16732483587519753,
+       -0.0,
+       -0.47071198228365924
+      ],
+      [
+       0.9750908148048563,
+       0.2218060028114693,
+       -0.0,
+       -0.48526570045756107
+      ]
+     ],
+     "clearance_m": 0.0004
+    },
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "b002e91118c4b87dfa3378a475f6334e41cd63e3a31df43274c915baec7a7d82",
+   "stage_sha256": "406542731895f99cbb9943da37b5dfe51710b49d569c20f96625746cb6e69431",
+   "robot_sha256": "c8f7ff52667420c509848918590cd0cb5eee37dcbbaeacdd07206582ae1c7d72",
+   "video_sha256": "3952258718f2c5d3d54664b6326cf654581612106eeae50efb1332c9cade2cce",
+   "frames": 909,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "sort_the_rubbish_2l1r",
+    "category": "long_horizon_tasks",
+    "frames": 909,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/sort_the_rubbish_2l1r/worker.npz",
+    "worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/sort_the_rubbish_part3_tablefit",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Sort_1026/Sort_rubbish_2l1r/2025-10-25_15_35_06_485353/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "909"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Sort_1026/Sort_rubbish_2l1r/2025-10-25_15_35_06_485353",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     324.1238449423364,
+     56.145162704001805
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999936640345,
+      -0.0,
+      -0.0001125696725676979,
+      -0.020899295385785117
+     ],
+     [
+      0.0001125696725676979,
+      -0.0,
+      -0.9999999936640345,
+      2.1786530631146044
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      1.2859487506161171
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "front_surface": {
+     "worker_guard": {
+      "outside_planes": [
+       [
+        0.0,
+        0.0,
+        1.0,
+        -0.7291167506161171
+       ],
+       [
+        -0.0024228938316851545,
+        -0.9999970647884324,
+        -0.0,
+        -0.42216224413690673
+       ],
+       [
+        0.0024960402972241773,
+        -0.9999968848865652,
+        -0.0,
+        -0.42217791148792094
+       ],
+       [
+        -0.002422875535733467,
+        0.9999970648327616,
+        -0.0,
+        -0.4211271428258502
+       ],
+       [
+        0.002496023111380958,
+        0.9999968849294619,
+        -0.0,
+        -0.4211428107195918
+       ],
+       [
+        -0.9999991257555224,
+        -0.001322304121944893,
+        -0.0,
+        -0.42032254875623215
+       ],
+       [
+        -0.9998865924434431,
+        -0.015059955240304668,
+        -0.0,
+        -0.4248171306757998
+       ],
+       [
+        -0.9999924939927836,
+        -0.003874526821767711,
+        -0.0,
+        -0.4210940057702662
+       ],
+       [
+        -0.00024199880269647797,
+        -0.9999999707182893,
+        -0.0,
+        -0.4216663728303499
+       ],
+       [
+        -0.000879436309175044,
+        -0.9999996132958142,
+        -0.0,
+        -0.42175749552000913
+       ],
+       [
+        -0.6932819304020715,
+        -0.7206664727722369,
+        -0.0,
+        -0.5696129299614985
+       ],
+       [
+        -0.5822642391522229,
+        -0.8129996038156986,
+        -0.0,
+        -0.5656957366755819
+       ],
+       [
+        -0.007226777584319191,
+        -0.9999738865019161,
+        -0.0,
+        -0.42376210880475385
+       ],
+       [
+        -0.02913336979812123,
+        -0.9995755332961116,
+        -0.0,
+        -0.43173255044387043
+       ],
+       [
+        0.9999991774991932,
+        -0.0012825758991987285,
+        -0.0,
+        -0.41895759432649665
+       ],
+       [
+        0.999893844181823,
+        -0.014570530782927115,
+        -0.0,
+        -0.4233064725214037
+       ],
+       [
+        0.9999929176251559,
+        -0.0037636019354156227,
+        -0.0,
+        -0.41970764391711474
+       ],
+       [
+        0.0002567754698614648,
+        -0.9999999670331785,
+        -0.0,
+        -0.42166654981440416
+       ],
+       [
+        0.0009057481814332025,
+        -0.9999995898100318,
+        -0.0,
+        -0.4217597799067843
+       ],
+       [
+        0.7089534835837955,
+        -0.7052552432377946,
+        -0.0,
+        -0.5696277308946334
+       ],
+       [
+        0.59752284443732,
+        -0.8018518880538563,
+        -0.0,
+        -0.5672616866077218
+       ],
+       [
+        0.007429640796535597,
+        -0.9999723998379328,
+        -0.0,
+        -0.423824196883602
+       ],
+       [
+        0.030065945419160592,
+        -0.9995479172736303,
+        -0.0,
+        -0.43207072370830235
+       ],
+       [
+        -0.9999991146950704,
+        0.0013306423544530072,
+        -0.0,
+        -0.42032367425272976
+       ],
+       [
+        -0.9998859139051899,
+        0.015104938728216744,
+        -0.0,
+        -0.4248259701786845
+       ],
+       [
+        -0.9999923701320266,
+        0.0039063637480277556,
+        -0.0,
+        -0.4211015506306788
+       ],
+       [
+        -0.00024222266123727912,
+        0.9999999706640907,
+        -0.0,
+        -0.42063024363686535
+       ],
+       [
+        -0.0008705765011016451,
+        0.999999621048206,
+        -0.0,
+        -0.42072006930839595
+       ],
+       [
+        -0.6899900452218641,
+        0.7238188568245026,
+        -0.0,
+        -0.5689292062506133
+       ],
+       [
+        -0.5789051875780649,
+        0.8153948637287369,
+        -0.0,
+        -0.5645733217524995
+       ],
+       [
+        -0.007169338265703897,
+        0.9999742999641701,
+        -0.0,
+        -0.42270797028608215
+       ],
+       [
+        -0.02904693894333067,
+        0.9995780486475393,
+        -0.0,
+        -0.43066897048648356
+       ],
+       [
+        0.999999167403473,
+        0.0012904233261612213,
+        -0.0,
+        -0.4189585817680794
+       ],
+       [
+        0.999892530210869,
+        0.01466042388563365,
+        -0.0,
+        -0.42333085089697475
+       ],
+       [
+        0.9999928594309779,
+        0.0037790325556203135,
+        -0.0,
+        -0.4197102722969987
+       ],
+       [
+        0.0002567745603049173,
+        0.9999999670334121,
+        -0.0,
+        -0.42063042072954704
+       ],
+       [
+        0.0008971602337270088,
+        0.9999995975516764,
+        -0.0,
+        -0.42072241909626384
+       ],
+       [
+        0.7060996250866618,
+        0.7081125047988318,
+        -0.0,
+        -0.569002677573876
+       ],
+       [
+        0.5944978193451943,
+        0.8040972222273925,
+        -0.0,
+        -0.5662143135287128
+       ],
+       [
+        0.0074011946679586145,
+        0.9999726107836588,
+        -0.0,
+        -0.42277966927677696
+       ],
+       [
+        0.029895381924971525,
+        0.999553033180111,
+        -0.0,
+        -0.4309758458806691
+       ],
+       [
+        -0.999999991045311,
+        -0.00013382592347090647,
+        -0.0,
+        -0.42007771869900906
+       ],
+       [
+        -0.9999998846134203,
+        -0.0004803885367153724,
+        -0.0,
+        -0.4201226111596022
+       ],
+       [
+        -0.889444803614348,
+        -0.457042603400858,
+        -0.0,
+        -0.5349108093933473
+       ],
+       [
+        -0.9359291198148066,
+        -0.35218841929098305,
+        -0.0,
+        -0.5160445629427468
+       ],
+       [
+        -0.9029985844330863,
+        -0.4296435225996575,
+        -0.0,
+        -0.5297743982354169
+       ],
+       [
+        -0.912728785291158,
+        -0.40856598549185064,
+        -0.0,
+        -0.5262872652797519
+       ],
+       [
+        0.9999999915995141,
+        -0.000129618562341414,
+        -0.0,
+        -0.418720069174823
+       ],
+       [
+        0.9999998914860333,
+        -0.00046586255650474793,
+        -0.0,
+        -0.4187636271656057
+       ],
+       [
+        0.899930109823384,
+        -0.4360341700294508,
+        -0.0,
+        -0.5307287773900922
+       ],
+       [
+        0.9425065779925265,
+        -0.33418759767654094,
+        -0.0,
+        -0.5112421949391408
+       ],
+       [
+        0.9127437020310778,
+        -0.4085326601418825,
+        -0.0,
+        -0.5252353677383619
+       ],
+       [
+        0.9215758203636479,
+        -0.3881984123113708,
+        -0.0,
+        -0.5216278813265904
+       ],
+       [
+        -0.9999999910453657,
+        0.00013382551526315852,
+        -0.0,
+        -0.4200776845443368
+       ],
+       [
+        -0.9999998823234728,
+        0.0004851319824866509,
+        -0.0,
+        -0.42012310163573247
+       ],
+       [
+        -0.8873707554669542,
+        0.4610565500478299,
+        -0.0,
+        -0.535327376869407
+       ],
+       [
+        -0.9349220629444863,
+        0.3548531192192424,
+        -0.0,
+        -0.5164596006076639
+       ],
+       [
+        -0.9011850012422463,
+        0.4334346473645278,
+        -0.0,
+        -0.5302293698086473
+       ],
+       [
+        -0.911146318274063,
+        0.4120829852051885,
+        -0.0,
+        -0.526747192965887
+       ],
+       [
+        0.9999999910456563,
+        0.0001338233451430935,
+        -0.0,
+        -0.41872003532649976
+       ],
+       [
+        0.9999998914838899,
+        0.000465867157183409,
+        -0.0,
+        -0.41876296430907894
+       ],
+       [
+        0.8980208007941551,
+        0.4399529990135586,
+        -0.0,
+        -0.5311891835338762
+       ],
+       [
+        0.9414982169599224,
+        0.33701796311366994,
+        -0.0,
+        -0.5117211646382736
+       ],
+       [
+        0.9111136934335926,
+        0.4121551135650232,
+        -0.0,
+        -0.5257158281957899
+       ],
+       [
+        0.9202168920002864,
+        0.3914088293298108,
+        -0.0,
+        -0.5220800453281915
+       ],
+       [
+        -0.8380344842664806,
+        -0.5456172680370497,
+        -0.0,
+        -0.5519567935466241
+       ],
+       [
+        -0.8775468496235417,
+        -0.4794909036841025,
+        -0.0,
+        -0.539591607006916
+       ],
+       [
+        -0.8989950608969245,
+        -0.43795876573364206,
+        -0.0,
+        -0.5311485561866024
+       ],
+       [
+        -0.8971734220423069,
+        -0.44167844726780225,
+        -0.0,
+        -0.5317971995466906
+       ],
+       [
+        -0.8937876679479629,
+        -0.448490361796262,
+        -0.0,
+        -0.5331219295556524
+       ],
+       [
+        -0.8956978535260346,
+        -0.44466319297739776,
+        -0.0,
+        -0.5323561038745099
+       ],
+       [
+        -0.9848656547198487,
+        -0.1733194800166555,
+        -0.0,
+        -0.47373477175196427
+       ],
+       [
+        -0.9733101702652679,
+        -0.22949360003755065,
+        -0.0,
+        -0.4885667162985692
+       ],
+       [
+        0.8498148967914224,
+        -0.5270812472393456,
+        -0.0,
+        -0.549267967821475
+       ],
+       [
+        0.8882915042355408,
+        -0.4592800926482226,
+        -0.0,
+        -0.5358325627433125
+       ],
+       [
+        0.9091073705529291,
+        -0.4165618667213059,
+        -0.0,
+        -0.5266613384238313
+       ],
+       [
+        0.9073961628412739,
+        -0.42027634201907244,
+        -0.0,
+        -0.5273544761496475
+       ],
+       [
+        0.9041532888514754,
+        -0.42720818140464073,
+        -0.0,
+        -0.528783461974656
+       ],
+       [
+        0.9059795079585125,
+        -0.42332154582450876,
+        -0.0,
+        -0.5279609061304525
+       ],
+       [
+        0.9861261359132892,
+        -0.16599772308295335,
+        -0.0,
+        -0.4703888183182584
+       ],
+       [
+        0.9754859532977992,
+        -0.2200617070702761,
+        -0.0,
+        -0.48488202793734725
+       ],
+       [
+        -0.8354057156452009,
+        0.5496337783172807,
+        -0.0,
+        -0.5520705530255803
+       ],
+       [
+        -0.8753138397553313,
+        0.48355525220266005,
+        -0.0,
+        -0.539945349707946
+       ],
+       [
+        -0.8971239552721578,
+        0.44177891402469555,
+        -0.0,
+        -0.5315870842429213
+       ],
+       [
+        -0.895223733056142,
+        0.4456169518465668,
+        -0.0,
+        -0.5322460036563691
+       ],
+       [
+        -0.8917668831175335,
+        0.4524951117689996,
+        -0.0,
+        -0.5335633454094674
+       ],
+       [
+        -0.8937156330071466,
+        0.4486338900692133,
+        -0.0,
+        -0.5328022992036409
+       ],
+       [
+        -0.9846505203766022,
+        0.17453753957841434,
+        -0.0,
+        -0.4740213456241259
+       ],
+       [
+        -0.9728860990269047,
+        0.23128475591835246,
+        -0.0,
+        -0.4889515968153395
+       ],
+       [
+        0.8471927880919989,
+        0.5312855915653137,
+        -0.0,
+        -0.5494797934554185
+       ],
+       [
+        0.8862653790391464,
+        0.4631778037823034,
+        -0.0,
+        -0.5362160826825515
+       ],
+       [
+        0.9073450701845455,
+        0.4203866358625142,
+        -0.0,
+        -0.5271577706395547
+       ],
+       [
+        0.905625144661359,
+        0.42407911686039484,
+        -0.0,
+        -0.5278372512095633
+       ],
+       [
+        0.9022987495499626,
+        0.4311113157417396,
+        -0.0,
+        -0.5292669385543882
+       ],
+       [
+        0.9041622906787682,
+        0.4271891292092094,
+        -0.0,
+        -0.5284481236898817
+       ],
+       [
+        0.9859018203144461,
+        0.16732483587519753,
+        -0.0,
+        -0.47071198228365924
+       ],
+       [
+        0.9750908148048563,
+        0.2218060028114693,
+        -0.0,
+        -0.48526570045756107
+       ]
+      ],
+      "clearance_m": 0.0004
+     },
+     "ego_mesh": "forearms"
+    },
+    "idle_release_renderer": true
+   },
+   "frames": 909,
+   "camera_sha256": "42ce0901a07c70bb3db7a95de60b768b240c4db8b281c2ef97c361388144bfb2",
+   "stage_sha256": "406542731895f99cbb9943da37b5dfe51710b49d569c20f96625746cb6e69431",
+   "robot_sha256": "c8f7ff52667420c509848918590cd0cb5eee37dcbbaeacdd07206582ae1c7d72",
+   "video_sha256": "0a005c374ba752a864034fc296f66d2c416c42c47e82ffb0615f7e8ab6556275",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+    "rendered_worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+    "source_camera_sha256": "b002e91118c4b87dfa3378a475f6334e41cd63e3a31df43274c915baec7a7d82",
+    "frames": 909,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0000000000000002,
+    "worker_facing_alignment": 0.9897087184048239,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "/World/table",
+    "world_corners": [
+     [
+      0.41876492440691326,
+      -0.42171357173778323,
+      0.7259487506161171
+     ],
+     [
+      0.4188597414829238,
+      0.4205832320728075,
+      0.7259487506161171
+     ],
+     [
+      -0.4200303354710334,
+      0.42067766565468884,
+      0.7259487506161171
+     ],
+     [
+      -0.42012515254704397,
+      -0.4216191381559019,
+      0.7259487506161171
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 2.0,
+    "pixel_bounds": [
+     117.04188300839422,
+     46.66725638168727,
+     522.9581169916057,
+     313.3327436183127
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+  "source_sha256": "23a72b00efe50c3dd1984a805d977e4f5f2e08c3d94c9b9cf6eda0c1270a47e1",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-sort-posture",
+  "parameters": {
+   "task": "sort_the_rubbish_2l1r",
+   "source_sha256": "73543f37beb3b0701a591aa72f43a990ce1a9f414a1cc08f03ad65fd2ee6a156",
+   "motion_sha256": "23e7007fb5f08def69f1d9833aab80109df601c6a2539e045bd9da73f381828a",
+   "events": [
+    {
+     "side": "L",
+     "object": "pick_object_left",
+     "start": 466,
+     "end_exclusive": 580,
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/non_recyclable_garbage/obj_1/Aligned_obj.usd",
+     "displacement_candidates_m": {
+      "pick_object_left2": 1.240932020484314e-07,
+      "pick_object_left": 0.4330479142587497
+     },
+     "kind": "rounded",
+     "sphericity": 0.9355370541237024,
+     "targets_object_m": [
+      [
+       0.03211236139096296,
+       -0.005469478916253484,
+       0.0011485757206961757
+      ],
+      [
+       0.0030322013971649797,
+       0.02170089670127114,
+       0.003833196198845693
+      ],
+      [
+       -0.011352595044299021,
+       0.016658874882458145,
+       0.001790527320316045
+      ],
+      [
+       -0.028262722318053837,
+       0.0004906936048919146,
+       0.0013188227542465843
+      ],
+      [
+       -0.026884282462573125,
+       -0.018013822009024773,
+       0.006855114861830771
+      ]
+     ],
+     "axis": [
+      -0.9260128205621133,
+      -0.33207952442596994,
+      0.17950890120442775
+     ],
+     "wrist_in_object": [
+      [
+       0.3497286905087664,
+       -0.26846422512695167,
+       0.8975616579017808,
+       -0.01687780049246152
+      ],
+      [
+       -0.7854132181058887,
+       0.4382459318754248,
+       0.4371119782738037,
+       -0.002888460685678794
+      ],
+      [
+       -0.5107016309190231,
+       -0.8578272998198767,
+       -0.057588212737143846,
+       0.12758698944720542
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "finger_joint_indices": [
+      68,
+      69,
+      70,
+      65,
+      66,
+      67,
+      62,
+      63,
+      64,
+      59,
+      60,
+      61,
+      56,
+      57,
+      58
+     ],
+     "finger_local_rotations": [
+      [
+       [
+        0.6313746597570343,
+        0.6336833937586898,
+        -0.44700267951227973
+       ],
+       [
+        -0.7304435855091959,
+        0.6795403540553362,
+        -0.0683891482533498
+       ],
+       [
+        0.2604192915380098,
+        0.3696894151646998,
+        0.8919145300475956
+       ]
+      ],
+      [
+       [
+        0.9933493131101384,
+        0.10870412470161565,
+        -0.037954649471076074
+       ],
+       [
+        -0.09143773885474596,
+        0.945103476221819,
+        0.3137173236315857
+       ],
+       [
+        0.06997343822299959,
+        -0.3081604006135268,
+        0.9487575482898477
+       ]
+      ],
+      [
+       [
+        0.9966702286712766,
+        -0.0814700881165344,
+        0.0033286667945342514
+       ],
+       [
+        0.0815370305692767,
+        0.9956216348469243,
+        -0.04570856452222513
+       ],
+       [
+        0.00040978810347111797,
+        0.04582777506078292,
+        0.998949271538194
+       ]
+      ],
+      [
+       [
+        0.7954532984799833,
+        0.6059933815064729,
+        -0.0051060266024388025
+       ],
+       [
+        -0.6050700453131834,
+        0.7937145933060986,
+        -0.06250907644204087
+       ],
+       [
+        -0.033827358779794134,
+        0.05281255478846679,
+        0.9980313341046454
+       ]
+      ],
+      [
+       [
+        0.5271338181995824,
+        0.8497031846025381,
+        0.011594644739471211
+       ],
+       [
+        -0.8493972521150158,
+        0.5272566152712582,
+        -0.022907853503913764
+       ],
+       [
+        -0.025578229215290224,
+        0.002227044903318084,
+        0.9996703428937005
+       ]
+      ],
+      [
+       [
+        0.23844487772860862,
+        0.971147386710621,
+        0.004097995866381809
+       ],
+       [
+        -0.9709306408169813,
+        0.23847832249315648,
+        -0.020537293482250214
+       ],
+       [
+        -0.02092202207519499,
+        0.0009181426806402679,
+        0.9997806889544842
+       ]
+      ],
+      [
+       [
+        0.9758297943394213,
+        0.21850743651019017,
+        -0.003273021421787151
+       ],
+       [
+        -0.21782086824219665,
+        0.9713381971000029,
+        -0.09516394386915338
+       ],
+       [
+        -0.017614818696139924,
+        0.09357674414223319,
+        0.9954562326481466
+       ]
+      ],
+      [
+       [
+        0.3789467895460856,
+        0.9253916938131979,
+        0.007038729591004128
+       ],
+       [
+        -0.9253491940814543,
+        0.379000524106731,
+        -0.009352632764419196
+       ],
+       [
+        -0.011322530879514818,
+        -0.00296913259451277,
+        0.9999314899262444
+       ]
+      ],
+      [
+       [
+        0.38946114894320166,
+        0.9210375802822156,
+        0.0031287652073665106
+       ],
+       [
+        -0.9206355347601665,
+        0.38938767202588365,
+        -0.02841571767747013
+       ],
+       [
+        -0.02739024645205169,
+        0.008186365624890288,
+        0.9995912953888464
+       ]
+      ],
+      [
+       [
+        0.9647898279118123,
+        0.26300830539084186,
+        0.0026868668246239386
+       ],
+       [
+        -0.2619456768297066,
+        0.9598683086459008,
+        0.1001862887199877
+       ],
+       [
+        0.023770787705133002,
+        -0.09736252540220745,
+        0.9949650688839191
+       ]
+      ],
+      [
+       [
+        0.4449781324606804,
+        0.8955414115853357,
+        -0.00020437110727498584
+       ],
+       [
+        -0.8955388187477823,
+        0.44497737256986875,
+        0.0023156028681562022
+       ],
+       [
+        0.0021646587795640746,
+        -0.0008473703797975266,
+        0.9999972981042535
+       ]
+      ],
+      [
+       [
+        0.4760491801412351,
+        0.8794103088272447,
+        0.003832338088875377
+       ],
+       [
+        -0.8794091546740933,
+        0.4760597753933274,
+        -0.002574670435449797
+       ],
+       [
+        -0.0040886137325885875,
+        -0.0021445234492334705,
+        0.9999893420716649
+       ]
+      ],
+      [
+       [
+        0.5299953365839368,
+        0.847909636661404,
+        0.012417377178981472
+       ],
+       [
+        -0.7865899522279921,
+        0.49703232589212765,
+        -0.36638110496070375
+       ],
+       [
+        -0.3168299074475831,
+        0.18441289291963087,
+        0.9303820154494433
+       ]
+      ],
+      [
+       [
+        0.7252175817823497,
+        0.6885006597059159,
+        -0.0051284167419982235
+       ],
+       [
+        -0.6884980810015894,
+        0.7251155245804637,
+        -0.01333673384034214
+       ],
+       [
+        -0.005463655451256503,
+        0.013202938950009955,
+        0.999897910224935
+       ]
+      ],
+      [
+       [
+        0.9911041984189917,
+        -0.13258058565598704,
+        0.011612759506825245
+       ],
+       [
+        0.13273167499854907,
+        0.991061689552472,
+        -0.013380207527506646
+       ],
+       [
+        -0.009735005307005285,
+        0.014802560876925469,
+        0.9998430446140821
+       ]
+      ]
+     ]
+    },
+    {
+     "side": "L",
+     "object": "pick_object_left2",
+     "start": 704,
+     "end_exclusive": 820,
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/non_recyclable_garbage/obj_8/Aligned_obj.usd",
+     "displacement_candidates_m": {
+      "pick_object_left2": 0.47313922783706663,
+      "pick_object_left": 1.1959533352653966e-07
+     },
+     "kind": "irregular",
+     "sphericity": 0.9127341840437959,
+     "targets_object_m": [
+      [
+       0.01716715389540509,
+       -0.03164784610286723,
+       -0.005805491829301664
+      ],
+      [
+       0.01850953704085029,
+       0.02224276076907136,
+       0.002169712568504596
+      ],
+      [
+       0.0037379192522265367,
+       0.01608240747678134,
+       0.003761168778222131
+      ],
+      [
+       -0.010981330313395769,
+       0.008048490205695261,
+       0.0027130651039820822
+      ],
+      [
+       -0.02619215185823062,
+       0.00871838429569233,
+       0.005922132559839957
+      ]
+     ],
+     "axis": [
+      -0.6130530075289093,
+      -0.7837361620153531,
+      -0.09961745986123167
+     ],
+     "wrist_in_object": [
+      [
+       -0.22318550924876346,
+       -0.04171684090303972,
+       0.9738829215137427,
+       0.009549028492333658
+      ],
+      [
+       -0.4934232814437491,
+       0.866466258026878,
+       -0.07596250689599883,
+       -0.0674137396250539
+      ],
+      [
+       -0.8406678341690044,
+       -0.49749015854091944,
+       -0.2139668417684679,
+       0.11646037062990794
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "finger_joint_indices": [
+      68,
+      69,
+      70,
+      65,
+      66,
+      67,
+      62,
+      63,
+      64,
+      59,
+      60,
+      61,
+      56,
+      57,
+      58
+     ],
+     "finger_local_rotations": [
+      [
+       [
+        0.8682048408187574,
+        0.4670650280865263,
+        0.1675428718788362
+       ],
+       [
+        -0.38863701344646173,
+        0.849990596964443,
+        -0.35563641103161026
+       ],
+       [
+        -0.3085151959924997,
+        0.2436518922778191,
+        0.9194847085357905
+       ]
+      ],
+      [
+       [
+        0.9076470221739464,
+        0.4180147458192062,
+        -0.037954649471076074
+       ],
+       [
+        -0.3863438137892355,
+        0.8673637635964646,
+        0.3137173236315857
+       ],
+       [
+        0.16405895490815597,
+        -0.2700810505708997,
+        0.9487575482898477
+       ]
+      ],
+      [
+       [
+        0.8107942051134609,
+        0.5853218575551419,
+        0.003328666794534252
+       ],
+       [
+        -0.584589959302318,
+        0.8100403117204917,
+        -0.04570856452222514
+       ],
+       [
+        -0.029450576180186122,
+        0.0351143340527272,
+        0.9989492715381941
+       ]
+      ],
+      [
+       [
+        0.9723843482875284,
+        0.23335883206648825,
+        0.0035120794414973005
+       ],
+       [
+        -0.22382161003074943,
+        0.9281687469792108,
+        0.2973325814879446
+       ],
+       [
+        0.06612538157683469,
+        -0.28990762774995527,
+        0.9547675116402483
+       ]
+      ],
+      [
+       [
+        0.4374311753864757,
+        0.8991771410647469,
+        0.011594644739471211
+       ],
+       [
+        -0.898885377888525,
+        0.4375846291473766,
+        -0.022907853503913764
+       ],
+       [
+        -0.02567185653999631,
+        -0.000401647334324574,
+        0.9996703428937005
+       ]
+      ],
+      [
+       [
+        0.9831117255519284,
+        0.18296049167016737,
+        0.004097995866381809
+       ],
+       [
+        -0.18284069656434015,
+        0.9829280234362487,
+        -0.020537293482250214
+       ],
+       [
+        -0.007785548290079618,
+        0.019441173614774345,
+        0.9997806889544842
+       ]
+      ],
+      [
+       [
+        0.9906805075690422,
+        0.13619751212985945,
+        -0.0015393545340924195
+       ],
+       [
+        -0.1322543304945036,
+        0.964578147988881,
+        0.22824939975340813
+       ],
+       [
+        0.032571828137141094,
+        -0.22591864489673552,
+        0.9736014800213828
+       ]
+      ],
+      [
+       [
+        0.28701212531763204,
+        0.9579010889472883,
+        0.007038729591004127
+       ],
+       [
+        -0.9578640250189581,
+        0.2870697438513062,
+        -0.009352632764419194
+       ],
+       [
+        -0.010979503410289405,
+        -0.004057826850027988,
+        0.9999314899262443
+       ]
+      ],
+      [
+       [
+        0.8583230096253225,
+        0.513100206563987,
+        0.0031287652073665106
+       ],
+       [
+        -0.5128192100600012,
+        0.8580262261622958,
+        -0.02841571767747013
+       ],
+       [
+        -0.01726467321339844,
+        0.022785373415484728,
+        0.9995912953888464
+       ]
+      ],
+      [
+       [
+        0.9718081987207237,
+        0.235756905787295,
+        0.0027397577964144103
+       ],
+       [
+        -0.2349266057166578,
+        0.9672712305969692,
+        0.09589502795179201
+       ],
+       [
+        0.01995782617502523,
+        -0.0938352163797018,
+        0.9953876819316892
+       ]
+      ],
+      [
+       [
+        0.3789565683238689,
+        0.9254144355674636,
+        -0.00020437110727498584
+       ],
+       [
+        -0.9254117945080331,
+        0.37895599819606873,
+        0.0023156028681562022
+       ],
+       [
+        0.0022203399781929993,
+        -0.000688385483388446,
+        0.9999972981042535
+       ]
+      ],
+      [
+       [
+        0.8230329297772676,
+        0.5679807300314151,
+        0.003832338088875377
+       ],
+       [
+        -0.5679748974037174,
+        0.8230418500850278,
+        -0.002574670435449797
+       ],
+       [
+        -0.004616537824336385,
+        -5.763328114618814e-05,
+        0.9999893420716649
+       ]
+      ],
+      [
+       [
+        0.799834932161357,
+        0.600213078829792,
+        0.002888130208119357
+       ],
+       [
+        -0.5992361848277125,
+        0.7987900409023093,
+        -0.05338974946948272
+       ],
+       [
+        -0.03435223555410434,
+        0.04097231451783642,
+        0.998569573617926
+       ]
+      ],
+      [
+       [
+        0.8739045521564964,
+        0.48607050215156444,
+        -0.0051284167419982235
+       ],
+       [
+        -0.48609343576404046,
+        0.873805071647895,
+        -0.01333673384034214
+       ],
+       [
+        -0.0020013563561548445,
+        0.01414792212812233,
+        0.999897910224935
+       ]
+      ],
+      [
+       [
+        0.9593823015703388,
+        0.28187008221915927,
+        0.011612759506825244
+       ],
+       [
+        -0.2817147622610613,
+        0.959404900326611,
+        -0.013380207527506644
+       ],
+       [
+        -0.014912818573050293,
+        0.009565248509567942,
+        0.999843044614082
+       ]
+      ]
+     ]
+    },
+    {
+     "side": "R",
+     "object": "pick_object_right",
+     "start": 112,
+     "end_exclusive": 253,
+     "asset": "/sim-oss/myData-A1/sim/myData-A1_sim_assets/rebuttal_corl/recyclable_garbage/bottle_2/Aligned_obj.usd",
+     "displacement_candidates_m": {
+      "pick_object_right": 0.3075944768904749
+     },
+     "kind": "cylinder",
+     "sphericity": 0.8932970580524378,
+     "targets_object_m": [
+      [
+       -0.013676856979900778,
+       -0.012483030805273448,
+       0.0021767304243947207
+      ],
+      [
+       -0.011699632399497848,
+       0.026870453550491957,
+       0.00224398003316018
+      ],
+      [
+       -0.0018525539057496377,
+       0.015448949788647262,
+       0.0004539765192063865
+      ],
+      [
+       0.01654876880483591,
+       0.007927773308390246,
+       0.002058473267005123
+      ],
+      [
+       0.030765136004413742,
+       0.006054940072283495,
+       0.0016101539850441814
+      ]
+     ],
+     "axis": [
+      -0.9019020899598531,
+      0.431586366507349,
+      0.01748794930896777
+     ],
+     "wrist_in_object": [
+      [
+       0.40576472978843087,
+       -0.01871300191545359,
+       -0.913785984504005,
+       0.04448946898733561
+      ],
+      [
+       0.8663593893458676,
+       0.3263760061128162,
+       0.3780212925244509,
+       0.01822893762391275
+      ],
+      [
+       0.2911635749128033,
+       -0.9450548355254406,
+       0.14864419102590457,
+       0.11481178972243143
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "finger_joint_indices": [
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      87,
+      88,
+      89,
+      84,
+      85,
+      86,
+      96,
+      97,
+      98
+     ],
+     "finger_local_rotations": [
+      [
+       [
+        0.5684368946248477,
+        -0.8069582360738796,
+        -0.1603056519957812
+       ],
+       [
+        0.7078010076242774,
+        0.5789865141492305,
+        -0.40471267590647575
+       ],
+       [
+        0.41940103771368653,
+        0.11658911469710885,
+        0.9002831487364557
+       ]
+      ],
+      [
+       [
+        0.9931575424539493,
+        0.11044109007869063,
+        0.03795868133988223
+       ],
+       [
+        -0.1167768605847182,
+        0.9423116911156625,
+        0.3137066171101878
+       ],
+       [
+        -0.001122808447357349,
+        -0.31599278853950324,
+        0.9487609271529999
+       ]
+      ],
+      [
+       [
+        0.9963045749979055,
+        0.08582611758569483,
+        -0.003327368090422389
+       ],
+       [
+        -0.08588841578516279,
+        0.99525567573185,
+        -0.04570907959534269
+       ],
+       [
+        -0.000611450862841928,
+        0.045825947493803865,
+        0.9989492522967006
+       ]
+      ],
+      [
+       [
+        0.8714847772719395,
+        -0.4904208806728799,
+        0.001281711088642425
+       ],
+       [
+        0.48787031063732295,
+        0.8672127409230841,
+        0.09962239697635267
+       ],
+       [
+        -0.04996841984613924,
+        -0.08619409365327016,
+        0.9950244897676496
+       ]
+      ],
+      [
+       [
+        0.23498490239088832,
+        -0.9719298636890913,
+        -0.01159464176459675
+       ],
+       [
+        0.9716776506552973,
+        0.23519721513595623,
+        -0.022908802004744704
+       ],
+       [
+        0.024992776263284097,
+        -0.005883031667036042,
+        0.9996703211924711
+       ]
+      ],
+      [
+       [
+        0.23847668711535647,
+        -0.9711395852784345,
+        -0.00409580367145098
+       ],
+       [
+        0.9709227828283032,
+        0.23851007638515573,
+        -0.020540040109291217
+       ],
+       [
+        0.02092413647987585,
+        0.0009216116198767536,
+        0.999780641513224
+       ]
+      ],
+      [
+       [
+        0.9798148229899696,
+        -0.19987348715125114,
+        0.0036744772597934686
+       ],
+       [
+        0.19731787809481768,
+        0.964011109833041,
+        -0.1781803443217788
+       ],
+       [
+        0.03207128986013479,
+        0.17530878258794566,
+        0.9839909873135221
+       ]
+      ],
+      [
+       [
+        -0.05731687552944785,
+        -0.9983312220756626,
+        -0.007038949385809779
+       ],
+       [
+        0.9983157396480249,
+        -0.05724979042308789,
+        -0.009388581763470327
+       ],
+       [
+        0.008969935928346278,
+        -0.007565218134774567,
+        0.9999311514919489
+       ]
+      ],
+      [
+       [
+        0.8829888135429315,
+        -0.4693836172335665,
+        -0.0031265045624114768
+       ],
+       [
+        0.4691184645833249,
+        0.8826790655748757,
+        -0.028381919999322262
+       ],
+       [
+        0.01608170839898053,
+        0.023594216846440738,
+        0.9995922626683205
+       ]
+      ],
+      [
+       [
+        0.9921289103636579,
+        -0.12512288036046285,
+        -0.004948740336954626
+       ],
+       [
+        0.12418722671796889,
+        0.9882389010428934,
+        -0.08922671789119248
+       ],
+       [
+        0.016054841659795118,
+        0.08790983605852055,
+        0.9959990475815946
+       ]
+      ],
+      [
+       [
+        -0.15548373200907503,
+        -0.9878384324474737,
+        0.00020114732961185999
+       ],
+       [
+        0.9878358735432651,
+        -0.15548285746930832,
+        0.0023168889040212624
+       ],
+       [
+        -0.0022574369415229376,
+        0.0005589390815056605,
+        0.9999972957791226
+       ]
+      ],
+      [
+       [
+        0.9483877666326813,
+        -0.3170898663152187,
+        -0.0038289400193814516
+       ],
+       [
+        0.317081786267938,
+        0.9483947002222953,
+        -0.0025755402144393437
+       ],
+       [
+        0.004448024124136456,
+        0.0012285236909865239,
+        0.9999893528487851
+       ]
+      ],
+      [
+       [
+        0.9801650940246752,
+        -0.19779389028401453,
+        -0.012408280377023382
+       ],
+       [
+        0.17958658823631113,
+        0.9129296217055796,
+        -0.3664807814035398
+       ],
+       [
+        0.08381554617874437,
+        0.35698330882384777,
+        0.9303428784270539
+       ]
+      ],
+      [
+       [
+        -0.05634877313108209,
+        -0.9983979804065058,
+        0.005127229937499195
+       ],
+       [
+        0.998318415535025,
+        -0.056412786306683324,
+        -0.01333936822917566
+       ],
+       [
+        0.01360723962671706,
+        0.004366951033230149,
+        0.9998978811700797
+       ]
+      ],
+      [
+       [
+        0.9996676389265144,
+        -0.023018090128989012,
+        -0.011609444857604468
+       ],
+       [
+        0.02286227149709578,
+        0.9996490784530154,
+        -0.013380451787224867
+       ],
+       [
+        0.011913363298460327,
+        0.013110586365640024,
+        0.9998430798380654
+       ]
+      ]
+     ]
+    }
+   ],
+   "method": "Collision-aware Worker standby and approach with native contact grip preserved",
+   "dense_skin_refit": "refit.py",
+   "posture": {
+    "stance_offset_m": [
+     0.0,
+     -0.03,
+     0.0
+    ],
+    "sides": {
+     "L": {
+      "transition_lift_deg": 22,
+      "unloaded_upper_arm_world_rotvec_deg": [
+       -50.82841631024945,
+       50.46104843380442,
+       5.428966599152545
+      ],
+      "peak_scapular_residual_mm": 13.323784805834293,
+      "estimated_transition_depth_mm": 10.027292745203642,
+      "idle_margin": 59.38641373385336,
+      "limit": -0.5193867844413642
+     },
+     "R": {
+      "transition_lift_deg": 0,
+      "unloaded_upper_arm_world_rotvec_deg": [
+       -15.00855427142025,
+       23.483174189900254,
+       -57.5701759378648
+      ],
+      "peak_scapular_residual_mm": 6.050372030586004,
+      "estimated_transition_depth_mm": 0.0,
+      "idle_margin": 49.57625813638241,
+      "limit": -0.46243399710279576
+     }
+    },
+    "free_hand_edge_lift": [
+     {
+      "side": "R",
+      "interval": [
+       60,
+       61
+      ],
+      "angle_deg": 1,
+      "depth_mm": -4.375227269374449,
+      "limit": 0.0
+     },
+     {
+      "side": "L",
+      "interval": [
+       416,
+       422
+      ],
+      "angle_deg": 3,
+      "depth_mm": -2.8189429567680446,
+      "limit": 0.0
+     },
+     {
+      "side": "L",
+      "interval": [
+       653,
+       658
+      ],
+      "angle_deg": 3,
+      "depth_mm": -3.655613779282363,
+      "limit": 0.0
+     }
+    ],
+    "display": {
+     "ego_mesh": "forearms"
+    }
+   },
+   "worker_guard": {
+    "outside_planes": [
+     [
+      0.0,
+      0.0,
+      1.0,
+      -0.7291167506161171
+     ],
+     [
+      -0.0024228938316851545,
+      -0.9999970647884324,
+      -0.0,
+      -0.42216224413690673
+     ],
+     [
+      0.0024960402972241773,
+      -0.9999968848865652,
+      -0.0,
+      -0.42217791148792094
+     ],
+     [
+      -0.002422875535733467,
+      0.9999970648327616,
+      -0.0,
+      -0.4211271428258502
+     ],
+     [
+      0.002496023111380958,
+      0.9999968849294619,
+      -0.0,
+      -0.4211428107195918
+     ],
+     [
+      -0.9999991257555224,
+      -0.001322304121944893,
+      -0.0,
+      -0.42032254875623215
+     ],
+     [
+      -0.9998865924434431,
+      -0.015059955240304668,
+      -0.0,
+      -0.4248171306757998
+     ],
+     [
+      -0.9999924939927836,
+      -0.003874526821767711,
+      -0.0,
+      -0.4210940057702662
+     ],
+     [
+      -0.00024199880269647797,
+      -0.9999999707182893,
+      -0.0,
+      -0.4216663728303499
+     ],
+     [
+      -0.000879436309175044,
+      -0.9999996132958142,
+      -0.0,
+      -0.42175749552000913
+     ],
+     [
+      -0.6932819304020715,
+      -0.7206664727722369,
+      -0.0,
+      -0.5696129299614985
+     ],
+     [
+      -0.5822642391522229,
+      -0.8129996038156986,
+      -0.0,
+      -0.5656957366755819
+     ],
+     [
+      -0.007226777584319191,
+      -0.9999738865019161,
+      -0.0,
+      -0.42376210880475385
+     ],
+     [
+      -0.02913336979812123,
+      -0.9995755332961116,
+      -0.0,
+      -0.43173255044387043
+     ],
+     [
+      0.9999991774991932,
+      -0.0012825758991987285,
+      -0.0,
+      -0.41895759432649665
+     ],
+     [
+      0.999893844181823,
+      -0.014570530782927115,
+      -0.0,
+      -0.4233064725214037
+     ],
+     [
+      0.9999929176251559,
+      -0.0037636019354156227,
+      -0.0,
+      -0.41970764391711474
+     ],
+     [
+      0.0002567754698614648,
+      -0.9999999670331785,
+      -0.0,
+      -0.42166654981440416
+     ],
+     [
+      0.0009057481814332025,
+      -0.9999995898100318,
+      -0.0,
+      -0.4217597799067843
+     ],
+     [
+      0.7089534835837955,
+      -0.7052552432377946,
+      -0.0,
+      -0.5696277308946334
+     ],
+     [
+      0.59752284443732,
+      -0.8018518880538563,
+      -0.0,
+      -0.5672616866077218
+     ],
+     [
+      0.007429640796535597,
+      -0.9999723998379328,
+      -0.0,
+      -0.423824196883602
+     ],
+     [
+      0.030065945419160592,
+      -0.9995479172736303,
+      -0.0,
+      -0.43207072370830235
+     ],
+     [
+      -0.9999991146950704,
+      0.0013306423544530072,
+      -0.0,
+      -0.42032367425272976
+     ],
+     [
+      -0.9998859139051899,
+      0.015104938728216744,
+      -0.0,
+      -0.4248259701786845
+     ],
+     [
+      -0.9999923701320266,
+      0.0039063637480277556,
+      -0.0,
+      -0.4211015506306788
+     ],
+     [
+      -0.00024222266123727912,
+      0.9999999706640907,
+      -0.0,
+      -0.42063024363686535
+     ],
+     [
+      -0.0008705765011016451,
+      0.999999621048206,
+      -0.0,
+      -0.42072006930839595
+     ],
+     [
+      -0.6899900452218641,
+      0.7238188568245026,
+      -0.0,
+      -0.5689292062506133
+     ],
+     [
+      -0.5789051875780649,
+      0.8153948637287369,
+      -0.0,
+      -0.5645733217524995
+     ],
+     [
+      -0.007169338265703897,
+      0.9999742999641701,
+      -0.0,
+      -0.42270797028608215
+     ],
+     [
+      -0.02904693894333067,
+      0.9995780486475393,
+      -0.0,
+      -0.43066897048648356
+     ],
+     [
+      0.999999167403473,
+      0.0012904233261612213,
+      -0.0,
+      -0.4189585817680794
+     ],
+     [
+      0.999892530210869,
+      0.01466042388563365,
+      -0.0,
+      -0.42333085089697475
+     ],
+     [
+      0.9999928594309779,
+      0.0037790325556203135,
+      -0.0,
+      -0.4197102722969987
+     ],
+     [
+      0.0002567745603049173,
+      0.9999999670334121,
+      -0.0,
+      -0.42063042072954704
+     ],
+     [
+      0.0008971602337270088,
+      0.9999995975516764,
+      -0.0,
+      -0.42072241909626384
+     ],
+     [
+      0.7060996250866618,
+      0.7081125047988318,
+      -0.0,
+      -0.569002677573876
+     ],
+     [
+      0.5944978193451943,
+      0.8040972222273925,
+      -0.0,
+      -0.5662143135287128
+     ],
+     [
+      0.0074011946679586145,
+      0.9999726107836588,
+      -0.0,
+      -0.42277966927677696
+     ],
+     [
+      0.029895381924971525,
+      0.999553033180111,
+      -0.0,
+      -0.4309758458806691
+     ],
+     [
+      -0.999999991045311,
+      -0.00013382592347090647,
+      -0.0,
+      -0.42007771869900906
+     ],
+     [
+      -0.9999998846134203,
+      -0.0004803885367153724,
+      -0.0,
+      -0.4201226111596022
+     ],
+     [
+      -0.889444803614348,
+      -0.457042603400858,
+      -0.0,
+      -0.5349108093933473
+     ],
+     [
+      -0.9359291198148066,
+      -0.35218841929098305,
+      -0.0,
+      -0.5160445629427468
+     ],
+     [
+      -0.9029985844330863,
+      -0.4296435225996575,
+      -0.0,
+      -0.5297743982354169
+     ],
+     [
+      -0.912728785291158,
+      -0.40856598549185064,
+      -0.0,
+      -0.5262872652797519
+     ],
+     [
+      0.9999999915995141,
+      -0.000129618562341414,
+      -0.0,
+      -0.418720069174823
+     ],
+     [
+      0.9999998914860333,
+      -0.00046586255650474793,
+      -0.0,
+      -0.4187636271656057
+     ],
+     [
+      0.899930109823384,
+      -0.4360341700294508,
+      -0.0,
+      -0.5307287773900922
+     ],
+     [
+      0.9425065779925265,
+      -0.33418759767654094,
+      -0.0,
+      -0.5112421949391408
+     ],
+     [
+      0.9127437020310778,
+      -0.4085326601418825,
+      -0.0,
+      -0.5252353677383619
+     ],
+     [
+      0.9215758203636479,
+      -0.3881984123113708,
+      -0.0,
+      -0.5216278813265904
+     ],
+     [
+      -0.9999999910453657,
+      0.00013382551526315852,
+      -0.0,
+      -0.4200776845443368
+     ],
+     [
+      -0.9999998823234728,
+      0.0004851319824866509,
+      -0.0,
+      -0.42012310163573247
+     ],
+     [
+      -0.8873707554669542,
+      0.4610565500478299,
+      -0.0,
+      -0.535327376869407
+     ],
+     [
+      -0.9349220629444863,
+      0.3548531192192424,
+      -0.0,
+      -0.5164596006076639
+     ],
+     [
+      -0.9011850012422463,
+      0.4334346473645278,
+      -0.0,
+      -0.5302293698086473
+     ],
+     [
+      -0.911146318274063,
+      0.4120829852051885,
+      -0.0,
+      -0.526747192965887
+     ],
+     [
+      0.9999999910456563,
+      0.0001338233451430935,
+      -0.0,
+      -0.41872003532649976
+     ],
+     [
+      0.9999998914838899,
+      0.000465867157183409,
+      -0.0,
+      -0.41876296430907894
+     ],
+     [
+      0.8980208007941551,
+      0.4399529990135586,
+      -0.0,
+      -0.5311891835338762
+     ],
+     [
+      0.9414982169599224,
+      0.33701796311366994,
+      -0.0,
+      -0.5117211646382736
+     ],
+     [
+      0.9111136934335926,
+      0.4121551135650232,
+      -0.0,
+      -0.5257158281957899
+     ],
+     [
+      0.9202168920002864,
+      0.3914088293298108,
+      -0.0,
+      -0.5220800453281915
+     ],
+     [
+      -0.8380344842664806,
+      -0.5456172680370497,
+      -0.0,
+      -0.5519567935466241
+     ],
+     [
+      -0.8775468496235417,
+      -0.4794909036841025,
+      -0.0,
+      -0.539591607006916
+     ],
+     [
+      -0.8989950608969245,
+      -0.43795876573364206,
+      -0.0,
+      -0.5311485561866024
+     ],
+     [
+      -0.8971734220423069,
+      -0.44167844726780225,
+      -0.0,
+      -0.5317971995466906
+     ],
+     [
+      -0.8937876679479629,
+      -0.448490361796262,
+      -0.0,
+      -0.5331219295556524
+     ],
+     [
+      -0.8956978535260346,
+      -0.44466319297739776,
+      -0.0,
+      -0.5323561038745099
+     ],
+     [
+      -0.9848656547198487,
+      -0.1733194800166555,
+      -0.0,
+      -0.47373477175196427
+     ],
+     [
+      -0.9733101702652679,
+      -0.22949360003755065,
+      -0.0,
+      -0.4885667162985692
+     ],
+     [
+      0.8498148967914224,
+      -0.5270812472393456,
+      -0.0,
+      -0.549267967821475
+     ],
+     [
+      0.8882915042355408,
+      -0.4592800926482226,
+      -0.0,
+      -0.5358325627433125
+     ],
+     [
+      0.9091073705529291,
+      -0.4165618667213059,
+      -0.0,
+      -0.5266613384238313
+     ],
+     [
+      0.9073961628412739,
+      -0.42027634201907244,
+      -0.0,
+      -0.5273544761496475
+     ],
+     [
+      0.9041532888514754,
+      -0.42720818140464073,
+      -0.0,
+      -0.528783461974656
+     ],
+     [
+      0.9059795079585125,
+      -0.42332154582450876,
+      -0.0,
+      -0.5279609061304525
+     ],
+     [
+      0.9861261359132892,
+      -0.16599772308295335,
+      -0.0,
+      -0.4703888183182584
+     ],
+     [
+      0.9754859532977992,
+      -0.2200617070702761,
+      -0.0,
+      -0.48488202793734725
+     ],
+     [
+      -0.8354057156452009,
+      0.5496337783172807,
+      -0.0,
+      -0.5520705530255803
+     ],
+     [
+      -0.8753138397553313,
+      0.48355525220266005,
+      -0.0,
+      -0.539945349707946
+     ],
+     [
+      -0.8971239552721578,
+      0.44177891402469555,
+      -0.0,
+      -0.5315870842429213
+     ],
+     [
+      -0.895223733056142,
+      0.4456169518465668,
+      -0.0,
+      -0.5322460036563691
+     ],
+     [
+      -0.8917668831175335,
+      0.4524951117689996,
+      -0.0,
+      -0.5335633454094674
+     ],
+     [
+      -0.8937156330071466,
+      0.4486338900692133,
+      -0.0,
+      -0.5328022992036409
+     ],
+     [
+      -0.9846505203766022,
+      0.17453753957841434,
+      -0.0,
+      -0.4740213456241259
+     ],
+     [
+      -0.9728860990269047,
+      0.23128475591835246,
+      -0.0,
+      -0.4889515968153395
+     ],
+     [
+      0.8471927880919989,
+      0.5312855915653137,
+      -0.0,
+      -0.5494797934554185
+     ],
+     [
+      0.8862653790391464,
+      0.4631778037823034,
+      -0.0,
+      -0.5362160826825515
+     ],
+     [
+      0.9073450701845455,
+      0.4203866358625142,
+      -0.0,
+      -0.5271577706395547
+     ],
+     [
+      0.905625144661359,
+      0.42407911686039484,
+      -0.0,
+      -0.5278372512095633
+     ],
+     [
+      0.9022987495499626,
+      0.4311113157417396,
+      -0.0,
+      -0.5292669385543882
+     ],
+     [
+      0.9041622906787682,
+      0.4271891292092094,
+      -0.0,
+      -0.5284481236898817
+     ],
+     [
+      0.9859018203144461,
+      0.16732483587519753,
+      -0.0,
+      -0.47071198228365924
+     ],
+     [
+      0.9750908148048563,
+      0.2218060028114693,
+      -0.0,
+      -0.48526570045756107
+     ]
+    ],
+    "clearance_m": 0.0004
+   }
+  },
+  "method": "Collision-aware Worker standby and approach with native contact grip preserved",
+  "selected_checkpoint": "a1-body-contact/final/sort_the_rubbish_2l1r",
+  "exact_reconstruction": "resolve.py",
+  "pre_ik_input": "pre-ik-worker.npz",
+  "seed_archive": "solver-seed.npz",
+  "routing_seed": "posture-seed.npz",
+  "prior_checkpoint": "a1-sort-posture/sort_the_rubbish_2l1r",
+  "idle_arm_pass": {
+   "input_worker": "23e7007fb5f08def69f1d9833aab80109df601c6a2539e045bd9da73f381828a",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+  "kinematic_reasons": [],
+  "visibility_reasons": [
+   "sort camera framing"
+  ],
+  "in_frame_fraction": {
+   "tasks": 0.8757814075418432
+  },
+  "publish": false,
+  "review_reasons": [
+   "official hold crop"
+  ]
+ },
+ "replay_command": "python3 replay.py sort_the_rubbish_2l1r --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py sort_the_rubbish_2l1r --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "23a72b00efe50c3dd1984a805d977e4f5f2e08c3d94c9b9cf6eda0c1270a47e1",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "470f0fb5ecad028e9ee1b2933f07e5fe7fcd2ae1e29c7b0ce187d08360a49a3a",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "sort_the_rubbish_2l1r",
+  "frames": 909,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      466,
+      580
+     ],
+     [
+      704,
+      820
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      366
+     ]
+    ],
+    "transition": [
+     [
+      366,
+      455
+     ],
+     [
+      830,
+      909
+     ]
+    ],
+    "tested_frames": 366,
+    "protected": 375,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.295487227256768,
+     0.2885488492761278,
+     -1.3820236573395617,
+     0.5042563355528494,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.01999943362608292,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 5.890457525966945,
+    "half": 60.48038212240223,
+    "twist": 75.47311218974554,
+    "axes": 0.0
+   },
+   "R": {
+    "contacts": [
+     [
+      112,
+      253
+     ]
+    ],
+    "parked": [
+     [
+      407,
+      909
+     ]
+    ],
+    "transition": [
+     [
+      0,
+      101
+     ],
+     [
+      263,
+      407
+     ]
+    ],
+    "tested_frames": 502,
+    "protected": 162,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 145,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.10856574904891565,
+     -0.11645750397132643,
+     1.4016561691241232,
+     0.15415828778306465,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.019998953927121477,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 5.699293902120033,
+    "half": 44.774776656168825,
+    "twist": 62.21152194791409,
+    "axes": 0.0
+   }
+  },
+  "accepted": true,
+  "previous_worker": "23e7007fb5f08def69f1d9833aab80109df601c6a2539e045bd9da73f381828a",
+  "worker": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 366,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 502,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 52.0,
+    "worst": 422,
+    "severe_frames": 30,
+    "over_10mm": 35
+   },
+   "Lforearm": {
+    "peak_mm": 28.47,
+    "worst": 417,
+    "severe_frames": 14,
+    "over_10mm": 48
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 32,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 11.52,
+    "worst": 420,
+    "severe_frames": 0,
+    "over_10mm": 14
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 869,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 709,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 330,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 34,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    0.01305348426103592,
+    -0.029817862436175346,
+    0.0075683798640966415
+   ],
+   "yaw_deg": -6.4597679476422725,
+   "seed": "830da586997d3f652b009db107bd4684139e2b0a4efb4498e6151ab8ae74f996",
+   "steps": 1000,
+   "stride": 1,
+   "scapular_glide": {
+    "L": {
+     "max_mm": 3.77,
+     "step_mm": 0.64
+    },
+    "R": {
+     "max_mm": 0.24,
+     "step_mm": 0.05
+    }
+   },
+   "scapular_source": 30
+  },
+  "validation": {
+   "key": "sort_the_rubbish_2l1r",
+   "peak": 0.0,
+   "local_excess": -0.05257540848530695,
+   "native_axis_excess": 0.0,
+   "sides": {
+    "L": {
+     "hold_max": 3.229982620439936,
+     "hold_p95": 0.46341527852874365,
+     "world_step_deg": 5.630778623831298,
+     "world_half_second_deg": 60.62713854344205,
+     "twist": 74.60899322595827,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.2054973456478398,
+     "hold_p95": 0.09029247223516439,
+     "world_step_deg": 5.645208310876323,
+     "world_half_second_deg": 44.73138798240877,
+     "twist": 59.30281144106837,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 909,
+   "worker": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+   "ok": true
+  },
+  "seed": "830da586997d3f652b009db107bd4684139e2b0a4efb4498e6151ab8ae74f996",
+  "target_contact": {
+   "worker": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+   "events": [
+    {
+     "side": "L",
+     "begin": 466,
+     "end": 580,
+     "object": "pick_object_left",
+     "mode": "hold",
+     "near_p95_mm": 1.3405803203582762,
+     "near_max_mm": 1.6195868253707886,
+     "two_p95_mm": 1.6459332883358,
+     "two_within_10mm": 1.0,
+     "near_worst": 557,
+     "digit_p50_mm": [
+      1.2908837795257568,
+      1.0610809326171875,
+      1.0513458251953125,
+      1.260770320892334,
+      1.441401481628418
+     ]
+    },
+    {
+     "side": "L",
+     "begin": 704,
+     "end": 820,
+     "object": "pick_object_left2",
+     "mode": "hold",
+     "near_p95_mm": 0.8998690247535706,
+     "near_max_mm": 1.144906997680664,
+     "two_p95_mm": 1.171992838382721,
+     "two_within_10mm": 1.0,
+     "near_worst": 737,
+     "digit_p50_mm": [
+      0.9236419200897217,
+      0.7384427785873413,
+      0.7855237722396851,
+      1.0558574199676514,
+      0.9728256464004517
+     ]
+    },
+    {
+     "side": "R",
+     "begin": 112,
+     "end": 253,
+     "object": "pick_object_right",
+     "mode": "hold",
+     "near_p95_mm": 0.1693960428237915,
+     "near_max_mm": 0.3791898190975189,
+     "two_p95_mm": 0.3566288650035858,
+     "two_within_10mm": 1.0,
+     "near_worst": 209,
+     "digit_p50_mm": [
+      0.18464653193950653,
+      0.07351528853178024,
+      0.18699856102466583,
+      0.7047082185745239,
+      0.3401688039302826
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "b002e91118c4b87dfa3378a475f6334e41cd63e3a31df43274c915baec7a7d82",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/long_horizon_tasks/sort_the_rubbish_part3/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "559c486b03de1bd33bce852e00e01b908e68893c54e587db4f5b54d8e82d1900",
+  "events": [
+   {
+    "side": "L",
+    "begin": 466,
+    "end": 580,
+    "pad_visible_frames": 101,
+    "frames": 114,
+    "longest_out_of_frame": 13,
+    "outside_ranges": [
+     [
+      567,
+      580
+     ]
+    ]
+   },
+   {
+    "side": "L",
+    "begin": 704,
+    "end": 820,
+    "pad_visible_frames": 86,
+    "frames": 116,
+    "longest_out_of_frame": 30,
+    "outside_ranges": [
+     [
+      790,
+      820
+     ]
+    ]
+   },
+   {
+    "side": "R",
+    "begin": 112,
+    "end": 253,
+    "pad_visible_frames": 141,
+    "frames": 141,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 0.8840970350404312,
+  "longest_gap": 30
+ }
+}

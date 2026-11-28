@@ -1,0 +1,4 @@
+{
+ "pick_the_package_on_conveyor": {"profile":"包裹侧边掌指包持","events":[{"side":"L","object":"package_0","start":356,"end_exclusive":462,"kind":"wrap","depth_mm":[22,17,19,17,12],"tangent_mm":[-9,-20,-4,12,25],"palm_depth_mm":8}]},
+ "pick_ham_sandwich_on_conveyor": {"profile":"食材外缘两面精细对捏","events":[{"side":"R","object":"cheese_0","support":"cheese_plate_0","start":440,"end_exclusive":928,"kind":"edge","depth_mm":[10,11,10],"tangent_mm":[0,-7,8]},{"side":"L","object":"bread_0","support":"bread_shelf_0","start":751,"end_exclusive":928,"kind":"edge","depth_mm":[12,12,10],"tangent_mm":[0,-7,9]}]}
+}

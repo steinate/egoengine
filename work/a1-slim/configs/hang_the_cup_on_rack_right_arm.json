@@ -1,0 +1,459 @@
+{
+ "key": "hang_the_cup_on_rack_right_arm",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/hang_the_cup_on_rack_right_arm/worker.npz",
+ "source_sha256": "893aa5c2316e62a46dc116a6dae3009b3cc0e9fcc7b56237149c136f6858f84c",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/data/chunk-000/episode_000000.parquet",
+ "source_frames": 406,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm",
+ "interaction_windows": [
+  {
+   "gripper_close": 114,
+   "motion_onset": 114,
+   "side": "R",
+   "object": "oo3d_object1",
+   "start": 111,
+   "end_exclusive": 358
+  }
+ ],
+ "matched_motion_path": "a1-idle-review/final/hang_the_cup_on_rack_right_arm",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/hang_the_cup_on_rack_right_arm",
+   "method": null,
+   "worker_sha256": "55b8d16016020cef979af427903f2abce2926393495ee155e809de8dd4020aa3",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/hang_the_cup_on_rack_right_arm",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+   "matches_release": true
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/fit.json"
+ },
+ "selected_method": "Contact-preserving Worker IK with body-side rest",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/fit.json",
+   "sha256": "64de0fee91345bc9c52e6d093c3563562ad28497797d708c03d475b62ad1b4f5"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/motion.npz",
+   "sha256": "5f32269501457337acaced5a21924f2c720724c438042c0f4e0c025df7619afb"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "c0566281470a991011e2311422d2ee4de3192ec994f21e08af357ab3cf392dba",
+  "result_arrays": {
+   "local": "83d281e6448d4f274c0026c87081c84afb02cff77085340afe77647f6b8928cd",
+   "world_transform": "1245638d8bea4a4ac339850110893f93b9c377c1587ae8bcb73e9202dcfeb010",
+   "ego": "79968233dc72c1202435421a094b1839eaf25878e04749cc39a4393a9e0dbf9b",
+   "time": "beda9f845734a36b72cebbae81adbdf86189e8fff04a8e38f745c5468674cf9f",
+   "source_frame": "84fcdd35fc34d5444650d5c3456653e3e9e567ce4df14c233214eaafc716a6c3"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "hang_the_cup_on_rack_right_arm",
+    "category": "basic_tasks",
+    "frames": 406,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-idle-review/final/hang_the_cup_on_rack_right_arm/worker.npz",
+    "worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/cup_r",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "406"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/data/chunk-000/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_cup/right_hand_simple_arena_0723/0000001",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/cup_r/trajectory.npz",
+    "convention": "generation camera2env_head in USD optical axes",
+    "crosscheck": {},
+    "K": [
+     323.3450127395618,
+     323.3450127395618,
+     319.55,
+     182.18
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9924804456504015,
+      -0.12233350133631228,
+      0.004132729410414734,
+      0.03777628293633056
+     ],
+     [
+      -0.0847474349013759,
+      -0.6624025207303399,
+      0.7443391517364445,
+      -0.5487775183881215
+     ],
+     [
+      -0.08832008423466456,
+      -0.7390922912471017,
+      -0.6677889994151529,
+      1.475976541647069
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 1.4298601680547051e-05,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "2175d3afe4bead0d57c6953e79129f86ee27d5d72e3fb316828fc68951786f5a",
+   "stage_sha256": "21411af907c201e3728a076084610cfb9113f803681daf162049c2f4153c1b2f",
+   "robot_sha256": "5fa36fcbe836e6289a370cc5746a5c98f74ca1c48258ab026be4af111287d75d",
+   "video_sha256": "fc22ca99ba27a30a9424a527758af853ffb1204937a0001eeb62d2188af78d4d",
+   "frames": 406,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "hang_the_cup_on_rack_right_arm",
+    "category": "basic_tasks",
+    "frames": 406,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-slim/published/hang_the_cup_on_rack_right_arm/worker.npz",
+    "worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/hang_the_cup_on_rack_right_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/cup_r",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "406"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/data/chunk-000/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_cup/right_hand_simple_arena_0723/0000001",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     320.0,
+     84.72680380349529
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -1.0,
+      -0.0,
+      -0.0,
+      0.00248892605304718
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      2.061315435171127
+     ],
+     [
+      0.0,
+      -1.0,
+      -0.0,
+      1.6783279371261597
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 406,
+   "camera_sha256": "f4225026fa189e6f372b0f6140593a20c85491c619c4c3b288aeeb78117d7da2",
+   "stage_sha256": "21411af907c201e3728a076084610cfb9113f803681daf162049c2f4153c1b2f",
+   "robot_sha256": "5fa36fcbe836e6289a370cc5746a5c98f74ca1c48258ab026be4af111287d75d",
+   "video_sha256": "5ceaac9396ede84efcf6ed1c69e0c937ff3ae8850681a67ff7d0227fa0c05cd6",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+    "rendered_worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+    "source_camera_sha256": "2175d3afe4bead0d57c6953e79129f86ee27d5d72e3fb316828fc68951786f5a",
+    "frames": 406,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9993972947022528,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      -0.8009680175781246,
+      -0.42455065319824187,
+      1.0806377580179611
+     ],
+     [
+      0.8009680175781253,
+      -0.42455065319824187,
+      1.0806377580179611
+     ],
+     [
+      0.8009680175781253,
+      0.4245506531982424,
+      1.0806377580179611
+     ],
+     [
+      -0.8009680175781246,
+      0.4245506531982424,
+      1.0806377580179611
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     54.799999999999955,
+     42.17404763693436,
+     585.2,
+     317.82595236306565
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+  "source_sha256": "893aa5c2316e62a46dc116a6dae3009b3cc0e9fcc7b56237149c136f6858f84c",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": {
+   "L": "feasible closest solution",
+   "R": "contact IK"
+  },
+  "selected_checkpoint": "a1-idle-review/final/hang_the_cup_on_rack_right_arm",
+  "contact_events": [
+   {
+    "gripper_close": 114,
+    "motion_onset": 114,
+    "side": "R",
+    "object": "oo3d_object1",
+    "start": 111,
+    "end_exclusive": 358
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/hang_the_cup_on_rack_right_arm",
+  "idle_arm_pass": {
+   "input_worker": "66bd3258dafc9f44ad109bf25d2eb02225c8de7be13b85ea6b1695061a1b455a",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  }
+ },
+ "validation": {
+  "worker": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py hang_the_cup_on_rack_right_arm --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py hang_the_cup_on_rack_right_arm --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "893aa5c2316e62a46dc116a6dae3009b3cc0e9fcc7b56237149c136f6858f84c",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "c0566281470a991011e2311422d2ee4de3192ec994f21e08af357ab3cf392dba",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "hang_the_cup_on_rack_right_arm",
+  "accepted": true,
+  "frames": 406,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      406
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 406,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.15553607869171948,
+     0.17061947334908809,
+     -1.3938710015397275,
+     0.4470359612424648,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   },
+   "R": {
+    "contacts": [
+     [
+      111,
+      358
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 406
+   }
+  },
+  "limit_excess": -0.5991345577233034,
+  "shoulder": {
+   "L": 11.760336249271091,
+   "R": 46.024872846987705
+  },
+  "axis_excess": 0,
+  "previous_worker": "66bd3258dafc9f44ad109bf25d2eb02225c8de7be13b85ea6b1695061a1b455a",
+  "worker": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 406,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "2175d3afe4bead0d57c6953e79129f86ee27d5d72e3fb316828fc68951786f5a",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/cup_r/trajectory.npz",
+  "convention": "generation camera2env_head in USD optical axes",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/hang_the_cup_on_rack_right_arm/data/chunk-000/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "8cee4dbddf99948bd40a7d5bfb6a4a1a2c7ccae96189d204c9dc37de9f77d3d1",
+  "events": [
+   {
+    "side": "R",
+    "begin": 111,
+    "end": 358,
+    "pad_visible_frames": 247,
+    "frames": 247,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

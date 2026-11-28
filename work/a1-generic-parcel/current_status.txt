@@ -1,0 +1,25 @@
+此目录是跨 episode 求解原型，不能视为生产版。
+原 Downloads 90 项复核网页及人工通过视频均未覆盖。
+
+用户最新约束：
+1. 传送带取包裹沿用各 episode 的机器人夹取区域，不选包裹远侧。
+2. 人体位于机器人操作侧；躯干不能进入传送带；可调整身高落点。
+3. 物体轨迹、时间轴和官方头部外参不变；输出缩放时内参必须同比缩放。
+4. 不逐 episode 填写手工坐标或补丁；失败保留并拒绝发布。
+
+已实施：从 replay 的夹爪网格提取目标区域；原生 Worker 手指、腕姿联合接触优化；
+指关节限位与四指协调；肩带前伸；整段有界肘腕求解；几何和指间相交检查。
+ContactOpt 仅借鉴接触优化思想。本原型没有运行原版 ContactOpt 网络或 SPIDER 物理求解器。
+原物体依然由记录轨迹驱动，未做自由承重验证。
+
+限位修正说明：原先肘 30–130° / 前臂 ±50° 是功能活动区间，误用为硬限位。
+当前试验使用肘 5–140°、前臂 ±75°、腕屈伸 ±45°、偏转 ±20°。
+这些是本原型的受限操作区间，不是对所有人类个体的可行性保证；
+Worker 原生轴到解剖坐标的映射、肩关节和全身自碰撞仍需进一步校核。
+参考原始研究：https://pmc.ncbi.nlm.nih.gov/articles/PMC6555111/
+
+文件：solve_anatomical.py 为最新试验入口；fit_grasps.py 为原生手部接触求解；
+fit_grasps_cached.py 为哈希缓存；temporal_anatomical.py 为整段优化；
+robot_contact.py 和 scene_constraints.py 自动从 replay 提取约束；
+export_views.py 保持官方外参并正确缩放 K。
+旧 solve_episode.py / rule.json / frozen.json 保留早期实验历史，尚未提升为最新生产规则。

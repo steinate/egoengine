@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InternData-A1 · 三视角质检</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#172c25;font:16px/1.55 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:30px clamp(14px,4vw,54px) 60px}h1{font-size:clamp(25px,4vw,42px);margin:0}h2{font-size:22px;margin:.4em 0}p{margin:.45em 0}a{color:#13664f}header{border-bottom:2px solid #1c4f40;padding-bottom:16px}.bar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}button,input,select{background:#fff;border:1px solid #a6b7ac;border-radius:6px;color:#153429;padding:8px 12px;font:inherit}button{cursor:pointer}button[aria-pressed=true]{background:#205a47;color:white}article,details.method{background:white;border:1px solid #c8d1c9;border-radius:9px;padding:16px 20px;margin:12px 0}article h2{font-size:19px}small,.meta{color:#4e6257;font-size:14px}.bad,.wait,.good{font-weight:700;padding-right:10px}.bad{color:#993c2c}.wait{color:#845a19}.good{color:#146347}summary{cursor:pointer;font-weight:600;padding:4px 0}article img{max-width:100%;height:auto;margin-top:8px}ul{padding-left:22px}li{margin:.45em 0}.ranges{font-size:14px;display:flex;gap:4px 10px;flex-wrap:wrap}.pill{font-size:13px;color:#385248;margin-right:9px}.filters{padding:8px 0}.meta{overflow-wrap:anywhere}select,input{max-width:100%}:focus-visible{outline:3px solid #ce8b32}.issue{border-left:3px solid #cbd7ce;margin:9px 0;padding:2px 11px}.issue b{margin-right:8px}footer{padding-top:20px} 
+</style><main><header><h1>InternData-A1 · 三视角质检</h1><p id="totals"></p><a href="InternData-A1-三视角同步审阅.html">打开机械臂 / Worker / 正面同步播放器</a></header>
+<details class="method"><summary>验收口径与证据边界</summary>
+<p>每个任务一条，逐项查看三视角交互关键帧。使用对应版本的蒙皮、物体或机构的记录位姿、相机标定做逐帧计算。躯干和桌面覆盖整段，目标接触覆盖标注窗口及其前 30 帧，运动起点最多回看 75 帧。帧号 F 从 0 起，播放器计数从 1 起，区间含首尾。</p>
+<ul><li><b>穿模</b>　刚体表面连续 ≥3 帧被 ≥3 条手部网格边横穿，交点离边端 ≥2.5 mm，并有 ≥4 mm 的内部距离信号。开放网格的有符号距离只能辅助判断。布面仅记横穿，不报告穿入厚度。固定机身要求 ≥4 条边、持续 ≥4 帧。桌面同时验证有限桌面范围、穿越上表面与显示网格交叉。</li>
+<li><b>物体先动</b>　用五帧内参考点位移 >1.5 mm 或旋转 >0.8° 寻找持续起动。起动附近连续 ≥4 帧两手都距目标 >10 mm，且起动前六帧均未靠近到 6 mm 以内，标为时序错位。传送带单独看抬升或旋转；布料形变可从其他抓点传递，单列待复核。</li>
+<li><b>手肘与身体</b>　肘内偏以人物自身肩腕连线和躯干中线衡量。屈肘 >30°、内偏 ≥75 mm 且越过中线持续 ≥6 帧，或内偏 >45 mm 持续 ≥6 帧且正面可见明显内扣，判为不通过。手及前臂进入躯干拟合包络 >18 mm 持续 ≥5 帧且峰值 ≥35 mm，按自碰风险不通过。包络数值并非衣物或人体的实测厚度。</li>
+<li><b>可见性</b>　五个指垫中心全部超出中栏边界 12 像素并持续 ≥6 帧，记为出画；臂段比指垫近 ≥45 mm 且覆盖 ≥80% 画内指垫，并有连续 ≥6 帧袖色像素佐证，记为遮挡。明显的尖片遮挡、操作仅露一角单列视觉证据。拍到人物侧背的外部机位单列。</li>
+<li><b>结果含义</b>　任一项命中不通过标准，该任务就不通过。只有不确定信号时归为待复核。通过表示本轮未发现超标项。成片属于轨迹重放，本轮未关闭物体驱动测试承重、摩擦和力闭合。统计按任务去重，同一任务可属于多类。</li></ul></details>
+<details class="method"><summary>按共性查看不通过任务</summary><div id="groupings"></div></details>
+<section class="filters" aria-label="筛选"><div class="bar" id="states"></div><div class="bar" id="parts"></div><div class="bar"><label>问题 <select id="tag"></select></label><label>任务 <input id="query" type="search" placeholder="名称、编号或英文任务名"></label></div><p id="count" aria-live="polite"></p></section><section id="list"></section><footer><a href="#top">返回顶部</a></footer></main>
+<script type="application/json" id="dataset">__DATA__</script><script type="application/json" id="photos">__PICTURES__</script>
+<script>
+const rows=JSON.parse(document.querySelector('#dataset').textContent).tasks,pics=JSON.parse(document.querySelector('#photos').textContent);
+const $=s=>document.querySelector(s),el=(t,txt)=>{const x=document.createElement(t);if(txt!==undefined)x.textContent=txt;return x};
+const cats=['全部分区',...new Set(rows.map(x=>x.cat))],states=['不通过','待复核','通过','全部'],tags=[...new Set(rows.flatMap(r=>r.issues.map(q=>q.tag)))];
+let status='不通过',cat=cats[0];
+function link(r,f){const a=el('a','F'+f+' · '+(f/30).toFixed(2)+' 秒');a.href='InternData-A1-三视角同步审阅.html?frame='+f+'#'+encodeURIComponent(r.key);a.target='_blank';a.rel='noopener';return a}
+function buttonBar(id,items,val,set,label){const box=$(id);box.replaceChildren();for(const item of items){const b=el('button',label(item));b.setAttribute('aria-pressed',String(item===val));b.onclick=()=>{set(item);show()};box.append(b)}}
+function detail(title){const d=el('details');d.append(el('summary',title));return d}
+const classFor={'不通过':'bad','待复核':'wait','通过':'good'};
+function card(r){const a=el('article'),h=el('h2'),badge=el('span',r.status);badge.className=classFor[r.status];h.append(badge,document.createTextNode(String(r.id).padStart(2,'0')+' · '+r.name));a.append(h);
+const m=el('div',[r.cat,r.key,r.episode,r.frames+' 帧',r.windows+' 个交互窗口'].join(' · '));m.className='meta';a.append(m);
+const p=el('p',r.visual+' ');p.append(link(r,r.frame));a.append(p);
+if(r.issues.length){const tags=[...new Set(r.issues.map(i=>i.tag))],d=detail('问题与证据区间 · '+tags.join(' / '));for(const i of r.issues){const v=el('div');v.className='issue';const s=el('b',i.status+' · '+i.tag);s.className=classFor[i.status];v.append(s,document.createTextNode(i.reason));const rr=el('div');rr.className='ranges';for(const [x,y] of i.ranges){const l=link(r,x);if(y>x)l.textContent='F'+x+'–'+y+' · '+(x/30).toFixed(2)+'–'+(y/30).toFixed(2)+' 秒';rr.append(l)}v.append(rr);d.append(v)}a.append(d)}
+else a.append(el('p','目标接触、起动时序、肘姿与中栏可见性均未触发本轮阈值。'));
+const d=detail('展开三视角关键帧');d.addEventListener('toggle',()=>{if(d.open&&!d.querySelector('img')){const img=el('img');img.alt=r.name+' 的机械臂、中栏与固定正面关键帧';img.src='data:image/jpeg;base64,'+pics[r.key];d.append(img)}});a.append(d);return a}
+function show(){const txt=$('#query').value.trim().toLowerCase(),tag=$('#tag').value;
+const compatible=r=>(cat===cats[0]||r.cat===cat)&&(!tag||r.issues.some(i=>i.tag===tag))&&(!txt||[r.name,r.key,String(r.id).padStart(2,'0')].join(' ').toLowerCase().includes(txt));
+buttonBar('#states',states,status,v=>status=v,v=>v+' '+rows.filter(r=>compatible(r)&&(v==='全部'||r.status===v)).length);
+buttonBar('#parts',cats,cat,v=>cat=v,v=>v);
+const filtered=rows.filter(r=>compatible(r)&&(status==='全部'||r.status===status));$('#count').textContent='当前 '+filtered.length+' 项';$('#list').replaceChildren(...filtered.map(card))}
+const groups=Object.fromEntries(tags.map(t=>[t,rows.filter(r=>r.issues.some(i=>i.tag===t&&i.status==='不通过'))]).filter(([t,rs])=>rs.length).sort((a,b)=>b[1].length-a[1].length));for(const [t,rs] of Object.entries(groups)){const d=detail(t+' · '+rs.length+' 项');const p=el('p');for(const r of rs){const f=r.issues.find(i=>i.tag===t&&i.status==='不通过').ranges[0][0];const l=link(r,f);l.textContent=r.name+'（'+r.id+'）';p.append(l,document.createTextNode('　'))}d.append(p);$('#groupings').append(d)}
+$('#tag').append(new Option('全部问题',''));for(const t of tags)$('#tag').append(new Option(t,t));$('#tag').onchange=show;$('#query').oninput=show;
+$('#totals').textContent=rows.length+' 条视频 · '+rows.reduce((a,r)=>a+r.frames,0).toLocaleString()+' 帧 · '+rows.reduce((a,r)=>a+r.windows,0)+' 个交互窗口 · 30 fps';show();
+</script></html>

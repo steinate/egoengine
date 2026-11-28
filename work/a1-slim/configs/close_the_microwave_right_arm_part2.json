@@ -1,0 +1,805 @@
+{
+ "key": "close_the_microwave_right_arm_part2",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-articulation/close_the_microwave_right_arm_part2/worker.npz",
+ "source_sha256": "faa325b397171b6fee785e245f632009a68543efead278d7589c12fbda9a9679",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/lift2/Close_v_with_right_arm_0722_im_v3/microwave_im/0000027/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+ "source_frames": 212,
+ "category": "articulation_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "side": "R",
+   "object": "source_contact",
+   "start": 75,
+   "end_exclusive": 212
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/close_the_microwave_right_arm_part2",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/close_the_microwave_right_arm_part2",
+   "method": null,
+   "worker_sha256": "3d829b4c98dcd69b360879747b88fc0a5a4d8d2ffff099c5127e0c6226b8ab0b",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-microwave-family/final/close_the_microwave_right_arm_part2",
+   "method": "Bounded whole-arm and digit IK with native skin collision witnesses",
+   "worker_sha256": "2a51c63fb2e47ea222b0b3babae2ec3ea3c28004c1ab6f893d431795e8a25f6e",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/close_the_microwave_right_arm_part2",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "d1a7bdec71adf2c036bc2dca1894770c88d1ffd759c1bbcc63470eb62baa98e3",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/close_the_microwave_right_arm_part2",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939"
+  }
+ ],
+ "solver_evidence": {
+  "door_audit": {
+   "excluded_web_views": [],
+   "key": "close_the_microwave_right_arm_part2",
+   "status": "修正并通过",
+   "trial": "C",
+   "failed": [],
+   "before": {
+    "longest_contact_gap_frames": 137,
+    "key": "close_the_microwave_right_arm_part2",
+    "side": "R",
+    "kind": "push",
+    "window": [
+     75,
+     212
+    ],
+    "frames": 212,
+    "hold": 137,
+    "contact_frames": 0,
+    "contact_fraction": 0.0,
+    "per_digit": [
+     0,
+     137,
+     0
+    ],
+    "peak_panel_or_rod_depth_mm": 5.896401281958789,
+    "held_p95_depth_mm": 5.893752983903117,
+    "peak_pad_target_mm": 16.46122459438146,
+    "elbow_lateral_min_cm": 17.381808161735535,
+    "humeral_twist_deg": 52.19317658809911,
+    "wrist_step_deg": 2.0399362637845866,
+    "wrist_half_second_deg": 22.631887054145963,
+    "bad_joints": [],
+    "axes_excess_deg": 0,
+    "framed_contacts": {
+     "tasks": 0.0
+    }
+   },
+   "before_views": {
+    "tasks": {
+     "frames": 212,
+     "target_any_visible_fraction": 1.0,
+     "target_in_frame_fraction": 1.0,
+     "side": "R",
+     "view": "tasks",
+     "window": [
+      75,
+      212
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.0,
+     "worst_sleeve_over_door": 0.0,
+     "max_held_sleeve_fraction": 0.011879340277777779,
+     "disconnected_right_hand_frames": 0,
+     "min_right_hand_pixels": 255,
+     "min_held_right_hand_pixels": 4338,
+     "max_sleeve_fraction": 0.006753472222222222,
+     "max_sleeve_over_door_fraction": 0.0,
+     "min_visible_door_pixels": 15237,
+     "hand_or_door_invisible": 0,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 0.0
+    }
+   },
+   "assessed": {
+    "longest_contact_gap_frames": 0,
+    "key": "close_the_microwave_right_arm_part2",
+    "side": "R",
+    "kind": "push",
+    "window": [
+     75,
+     212
+    ],
+    "frames": 212,
+    "hold": 137,
+    "contact_frames": 137,
+    "contact_fraction": 1.0,
+    "per_digit": [
+     137,
+     137,
+     137
+    ],
+    "peak_panel_or_rod_depth_mm": 0.87530692115983,
+    "held_p95_depth_mm": 0.4375564102722731,
+    "peak_pad_target_mm": 3.265917425068733,
+    "elbow_lateral_min_cm": 20.85067927837372,
+    "humeral_twist_deg": 49.50453940573939,
+    "wrist_step_deg": 3.428297545925208,
+    "wrist_half_second_deg": 41.28230410839311,
+    "bad_joints": [],
+    "axes_excess_deg": 0,
+    "framed_contacts": {
+     "tasks": 1.0
+    }
+   },
+   "assessed_views": {
+    "tasks": {
+     "frames": 212,
+     "target_any_visible_fraction": 1.0,
+     "target_in_frame_fraction": 1.0,
+     "side": "R",
+     "view": "tasks",
+     "window": [
+      75,
+      212
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.0,
+     "worst_sleeve_over_door": 0.0,
+     "max_held_sleeve_fraction": 0.017391493055555554,
+     "disconnected_right_hand_frames": 0,
+     "min_right_hand_pixels": 173,
+     "min_held_right_hand_pixels": 5966,
+     "max_sleeve_fraction": 0.012265625,
+     "max_sleeve_over_door_fraction": 0.0,
+     "min_visible_door_pixels": 16546,
+     "hand_or_door_invisible": 0,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 1.0
+    }
+   },
+   "criteria": {
+    "mesh_contact_distance_mm": 4.5,
+    "site_radius_mm": 17,
+    "penetration_limit_mm": 3,
+    "minimum_grasp_fraction": 0.95,
+    "longest_contact_gap_frames": 4,
+    "minimum_elbow_offset_cm": 10,
+    "humeral_twist_max_deg": 67,
+    "wrist_max_deg_per_frame": 5,
+    "wrist_max_deg_in_half_second": 50,
+    "camera_margin_px": 12,
+    "minimum_contact_framing_fraction": 0.95,
+    "minimum_target_visible_fraction": 0.95,
+    "maximum_sleeve_screen_fraction": 0.35,
+    "maximum_sleeve_door_fraction": 0.55
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2/scene-check.json",
+   "sha256": "70c4d7e014e7cf779213218cec4614b7cffa144f60d77970c9641f8cee6f9998"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "64a6c68361e9d8e9c422cb4a33897a1aaf758410ecaabbc7a1f1bef0588f2cef",
+  "result_arrays": {
+   "local": "a2c108a56f56dd7a79477d8c9a0552273d8a927d15e182a806964df8a122c711",
+   "world_transform": "46eb002d9225fd179b5c3feb25b9745b9e36ade1d6df7e8d6c40cb8b754a051a",
+   "ego": "20b9c30b02ac12876f4f42fcc7efcf27c89fef9e0363ffadf72780bc0d023511",
+   "front": "2afb2be7dcf7d6f468b6b769ec512694ddcc150096370e0cdd27c1849f5c7f43",
+   "source_frame": "997f26d1973fc75c32b7c09232af4495bec463a0f376ade2d58a2d7fbb9e13fc",
+   "time": "de964729eebb438e5aa59d9b736222c07563e42dfdcddb82d75b83bed78a4892"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "close_the_microwave_right_arm_part2",
+    "category": "articulation_tasks",
+    "frames": 212,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/close_the_microwave_right_arm_part2/worker.npz",
+    "worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Close_v_with_right_arm_0722_im_v3/microwave_im/0000027/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "212"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Close_v_with_right_arm_0722_im_v3/microwave_im/0000027",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 3.268909003126882e-08,
+     "max_axis_error": 1.0592329861836003e-07
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.993870319798502,
+      -0.09577201850887604,
+      0.05522234959106968,
+      0.05481289140880107
+     ],
+     [
+      -0.10529638362518885,
+      -0.6678768125331938,
+      0.7367857455705544,
+      -0.46814697980880743
+     ],
+     [
+      -0.033681731236381844,
+      -0.7380841982804104,
+      -0.673867388459839,
+      1.216892063617706
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 8.514428091518075e-05,
+    "ego_mesh": "right_sleeve",
+    "sleeve_start": 0.4,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "2b6d75f581418a6a3b131ae474b1b9c60236184b1df29287cea838d55f3a6479",
+   "stage_sha256": "dd1c365ac4d6404ecd1b0843f37effb8d7339d69212018138bf073b2d84e3565",
+   "robot_sha256": "29e483280827d93c87c734983a8d1f82abf9507f3284c62aff5b418ae1c51068",
+   "video_sha256": "de6f40b7f078ec4e52affec2fb6a7212a295d6e8755a3e5af8c22496bdba5447",
+   "frames": 212,
+   "microwave_review": {
+    "shown_on_web": true,
+    "pose": "修正并通过"
+   },
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "close_the_microwave_right_arm_part2",
+    "category": "articulation_tasks",
+    "frames": 212,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/close_the_microwave_right_arm_part2/worker.npz",
+    "worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_close_the_microwave_right_arm_part2",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Close_v_with_right_arm_0722_im_v3/microwave_im/0000027/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "212"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Close_v_with_right_arm_0722_im_v3/microwave_im/0000027",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     515.7912614732197,
+     515.7912614732197,
+     317.47785364830884,
+     -123.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999919292293,
+      -0.0,
+      -0.0001270493663149297,
+      0.13757410129227568
+     ],
+     [
+      0.00012704936631492973,
+      -0.0,
+      -0.9999999919292292,
+      2.177927133722131
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      2.43826843635972
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 212,
+   "camera_sha256": "be0adddb2c082735d823ce18814eccf6731d1e4f4fcade31a5b0f90c5f28865d",
+   "stage_sha256": "dd1c365ac4d6404ecd1b0843f37effb8d7339d69212018138bf073b2d84e3565",
+   "robot_sha256": "29e483280827d93c87c734983a8d1f82abf9507f3284c62aff5b418ae1c51068",
+   "video_sha256": "fb62f0c96b4059c8e8b8588608e329336d0ad48629c549112ea281c43a0b0683",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+    "rendered_worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+    "source_camera_sha256": "2b6d75f581418a6a3b131ae474b1b9c60236184b1df29287cea838d55f3a6479",
+    "frames": 212,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 0.9999999999999999,
+    "worker_facing_alignment": 0.9999672419585868,
+    "subject": "head, elbows, hands and tabletop",
+    "camera_height_above_table_m": 1.6399999999999997,
+    "table_source": "/World/Table",
+    "world_corners": [
+     [
+      -0.8002015915765076,
+      -0.42156471422676894,
+      0.7982684363597201
+     ],
+     [
+      0.7976843825116484,
+      -0.4217677246288588,
+      0.7982684363597201
+     ],
+     [
+      0.7977913957858307,
+      0.4205290645847175,
+      0.7982684363597201
+     ],
+     [
+      -0.8000945783023253,
+      0.42073207498680737,
+      0.7982684363597201
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999996,
+    "pixel_bounds": [
+     147.1531174507965,
+     60.05116585651919,
+     492.84688254920354,
+     299.94883414348084
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+  "source_sha256": "faa325b397171b6fee785e245f632009a68543efead278d7589c12fbda9a9679",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-microwave-family",
+  "method": "Bounded whole-arm and digit IK with native skin collision witnesses",
+  "selected_checkpoint": "a1-body-contact/final/close_the_microwave_right_arm_part2",
+  "contact_events": [
+   {
+    "side": "R",
+    "object": "source_contact",
+    "start": 75,
+    "end_exclusive": 212
+   }
+  ],
+  "parameters": {
+   "seed_sha256": "3d829b4c98dcd69b360879747b88fc0a5a4d8d2ffff099c5127e0c6226b8ab0b",
+   "patch": {
+    "key": "close_the_microwave_right_arm_part2",
+    "kind": "push",
+    "slots": [
+     1,
+     2,
+     3
+    ],
+    "window": [
+     75,
+     212
+    ],
+    "side": "R",
+    "surface_targets": [
+     [
+      0.2035040524795092,
+      0.017101648218999614,
+      0.1039552517197897
+     ],
+     [
+      0.2123698767930135,
+      0.017283737794193135,
+      0.09483293932838821
+     ],
+     [
+      0.23145852672828332,
+      0.017289925181080173,
+      0.09454381112598254
+     ]
+    ],
+    "mesh_size": [
+     0.30148021097930633,
+     0.021087139221347796,
+     0.19391288181875266
+    ],
+    "axis": "hinge to free edge, outward, upwards"
+   },
+   "variant": "C",
+   "method": "Bounded whole-arm and digit IK with native skin collision witnesses",
+   "parent_trial": "B",
+   "parent_sha256": "1b1dfec0f13c43966b7f8ebb9449ebe28afe1e06655d1b9feac0ef95b5fb0480"
+  },
+  "seed_archive": "solver-seed.npz",
+  "lineage": "lineage.json",
+  "regenerate": [
+   [
+    "solve_family.py",
+    "close_the_microwave_right_arm_part2",
+    "B"
+   ],
+   [
+    "clear_skin.py",
+    "close_the_microwave_right_arm_part2",
+    "B",
+    "C"
+   ]
+  ],
+  "intermediate_checks": {
+   "each_step": [
+    "inspect_hand.py",
+    "<variant>",
+    "close_the_microwave_right_arm_part2"
+   ],
+   "handle_shell": []
+  },
+  "door_geometry": "door-model",
+  "prior_checkpoint": "a1-microwave-family/final/close_the_microwave_right_arm_part2",
+  "idle_arm_pass": {
+   "input_worker": "2a51c63fb2e47ea222b0b3babae2ec3ea3c28004c1ab6f893d431795e8a25f6e",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py close_the_microwave_right_arm_part2 --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py close_the_microwave_right_arm_part2 --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "faa325b397171b6fee785e245f632009a68543efead278d7589c12fbda9a9679",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "64a6c68361e9d8e9c422cb4a33897a1aaf758410ecaabbc7a1f1bef0588f2cef",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "close_the_microwave_right_arm_part2",
+  "accepted": true,
+  "frames": 212,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      212
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 212,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.222553564282173,
+     0.2173806616107125,
+     -1.3928481833779194,
+     0.3954478066536985,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   },
+   "R": {
+    "contacts": [
+     [
+      75,
+      212
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 212
+   }
+  },
+  "limit_excess": -3.0,
+  "shoulder": {
+   "L": 15.018106252401822,
+   "R": 49.50453940573939
+  },
+  "axis_excess": 0,
+  "previous_worker": "2a51c63fb2e47ea222b0b3babae2ec3ea3c28004c1ab6f893d431795e8a25f6e",
+  "worker": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 212,
+     "old_frames_with_vertex_in_frustum": 212,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 5.74,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 61.64,
+    "worst": 44,
+    "severe_frames": 26,
+    "over_10mm": 30
+   },
+   "Rforearm": {
+    "peak_mm": 85.01,
+    "worst": 53,
+    "severe_frames": 152,
+    "over_10mm": 176
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 51,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 57,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.12351804226636887,
+    -0.012560074217617512,
+    0.0
+   ],
+   "seed": "d1a7bdec71adf2c036bc2dca1894770c88d1ffd759c1bbcc63470eb62baa98e3",
+   "steps": 540,
+   "stride": 2
+  },
+  "validation": {
+   "key": "close_the_microwave_right_arm_part2",
+   "peak": 0.0,
+   "local_excess": -2.5986636641189107,
+   "native_axis_excess": 0,
+   "sides": {
+    "L": {
+     "hold_max": 0.0,
+     "hold_p95": 0.0,
+     "world_step_deg": 1.5274407347341068e-15,
+     "world_half_second_deg": 1.5274407347341068e-15,
+     "twist": 15.550146747516777,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.3939819316284004,
+     "hold_p95": 0.05184694100932943,
+     "world_step_deg": 3.2577527496153333,
+     "world_half_second_deg": 39.04608739089712,
+     "twist": 41.35476464392309,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 212,
+   "worker": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+   "ok": true
+  },
+  "seed": "d1a7bdec71adf2c036bc2dca1894770c88d1ffd759c1bbcc63470eb62baa98e3",
+  "target_contact": {
+   "worker": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+   "events": [
+    {
+     "side": "R",
+     "begin": 75,
+     "end": 212,
+     "object": "source_contact",
+     "mode": "hold",
+     "near_p95_mm": 0.51704968214035,
+     "near_max_mm": 0.945324182510376,
+     "two_p95_mm": 0.5504363298416137,
+     "two_within_10mm": 1.0,
+     "near_worst": 168,
+     "digit_p50_mm": [
+      99.01056671142578,
+      0.6243157386779785,
+      0.18686139583587646,
+      0.09920559078454971,
+      13.872191429138184
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "2b6d75f581418a6a3b131ae474b1b9c60236184b1df29287cea838d55f3a6479",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/close_the_microwave_right_arm_part2/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "12b2f139573bb81311ca5a3b831474e9868cb7d851ea1bc45f37482a1623a939",
+  "events": [
+   {
+    "side": "R",
+    "begin": 75,
+    "end": 212,
+    "pad_visible_frames": 137,
+    "frames": 137,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

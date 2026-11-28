@@ -98,3 +98,30 @@ depre
 /migration-private/
 !/work/task-pairs/catalog.json
 !/work/grasp-prior-v1/sources.json
+
+# Generated previews/logs; retained locally, not source.
+*.ppm
+MUJOCO_LOG.TXT
+# Upstream source snapshot is tracked in deps/spider (revision in provenance).
+/work/a1-all-anatomy/vendor/spider-official/
+# Task recipes and small UI templates must survive a clone.
+!/work/a1-slim/configs/*.json
+!/work/a1-generic-parcel/rule.json
+!/work/a1-generic-parcel/frozen.json
+!/work/a1-all-anatomy/*.json
+!/work/a1-all-anatomy/vendor/contactopt/provenance.json
+!/work/a1-conveyor-grip/tasks.json
+!/work/a1-contact-refit/rules.json
+!/work/a1-eleven/parents.json
+!/work/a1-microwave/open_the_microwave_from_scratch.json
+!/work/a1-surface-release/*.json
+!/work/a1-basic-review/quality/release-manifest.json
+!/work/a1-all-anatomy/review.html
+!/work/a1-basic-review/archive/index.html
+!/work/a1-grasp-audit/report.html
+!/work/a1-hoi-refinement/motion_review.html
+!/work/a1-hoi-refinement/robot-review/review.html
+!/work/a1-hoi-refinement/three-task/review.html
+!/work/a1-hoi-refinement/viewer.html
+!/work/a1-recorded-camera/viewer.html
+!/work/a1-three-view-review/viewer.html

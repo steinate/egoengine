@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InternData-A1 · 机械臂与 Human ego</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#152721;font:15px/1.55 "PingFang SC","Helvetica Neue",sans-serif}main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,48px)}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #b7c4bb;margin-bottom:18px;padding-bottom:12px}h1{font-size:clamp(21px,2.5vw,34px);margin:0;letter-spacing:-.03em}h2{font-size:22px;margin:0}small,#counter,#details{color:#51655a}.viewer{background:#172923;color:white;border-radius:12px;overflow:hidden}.labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:7px;font-weight:600}.labels span+span{border-left:1px solid #687a70}video{display:block;width:100%;background:#101512;aspect-ratio:32/9}.controls{padding:12px 0;flex-wrap:wrap}button,input{font:inherit;border:1px solid #b6c2b9;background:white;color:inherit;padding:6px 11px;border-radius:7px}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ce8220}button[aria-pressed=true]{background:#205544;color:white;border-color:#205544}button:disabled{opacity:.48}.filters,.list{display:flex;flex-wrap:wrap;gap:7px}.filters{padding:16px 0 10px;border-top:1px solid #c5cec5}.list{padding-bottom:24px}.list button{text-align:left}.meta{font-size:13px;word-break:break-word;margin:0 0 10px}.nav{display:flex;gap:7px;align-items:center}input{min-width:180px;flex:1;max-width:320px}@media(max-width:700px){main{padding:12px}.controls{align-items:flex-start}.nav{flex-wrap:wrap}.row{flex-wrap:wrap}h2{font-size:18px}} 
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}.parts button{display:flex;justify-content:space-between;align-items:center;gap:5px;text-align:left;padding:10px 14px;font-size:16px;font-weight:600}.parts small{color:inherit;font-size:13px;font-weight:400;white-space:nowrap}.listhead{border-top:1px solid #bdc9c0;margin-top:4px;padding:14px 0 10px}.listhead h2{font-size:17px}.listhead input{flex:auto}.list{align-content:flex-start}.controls .meta{margin-bottom:0}
+@media(max-width:720px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.parts button{font-size:14px;padding:8px}.listhead input{max-width:100%}}
+#reviewnote{padding:8px 14px;background:#fff0cf;color:#5b390e}.list button[data-held=true]{border-style:dashed;color:#745731}[hidden]{display:none!important}</style>
+<main><header><h1>InternData-A1 · 操作对照</h1><div class="row"><span id="counter"></span><button id="reviewlist" aria-pressed="false" hidden></button></div></header>
+<nav class="parts" id="parts" aria-label="四个任务分区"></nav>
+<section class="viewer"><div class="labels"><span>机械臂 · 记录画面</span><span id="rightlabel">Human ego · Worker</span></div><video id="player" controls playsinline preload="metadata"></video><div id="reviewnote" hidden role="status"></div></section>
+<div class="controls row"><div><h2 id="title"></h2><div id="details" class="meta"></div></div><div class="nav"><small id="framecount"></small><button id="backframe" title="键盘 ,">上一帧</button><button id="fwdframe" title="键盘 .">下一帧</button><button id="frontview" aria-pressed="false" hidden>正面第三人称</button><button id="angle" hidden></button><button id="saveconfig" hidden>下载本任务 IK 配置</button><button id="prev" title="键盘 ←">← 上一项</button><button id="next" title="键盘 →">下一项 →</button></div></div>
+<div class="row listhead"><h2 id="partname"></h2><input id="search" type="search" placeholder="搜索本分区的任务或抓取部位" aria-label="搜索当前分区"></div><div class="list" id="tasks" aria-label="任务"></div></main>
+<script type="application/json" id="data">__INDEX__</script>
+<!--MEDIA-->
+<script>
+const all=JSON.parse(document.querySelector('#data').textContent), q=s=>document.querySelector(s),v=q('#player');
+const groups = new Map();
+for (const task of all) {
+  if (!groups.has(task.cat)) groups.set(task.cat, []);
+  groups.get(task.cat).push(task);
+}
+let cat = all[0].cat;
+let active='',visible=[],url='',angleIndex=0,media='',showFront=false;
+const lastTask = new Map();
+function button(text,press,fn){const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(press));b.onclick=fn;return b}
+for (const [name, tasks] of groups) {
+  const tab = button(name, name === cat, () => {
+    if (cat === name) return;
+    cat = name;
+    q('#search').value = '';
+    refresh(lastTask.get(cat));
+  });
+  const count = document.createElement('small');
+  count.textContent = tasks.length + ' 项';
+  tab.append(count);
+  tab.dataset.cat = name;
+  q('#parts').append(tab);
+}
+q('#counter').textContent = groups.size + ' 个分区 · ' + all.length + ' 项任务' + (all[0].qa?' · '+all.filter(m=>!m.qa.reasons.length).length+' 项未触发当前检查项':'');
+const cameraNames={detail:'固定抓握近景',recorded:'数据集原机位',overview:'操作全景',eyes:'Worker 双眼'};
+const pending=all.filter(m=>m.qa?.reasons.length);
+const reviewButton=q('#reviewlist');
+reviewButton.hidden=!pending.length;
+reviewButton.textContent='待改进（'+pending.length+'）';
+reviewButton.onclick=()=>{
+  cat=cat===null?(all.find(m=>m.key===active)?.cat||all[0].cat):null;
+  q('#search').value='';refresh(active);
+};
+function flaggedView(m,angle){
+ const key=angle==='recorded'?(m.recorded_view||(m.external?'aligned':'tasks')):angle;
+ return m.qa?.excluded_web_views?.includes(key);
+}
+function cameraOptions(m){
+ if(m.official_only)return ['recorded'];
+ const views=m.detail?['recorded','detail']:m.overview?['recorded','eyes','overview']:m.external?['recorded','eyes']:['recorded'];
+ return [...views.filter(v=>!flaggedView(m,v)),...views.filter(v=>flaggedView(m,v))];
+}
+function reviewNote(m,angle){
+ if(m.key==='close_the_microwave_right_arm')return '待改进 · 当前为已登记的对照回放。原机位在推门的 13 帧里看不到炉门。';
+ if(flaggedView(m,angle)){
+   if(angle==='eyes')return '此机位待改进 · 画面边缘裁切了抓门时的手指。';
+   if(m.key==='open_the_microwave_part2')return '此机位待改进 · 从侧后方看，手臂遮住了手与门的接触处。';
+   return '此机位待改进 · 手型贴近画面边缘。';
+ }
+ return m.qa?.reasons.length?'待改进 · '+m.qa.reasons.join('、'):'';
+}
+function sourceLabel(m){
+ const convention=m.config?.official_camera_verification?.convention||'';
+ if(convention.startsWith('GenManip'))return 'Worker · 官方顶视相机';
+ if(convention.startsWith('Garment'))return 'Worker · 官方布料主相机';
+ return m.recorded_view==='aligned'?'Worker · 官方头部相机（可见人物上身）':'Worker · 官方头部相机';
+}
+function display(m){
+ lastTask.set(m.cat,m.key);
+ const config=q('#saveconfig');
+ config.hidden=!m.config;
+ config.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(m.config,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=m.key+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ if(active!==m.key)angleIndex=0;
+ const options=cameraOptions(m),front=Boolean(showFront && m.front),angle=front?'front':options[angleIndex];
+ const frontButton=q('#frontview');frontButton.hidden=!m.front;frontButton.setAttribute('aria-pressed',String(front));frontButton.textContent=front?'返回官方记录机位':'正面第三人称';
+ const note=front&&m.qa?.reasons.length?'任务复核记录 · '+m.qa.reasons.join('、'):reviewNote(m,angle);
+ q('#reviewnote').textContent=note;q('#reviewnote').hidden=!note;
+ const id=m.key+(angle==='recorded'?'':'-'+angle);
+ const toggle=q('#angle');
+ toggle.hidden=front || options.length<2;
+ const wine=m.key.startsWith('pour_redwine_');
+ const next=options[(angleIndex+1)%options.length];
+ toggle.textContent='切到'+(wine&&next==='overview'?'正面检查机位':cameraNames[next]);
+ q('#rightlabel').textContent=front?'Worker · 固定正面第三人称':angle==='detail'?'Worker · 固定抓握近景':angle==='eyes'?'Human ego · Worker 双眼':angle==='overview'?(wine?'Worker · 正面检查机位':'Worker · 固定操作全景'):(m.official_only?sourceLabel(m):'Worker · 数据集头部机位');
+ if(id!==media){const sameTask=active===m.key,time=sameTask?v.currentTime:0,resume=sameTask&&!v.paused;media=id;const data=document.getElementById('media-'+id).textContent;let chunks=[];for(let i=0;i<data.length;i+=262144){let bin=atob(data.slice(i,i+262144)),a=new Uint8Array(bin.length);for(let j=0;j<a.length;j++)a[j]=bin.charCodeAt(j);chunks.push(a)}let old=url;url=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));v.src=url;if(old)URL.revokeObjectURL(old);active=m.key;v.load();if(time>0||resume)v.addEventListener('loadedmetadata',()=>{if(media!==id)return;v.currentTime=Math.min(time,v.duration-1/30);if(resume)v.play().catch(()=>{});},{once:true});}q('#title').textContent=m.name;q('#details').textContent=[m.cat+' · '+(groups.get(m.cat).indexOf(m)+1)+' / '+groups.get(m.cat).length,m.key,m.episode,m.frames+' 帧','30 fps',!front&&m.config?.recorded_contact_visibility&&'交互期间指垫入镜 '+(100*m.config.recorded_contact_visibility.visible_fraction).toFixed(1)+'% · 最长连续出画 '+m.config.recorded_contact_visibility.longest_gap+' 帧',!front&&!m.config?.recorded_contact_visibility&&m.qa&&!m.qa.target_framing&&'接触点入镜 '+Math.round(100*(m.qa.framing[angle]??m.qa.framing[m.recorded_view]??m.qa.framing.aligned??m.qa.framing.tasks))+'%',!front&&!m.config?.recorded_contact_visibility&&angle!=='detail'&&m.qa?.target_framing&&'本次抓握的指垫入镜 '+Math.round(100*(m.qa.target_framing[angle]??m.qa.target_framing.aligned??m.qa.target_framing.tasks))+'%',m.qa&&'上臂轴向峰值 '+m.qa.humerus+'°',m.qa&&'腕部峰值 '+m.qa.step+'°/帧',!front&&m.qa&&(m.qa.site?m.qa.note:'抓握指尖偏移 P95 '+m.qa.drift+' mm'),m.grip&&'目标部位 · '+m.grip,(m.overview||m.detail)&&'物体按记录轨迹回放',m.detail&&'对握按皮肤与物体外壁的几何接触估算',wine&&(m.qa?.site?'本版未验证自由瓶抓持':'自由瓶抓持未通过')].filter(Boolean).join('  ·  ');for(const b of q('#tasks').children)b.setAttribute('aria-pressed',String(b.dataset.key===active))}
+function refresh(preferred) {
+  const term = q('#search').value.trim().toLowerCase();
+  const group = cat===null?pending:groups.get(cat);
+  reviewButton.setAttribute('aria-pressed',String(cat===null));
+  q('#search').placeholder=cat===null?'搜索待改进任务':'搜索本分区的任务或抓取部位';
+  q('#search').setAttribute('aria-label',q('#search').placeholder);
+  visible = group.filter(m => (m.key+' '+m.name+' '+(m.grip||'')).toLowerCase().includes(term));
+  q('#partname').textContent = (cat??'全部待改进任务')+' · '+(term ? visible.length+' / '+group.length : group.length)+' 项';
+  for (const tab of q('#parts').children) {
+    tab.setAttribute('aria-pressed', String(tab.dataset.cat === cat));
+  }
+  q('#tasks').replaceChildren(...visible.map(m => {
+    const b = button(m.name+(m.qa?.reasons.length?' · 待改进':''), m.key === active, () => display(m));
+    b.dataset.key = m.key;b.dataset.held=String(!!m.qa?.reasons.length);
+    b.title = m.key;
+    return b;
+  }));
+  q('#prev').disabled = q('#next').disabled = visible.length < 2;
+  if (visible.length) {
+    display(visible.find(m => m.key === (preferred || active)) || visible[0]);
+  } else {
+    q('#tasks').textContent = '本分区没有匹配的任务';
+  }
+}
+function frame(){if(!v.duration||!active)return;const n=all.find(x=>x.key===active).frames;q('#framecount').textContent=(Math.min(n-1,Math.round(v.currentTime*30))+1)+' / '+n+' 帧'}function stepFrame(d){if(!v.duration)return;v.pause();v.currentTime=Math.max(0,Math.min(v.duration-1/30,(Math.round(v.currentTime*30)+d)/30))}v.ontimeupdate=v.onloadedmetadata=frame;q('#backframe').onclick=()=>stepFrame(-1);q('#fwdframe').onclick=()=>stepFrame(1);function move(d){if(visible.length)display(visible[(visible.findIndex(x=>x.key===active)+d+visible.length)%visible.length])}
+q('#frontview').onclick=()=>{showFront=!showFront;display(all.find(x=>x.key===active));};
+q('#angle').onclick=()=>{const m=all.find(x=>x.key===active);angleIndex=(angleIndex+1)%cameraOptions(m).length;display(m)};q('#prev').onclick=()=>move(-1);q('#next').onclick=()=>move(1);q('#search').oninput=()=>refresh();document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,video')||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===','||e.key==='.'){e.preventDefault();stepFrame(e.key==='.'?1:-1)}if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});
+const [requestedTask,requestedAngle]=location.hash.slice(1).split('/');
+const initial=all.find(task=>task.key===requestedTask)||all.find(task=>task.key==='open_the_microwave_right_arm_part1')||all[0];
+showFront=Boolean(initial.front&&requestedAngle==='front');cat=initial.cat;refresh(initial.key);
+</script></html>

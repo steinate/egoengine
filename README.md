@@ -7,6 +7,17 @@
 `deps/blender_mmd_tools/`，原始 Worker 人体 IK 和渲染代码在 `work/human-natural-v4/`、`work/human41/`，
 可选动漫版本在 `work/anime-human-v1/`。
 
+## 当前代码与视频版本（2026-11-28）
+
+请先阅读 [代码位置、版本冻结与视频复现](docs/CODE_AND_REPRODUCTION.md)。
+当前 90 项复核版的主要实现位于 `work/a1-all-anatomy/`，逐任务配置和视频对应清单位于
+`provenance/releases/2026-11-28-local-review/`。历史部署教程保留在下文，不能当作当前
+90 项全部任务已通过异机重渲染的证明。跨 episode 包裹原型位于 `work/a1-generic-parcel/`，
+尚未通过验收，未替换人工通过的视频。
+
+RoboDojo 实验保留在 `work/robodojo-*`，不同 Harness 版本的结果不可混合统计；
+其中 V2 是历史自定义 Harness，不等同于之后的官方 Astra Harness 对照。
+
 ## 迁移前先确认复现目标
 
 新机器从公开来源重新安装、下载资产并生成配对 episode，使用

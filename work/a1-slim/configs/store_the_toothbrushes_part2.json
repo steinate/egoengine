@@ -1,0 +1,766 @@
+{
+ "key": "store_the_toothbrushes_part2",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/store_the_toothbrushes_part2/worker.npz",
+ "source_sha256": "e5fc75e7a08e960d7c4b926456b51b3f18d73e97d8649d406f00d523d60accbe",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/videos/chunk-000/images.rgb.head/episode_000028.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/data/chunk-000/episode_000028.parquet",
+ "source_frames": 611,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2",
+ "interaction_windows": [
+  {
+   "gripper_close": 138,
+   "motion_onset": 138,
+   "side": "L",
+   "object": "tooth_brush",
+   "start": 135,
+   "end_exclusive": 337
+  },
+  {
+   "gripper_close": 130,
+   "motion_onset": 130,
+   "side": "R",
+   "object": "tooth_paste",
+   "start": 127,
+   "end_exclusive": 522
+  }
+ ],
+ "matched_motion_path": "a1-idle-review/accepted/store_the_toothbrushes_part2",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/store_the_toothbrushes_part2",
+   "method": null,
+   "worker_sha256": "993cce996676b3d6494a954f750cae874a59aab7bedc9f45c61d970e2f2bc87f",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/store_the_toothbrushes_part2",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "08fcafc86f768722cc10fc73ecaf7fa88542ba2c447fd4c085f300c969db94b8",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/store_the_toothbrushes_part2",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "7a73e99e189796bd0ca4fcbea8b087f17616573d9be7a6d5a2ebaa47c41c1212",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/store_the_toothbrushes_part2",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+   "matches_release": true
+  }
+ ],
+ "solver_evidence": {
+  "skin-check.json": {
+   "before": {
+    "hold": 395,
+    "opposed": 17,
+    "patch_opposed": 303,
+    "thumb": 391,
+    "peak_mm": 3.59,
+    "p95_mm": 3.11
+   },
+   "after": {
+    "hold": 395,
+    "opposed": 97,
+    "patch_opposed": 393,
+    "thumb": 395,
+    "peak_mm": 3.22,
+    "p95_mm": 2.99
+   }
+  },
+  "asset-grip.json": {
+   "right_prim": "tooth_paste",
+   "right_asset": "/sim-oss/myData-A1/sim/official_sim_assets/basic/store_the_toothbrushes/omniobject3d-tooth_brush/omniobject3d-tooth_brush_013/Aligned_obj.usd",
+   "left_prim": "tooth_brush",
+   "left_asset": "/sim-oss/myData-A1/sim/official_sim_assets/basic/store_the_toothbrushes/omniobject3d-tooth_paste/omniobject3d-tooth_paste_036/Aligned_obj.usd",
+   "longitudinal_profile_m": [
+    [
+     0.0103,
+     0.0179
+    ],
+    [
+     0.0103,
+     0.0182
+    ],
+    [
+     0.0085,
+     0.0094
+    ],
+    [
+     0.014,
+     0.0133
+    ],
+    [
+     0.016,
+     0.0109
+    ],
+    [
+     0.0156,
+     0.0076
+    ],
+    [
+     0.0118,
+     0.0087
+    ],
+    [
+     0.0119,
+     0.0102
+    ],
+    [
+     0.0149,
+     0.0123
+    ],
+    [
+     0.0152,
+     0.0118
+    ]
+   ],
+   "contact_axis_fraction_p05_p50_p95": [
+    0.08508330555592439,
+    0.36828391472116456,
+    0.7373372469115974
+   ]
+  },
+  "side-validation.json": {
+   "info": {
+    "before": {
+     "wrist_mm": -5.824649357041279,
+     "palm_mm": -7.964655353102068,
+     "approach_mm": -7.781552443002584,
+     "entry_mm": [
+      60.2,
+      43.3,
+      18.3,
+      -1.5,
+      -10.2,
+      -8.0
+     ]
+    },
+    "after": {
+     "wrist_mm": 58.753341762078286,
+     "palm_mm": 50.47573579019175,
+     "approach_mm": 65.14744899276289,
+     "entry_mm": [
+      76.0,
+      59.6,
+      64.3,
+      68.1,
+      66.2,
+      50.5
+     ]
+    }
+   },
+   "limits": true,
+   "axes": 0.058,
+   "humerus": {
+    "L": 53.66252882790705,
+    "R": 47.12969665253246
+   },
+   "validation": {
+    "metric_revision": 2,
+    "key": "store_the_toothbrushes_part2",
+    "frames": 611,
+    "worker": "a13af1e15bb4a7cbd3aab170b02f5706fd2b01867baa3b14075ce950ac9d2002",
+    "eye_shift_mm": 0.0,
+    "world_wrist": {
+     "L": {
+      "world_step_deg": 6.187854423166433,
+      "world_half_second_deg": 65.98076764055816
+     },
+     "R": {
+      "world_step_deg": 6.9142422396550165,
+      "world_half_second_deg": 65.0061328636419
+     }
+    },
+    "contacts": [
+     {
+      "side": "L",
+      "begin": 135,
+      "end": 337,
+      "object": "tooth_brush",
+      "before_p95_mm": 3.995325064659116,
+      "after_p95_mm": 5.3776830673217715,
+      "gap_increase_p95_mm": 1.1044722586870142,
+      "worse_over_6mm_frames": 0
+     },
+     {
+      "side": "R",
+      "begin": 127,
+      "end": 522,
+      "object": "tooth_paste",
+      "before_p95_mm": 1.5456349253654467,
+      "after_p95_mm": 3.840810227394103,
+      "gap_increase_p95_mm": 3.8053572654724106,
+      "worse_over_6mm_frames": 3
+     }
+    ],
+    "missing": [],
+    "contact_p95_mm": 151.75007531867067,
+    "contact_peak_mm": 174.70775628148047,
+    "reasons": [
+     "contact landmark displacement"
+    ]
+   }
+  },
+  "table-validation.json": {
+   "old": {
+    "min_mm": 5.5231451988220215,
+    "penetration_over_3mm_frames": 0,
+    "pregrasp_mm": 5.6549906730651855
+   },
+   "new": {
+    "min_mm": -0.05930662155151367,
+    "penetration_over_3mm_frames": 0,
+    "pregrasp_mm": 6.112813949584961
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/fit.json"
+ },
+ "selected_method": "Contact-preserving Worker IK with body-side rest",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/fit.json",
+   "sha256": "2b6b9a1a32e21d61d350e2a2268a0830161cb07904025a26d7b23aee6fd9feeb"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/motion.npz",
+   "sha256": "965e77e7dc79a6ca2b27c52fb309a3a7d6519d41e724c8f921513d822b199fd6"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "3efee3eaecc1a7301b4ec3746ef1ded6c54ceee247715518ecd6181e50926fad",
+  "result_arrays": {
+   "local": "8bd4ff2513909116b17fefeb359c59d0e988d126b82fd741557ec4f44fe54094",
+   "world_transform": "7b96d41ad60d413c7edaf3af2a287dab03490e6c2a1b02f1bd1fae627cd1ab67",
+   "ego": "a978766cebcaf3ee04f823e12d0689370654cf4f74a49a7e680bbe578731a890",
+   "time": "9fcf14735afb467e56cf87a9ee16a97deb865e25b3b1ab68ddd636f643e35e38",
+   "source_frame": "df9ce8f78eefc1bdf5611cd8cf12e8b79ad22dc60da37fd693b34002c69a19fa"
+  },
+  "native_joint_indices": [
+   24,
+   25,
+   26,
+   27,
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "store_the_toothbrushes_part2",
+    "category": "basic_tasks",
+    "frames": 611,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-idle-review/accepted/store_the_toothbrushes_part2/worker.npz",
+    "worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/teeth2_matched",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/videos/chunk-000/images.rgb.head/episode_000028.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "611"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/data/chunk-000/episode_000028.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_24_lprb/2025-09-12_17_18_55_673252",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/teeth2_matched/trajectory.npz",
+    "convention": "generation camera2env_head in USD optical axes",
+    "crosscheck": {},
+    "K": [
+     323.3450127395618,
+     323.3450127395618,
+     319.55,
+     182.18
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9981714236726864,
+      -0.05331393553962589,
+      -0.028485667282326013,
+      0.0013321360597151194
+     ],
+     [
+      -0.01922297313735368,
+      -0.7267634162928759,
+      0.686618827328576,
+      -0.46836602001565797
+     ],
+     [
+      -0.05730869276997458,
+      -0.6848157131780673,
+      -0.7264593262650096,
+      1.142353132367134
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 1.0457493202746943e-05,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "ae28154c46352b4e4ea370168d02c77588570e315a388e7eade1f816d7a04f3f",
+   "stage_sha256": "7118115297d6d7b2a7f208a87c22654bafcb4e825d337a64daa761aadc4ee7c1",
+   "robot_sha256": "fe8fb13e0553422f06c4c03a13cd3b53308dc5d6b82a9f1eb27d97e0d0258ff6",
+   "video_sha256": "ee6d488ef0d7eafddc086b1b0e507f3090dd92cb2f9e980686f8ee5fef4ace17",
+   "frames": 611,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "store_the_toothbrushes_part2",
+    "category": "basic_tasks",
+    "frames": 611,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-slim/published/store_the_toothbrushes_part2/worker.npz",
+    "worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/store_the_toothbrushes_part2",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/teeth2_matched",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/videos/chunk-000/images.rgb.head/episode_000028.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "611"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/data/chunk-000/episode_000028.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_24_lprb/2025-09-12_17_18_55_673252",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     320.0,
+     42.99017864284269
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -1.0,
+      -0.0,
+      -0.0,
+      -0.06045020744204521
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      2.3040684193372725
+     ],
+     [
+      0.0,
+      -1.0,
+      -0.0,
+      1.2272102632139625
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 611,
+   "camera_sha256": "82fa9338cc7af5822bc81d2578b17636c7df385a6512141ab93846eabb342510",
+   "stage_sha256": "7118115297d6d7b2a7f208a87c22654bafcb4e825d337a64daa761aadc4ee7c1",
+   "robot_sha256": "fe8fb13e0553422f06c4c03a13cd3b53308dc5d6b82a9f1eb27d97e0d0258ff6",
+   "video_sha256": "d77f0600862529cdfe81aa92773917a8e34493fe0246dcbd54d8e9e2357b35ad",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+    "rendered_worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+    "source_camera_sha256": "ae28154c46352b4e4ea370168d02c77588570e315a388e7eade1f816d7a04f3f",
+    "frames": 611,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9992870332457707,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      -0.8009680175781246,
+      -0.42455065319824187,
+      0.6672102632139625
+     ],
+     [
+      0.8009680175781253,
+      -0.42455065319824187,
+      0.6672102632139625
+     ],
+     [
+      0.8009680175781253,
+      0.4245506531982424,
+      0.6672102632139625
+     ],
+     [
+      -0.8009680175781246,
+      0.4245506531982424,
+      0.6672102632139625
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     54.799999999999955,
+     50.01221577230507,
+     585.2,
+     309.98778422769493
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+  "source_sha256": "e5fc75e7a08e960d7c4b926456b51b3f18d73e97d8649d406f00d523d60accbe",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-grasp-side",
+  "method": "object-relative ipsilateral grasp",
+  "selected_checkpoint": "a1-idle-review/accepted/store_the_toothbrushes_part2",
+  "contact_events": [
+   {
+    "gripper_close": 138,
+    "motion_onset": 138,
+    "side": "L",
+    "object": "tooth_brush",
+    "start": 135,
+    "end_exclusive": 337
+   },
+   {
+    "gripper_close": 130,
+    "motion_onset": 130,
+    "side": "R",
+    "object": "tooth_paste",
+    "start": 127,
+    "end_exclusive": 522
+   }
+  ],
+  "prior_checkpoint": "a1-grasp-side/patched/final/store_the_toothbrushes_part2",
+  "idle_arm_pass": {
+   "input_worker": "a13af1e15bb4a7cbd3aab170b02f5706fd2b01867baa3b14075ce950ac9d2002",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  }
+ },
+ "validation": {
+  "worker": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 0.6130653266331658
+  },
+  "publish": true,
+  "review_reasons": [
+   "body refit pending",
+   "official hold crop"
+  ]
+ },
+ "replay_command": "python3 replay.py store_the_toothbrushes_part2 --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py store_the_toothbrushes_part2 --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "e5fc75e7a08e960d7c4b926456b51b3f18d73e97d8649d406f00d523d60accbe",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "3efee3eaecc1a7301b4ec3746ef1ded6c54ceee247715518ecd6181e50926fad",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "store_the_toothbrushes_part2",
+  "frames": 611,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      135,
+      337
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      13
+     ],
+     [
+      458,
+      611
+     ]
+    ],
+    "transition": [
+     [
+      13,
+      124
+     ],
+     [
+      347,
+      458
+     ]
+    ],
+    "tested_frames": 166,
+    "protected": 223,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 112,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.28313492917108485,
+     0.24725464743011055,
+     -1.3837817889077977,
+     0.5089166561850024,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.03154888213759399,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 5.843961611862701,
+    "half": 64.89393357683903,
+    "twist": 33.85567473734335,
+    "axes": 0.058
+   },
+   "R": {
+    "contacts": [
+     [
+      127,
+      522
+     ]
+    ],
+    "parked": [],
+    "transition": [
+     [
+      0,
+      116
+     ],
+     [
+      532,
+      611
+     ]
+    ],
+    "tested_frames": 0,
+    "protected": 416,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 165,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.2760154697484417,
+     -0.24096995757831977,
+     1.3853757979147088,
+     0.48261302815816187,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": 0.013064387158952862,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 6.9142422396550165,
+    "half": 60.508358710072535,
+    "twist": 36.3608759354743,
+    "axes": 0.058
+   }
+  },
+  "accepted": true,
+  "previous_worker": "a13af1e15bb4a7cbd3aab170b02f5706fd2b01867baa3b14075ce950ac9d2002",
+  "worker": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 166,
+     "old_frames_with_vertex_in_frustum": 166,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  }
+ },
+ "body_contact_review": {
+  "current_page": "last published motion",
+  "pending_new_solution": true,
+  "prior_collision": {
+   "Lhand": {
+    "peak_mm": 61.94,
+    "worst": 377,
+    "severe_frames": 31,
+    "over_10mm": 51
+   },
+   "Lforearm": {
+    "peak_mm": 44.87,
+    "worst": 380,
+    "severe_frames": 17,
+    "over_10mm": 23
+   },
+   "Rhand": {
+    "peak_mm": 72.69,
+    "worst": 609,
+    "severe_frames": 11,
+    "over_10mm": 12
+   },
+   "Rforearm": {
+    "peak_mm": 9.75,
+    "worst": 609,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "ae28154c46352b4e4ea370168d02c77588570e315a388e7eade1f816d7a04f3f",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/teeth2_matched/trajectory.npz",
+  "convention": "generation camera2env_head in USD optical axes",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/store_the_toothbrushes_part2/data/chunk-000/episode_000028.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "1c505fa820153134fb5abd30ba3365398aa4473c0241c765c87e7efb909bd94d",
+  "events": [
+   {
+    "side": "L",
+    "begin": 135,
+    "end": 337,
+    "pad_visible_frames": 202,
+    "frames": 202,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "R",
+    "begin": 127,
+    "end": 522,
+    "pad_visible_frames": 165,
+    "frames": 395,
+    "longest_out_of_frame": 198,
+    "outside_ranges": [
+     [
+      162,
+      360
+     ],
+     [
+      361,
+      364
+     ],
+     [
+      365,
+      394
+     ]
+    ]
+   }
+  ],
+  "visible_fraction": 0.6147403685092128,
+  "longest_gap": 198
+ }
+}

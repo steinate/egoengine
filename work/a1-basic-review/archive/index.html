@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InternData-A1 · 人手演示检阅</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--panel:#182326;--line:#35494b;--muted:#adc0bd;--accent:#d0ea9b;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:#edf3f1}*{box-sizing:border-box}body{margin:0}main{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,52px) 42px}header,.bar,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:1.5rem}h2{font-size:1.24rem}small,.meta,summary,output{color:var(--muted)}nav,.options{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}button,input{font:inherit;color:inherit;padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:#1c2a2d}button{cursor:pointer}button:hover{border-color:#99c3b5}button[aria-pressed=true]{background:var(--accent);color:#10271a;border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#groups{margin:14px 0}.catalog{display:grid;grid-template-columns:minmax(190px,238px) minmax(0,1fr);gap:20px}.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;align-self:start}.sidebar input{width:100%;background:var(--bg)}#tasks{max-height:66vh;overflow:auto;flex-direction:column;flex-wrap:nowrap;margin-bottom:0}#tasks button{text-align:left;padding:5px 8px}article{min-width:0}#variants button,#marks button{font-size:.9rem}.meta{font-size:.9rem}.panel{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#101719;margin:8px 0}.labels{display:flex;justify-content:space-around;gap:8px;padding:5px 8px;background:var(--panel);font-size:.92rem}.labels span{flex:1;text-align:center}.labels span+span{border-left:1px solid var(--line)}video{width:100%;max-height:63vh;display:block;background:#090e10}.bar{margin:10px 0}.note{color:#e7cc9f}#diagnosis{margin:9px 0}#marks{display:flex;gap:8px}details{margin-top:12px}summary{cursor:pointer}code{overflow-wrap:anywhere}output{font-variant-numeric:tabular-nums}#none{margin:6px 0;color:var(--muted)}@media(max-width:760px){.catalog{display:block}.sidebar{margin-bottom:12px}#tasks{flex-direction:row;flex-wrap:wrap;max-height:155px}.panel video{max-height:50vh}.bar span{font-size:.85rem}}
+</style><main>
+<header><h1>机械臂与 Human ego</h1><span id="counts" class="meta"></span></header>
+<nav id="groups" aria-label="选择数据批次"></nav>
+<div class="catalog"><aside class="sidebar"><input id="filter" type="search" aria-label="按名称或英文标识查找任务" placeholder="查找全部任务"><nav id="tasks" aria-label="选择任务"></nav><p id="none" hidden>没有匹配的任务。</p></aside>
+<article><div class="bar"><h2 id="title"></h2><small id="position"></small></div>
+<div id="views" class="options" aria-label="选择视角类型"></div><div id="variants" class="options" aria-label="选择录像版本与视角"></div>
+<div id="meta" class="meta"></div><div class="panel"><div class="labels" id="labels"></div><video id="clip" controls playsinline muted preload="metadata"></video></div>
+<div class="bar"><div class="line"><button id="prev">上一任务 P</button><button id="next">下一任务 N</button></div><div class="line"><button id="back">上一帧</button><output id="frame"></output><button id="forward">下一帧</button></div></div>
+<p id="error" class="note" role="alert" hidden></p><p id="diagnosis"></p><div id="marks"></div>
+<div id="related" class="options"></div><details><summary>片源与核验记录</summary><p id="origin"></p><p id="instruction"></p><p id="hash" class="meta"></p></details></article></div></main>
+<script>
+'use strict';
+const rows=/*ROWS*/[], groups=/*GROUPS*/[], $=id=>document.getElementById(id), clip=$('clip');
+const files=new Map(); let group=groups[0], active, scope=[], autoplay=false;
+function element(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function button(parent,text,pressed,onClick){let b=element('button',text);b.setAttribute('aria-pressed',pressed);b.onclick=onClick;parent.append(b);return b}
+function matched(r,q){return (r.name+' '+r.key+' '+r.group+' '+r.version).toLowerCase().includes(q)}
+function lists(){
+ const q=$('filter').value.trim().toLowerCase();scope=[];const seen=new Set();
+ for(const r of rows){if(q?!matched(r,q):r.group!==group)continue;const id=r.group+'|'+r.key;if(!seen.has(id)){seen.add(id);scope.push(r)}}
+ $('groups').replaceChildren();for(const g of groups)button($('groups'),g+'　'+new Set(rows.filter(r=>r.group===g).map(r=>r.key)).size,!q&&g===group,()=>{group=g;$('filter').value='';const r=rows.find(r=>r.group===g);select(r,false)});
+ $('tasks').replaceChildren();for(const t of scope){const selected=active&&active.group===t.group&&active.key===t.key;button($('tasks'),(q?t.group+' · ':'')+t.name,selected,()=>select(t,true))}
+ $('none').hidden=!!scope.length;
+}
+function viewType(r){
+ if(r.panels.length===3)return '三视角';
+ if(r.panels.length===2)return '同步对照';
+ if(r.panels[0]==='Human ego')return '第一人称';
+ if(r.panels[0].includes('试验')||r.panels[0].includes('验证'))return '验证录像';
+ return '外部与局部视角';
+}
+function setSrc(r,play){const url=files.get(r.media);if(!url)return;clip.src=url;clip.load();if(play)clip.play().catch(()=>{})}
+function select(r,play){if(!r)return;active=r;group=r.group;autoplay=play;lists();
+ const vs=rows.filter(t=>t.key===r.key&&t.group===r.group);
+ const types=[...new Set(vs.map(viewType))];$('views').replaceChildren();
+ if(types.length>1)for(const type of types)button($('views'),type,viewType(r)===type,()=>select(vs.find(v=>viewType(v)===type),false));
+ $('variants').replaceChildren();for(const v of vs.filter(v=>viewType(v)===viewType(r)))button($('variants'),v.version,v===active,()=>select(v,true));
+ $('related').replaceChildren();
+ for(const g of groups){const peer=g!==r.group&&rows.find(v=>v.group===g&&v.key===r.key);if(peer)button($('related'),'查看同任务 · '+g,false,()=>select(peer,false));}
+ clip.style.aspectRatio=r.width+' / '+r.height;
+ $('title').textContent=r.name;$('position').textContent=r.group+' · '+vs.length+' 个录像版本或视角';
+ $('meta').textContent=r.frames+' 帧 · '+Number(r.fps.toFixed(2))+' fps'+(r.group==='基础操作 · 本轮'?' · 本轮已收录 '+rows.filter(v=>v.group===r.group).length+' / 35，完整验收通过 0 条':'')+(r.episode==null?'':' · Episode '+r.episode);
+ $('labels').replaceChildren(...r.panels.map(p=>element('span',p)));$('diagnosis').textContent=r.note||'历史转换录像，物理验收状态未在本页核实。';
+ $('marks').replaceChildren();for(const [name,i] of r.marks||[])button($('marks'),name+' · 帧 '+i,false,()=>seek(i));
+ $('instruction').textContent=[r.instruction,r.source_note].filter(Boolean).join(' · ');$('origin').textContent=r.origin;$('hash').textContent='视频 SHA-256　'+r.sha;$('frame').textContent='0 / '+(r.frames-1);$('error').hidden=true;
+ if(!files.has(r.media)){clip.removeAttribute('src');clip.load()}else setSrc(r,play);
+}
+function frame(){return Math.max(0,Math.min(active.frames-1,Math.floor(clip.currentTime*active.fps+.0001)))}
+function seek(f){if(!active||clip.readyState===0)return;clip.pause();clip.currentTime=(Math.max(0,Math.min(active.frames-1,f))+.1)/active.fps}
+function move(delta){if(!scope.length)return;const i=scope.findIndex(t=>t.key===active.key&&t.group===active.group);const r=scope[(Math.max(i,0)+delta+scope.length)%scope.length];select(r,true);$('tasks').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})}
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('back').onclick=()=>seek(frame()-1);$('forward').onclick=()=>seek(frame()+1);
+$('filter').oninput=lists;clip.ontimeupdate=()=>{if(active)$('frame').textContent=frame()+' / '+(active.frames-1)};clip.onerror=()=>{if(clip.hasAttribute('src')){$('error').textContent='浏览器未能解码此视频。';$('error').hidden=false}};
+document.addEventListener('keydown',e=>{if(e.target===$('filter')||e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;const fn={KeyN:()=>move(1),KeyP:()=>move(-1),BracketLeft:()=>seek(frame()-1),BracketRight:()=>seek(frame()+1)}[e.code];if(fn){e.preventDefault();fn()}});
+function receive(id){const script=document.currentScript,node=script.previousElementSibling;const s=node.textContent;const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));files.set(id,URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})));node.remove();script.remove();if(active.media===id)setSrc(active,autoplay)}
+const hash=new URLSearchParams(location.hash.slice(1));select(rows.find(r=>r.key===hash.get('task')&&(!hash.has('group')||r.group===hash.get('group')))||rows.find(r=>r.group===groups[0]&&r.key==='insert_the_flower_in_vase_left_arm')||rows[0],false);
+$('counts').textContent=groups.length+' 个分组 · '+new Set(rows.map(r=>r.sha)).size+' 段录像';
+</script>
+<!--MEDIA-->
+</html>

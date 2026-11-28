@@ -1,0 +1,19 @@
+InternData-A1 随机化 Human Ego 并行生成
+
+已部署服务器
+cd /mnt/data/pengjiaqi/egoengine-workspace/run
+bash run_env41.sh "$PWD/a1-domain-batch/batch.py" --seeds 0:10 --gpus 0 --workers-per-gpu 2
+0:10 取 0 至 9，每个 seed 生成左手挂杯、右手插笔各一条，共 20 条。同一条内机位、桌面、背景、灯光和人物固定。GPU 进程独立，默认每张 GPU 启动一个；本机 RTX 4090 已实测同卡两个进程。多卡用 --gpus 0 1，请使用当前机器实际可用的 Isaac GPU 编号。
+
+选择任务与重试
+bash run_env41.sh "$PWD/a1-domain-batch/batch.py" --tasks hang_the_cup_on_rack_left_arm --seeds 16 19 --retries 1
+--retries 1 表示本次失败后再试一次。整批结束会写 batch-*.json；有失败时进程返回非零。中断后用相同命令重跑，校验通过的已完成项跳过，未完成的单条从头渲染。每条任务有独立锁，可安全重跑同一输出目录。
+
+视频、配置与日志
+默认输出在 a1-domain-batch/batches/seed-种子/任务/current/。human_ego.mp4 是纯第一人称，pair.mp4 是原始机械臂录像与增强人手的同步双栏。input.json 和 extrinsics.npz 保存采样结果和逐帧标定，pose.npz 链接到项目已有的人体动作，render.json 与 complete.json 是校验记录。每条任务目录保留独立运行日志，current 只在该条视频验收通过后更新。--output 可指定另一个输出根目录。训练与数据集用途需使用取得相应用途授权的人体资产。
+
+添加已完成重定向的同结构任务
+--task-config 读取 JSON 对象，例如 {"my_task":["r",120,295]}，使用零起始帧，截止帧不含在抓持阶段中。用 --tasks my_task 选中它。需要事先准备 a1-renderpeople-sample/preview/{carla,eric}/my_task 下的 input.json、pose.npz 和 extrinsics.npz，并提供其中引用的场景、原机械臂录像及物体轨迹。目前渲染器适配这套桌面、两个 oo3d 操作物体、单只活动手的回放。其他场景结构需新增适配并校验。当前内置并验证的是挂杯、插笔。
+
+在另一套已迁移的同结构工作区部署
+将此目录中的 batch.py、variants.py、visibility.py、render.py、scene_variation.py 复制到 run/a1-domain-batch/。在该目录创建 assets -> ../a1-renderpeople-sample/assets 和 sample_skin.py -> ../a1-renderpeople-sample/sample_skin.py 的符号链接。使用项目的 run_env41.sh 环境，官方贴图库位置可由 --library 指定。ffmpeg、ffprobe 沿用迁移工作区 egoengine/work/robodojo-human/media-bin/ 内的版本。

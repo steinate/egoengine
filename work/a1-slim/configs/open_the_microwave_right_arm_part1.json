@@ -1,0 +1,2250 @@
+{
+ "key": "open_the_microwave_right_arm_part1",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-refinement/open_the_microwave_right_arm_part1-stable-front-after/worker.npz",
+ "source_sha256": "e0da8e7bf9baf686d0c0c590dae3d4acbb521ccdb279d9e987945bda8e6f3e04",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/lift2/Open_v_with_right_arm_0722_gr_v3/microwave_gr/0000021/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+ "source_frames": 267,
+ "category": "articulation_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "start": 127,
+   "end_exclusive": 267,
+   "side": "right",
+   "mode": "handle",
+   "link": "link0",
+   "digits": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/open_the_microwave_right_arm_part1",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/open_the_microwave_right_arm_part1",
+   "method": null,
+   "worker_sha256": "accdaf73808eb9fe3704190f9f4d7f1e7fa8e3f2de7a0ee00b0354332e37e221",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/open_the_microwave_right_arm_part1",
+   "method": {
+    "L": "feasible closest solution",
+    "R": "contact IK"
+   },
+   "worker_sha256": "4ff3d6e5f428161ea9d85a2e213439e76d15018f2026c9e618157348d489be7c",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-microwave-family/final/open_the_microwave_right_arm_part1",
+   "method": "Surface-aware wrist clearance path with bounded native arm IK",
+   "worker_sha256": "bd3eab54170ee3cffbd3f64b73c6e4656be63e89d64385c5bec134d6b0e07cef",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/open_the_microwave_right_arm_part1",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "bd1da017ea0dae9645c718ff8beda6bae61d99c39b611223a1b4e6b273f2f884",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/open_the_microwave_right_arm_part1",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95"
+  }
+ ],
+ "solver_evidence": {
+  "door_audit": {
+   "excluded_web_views": [],
+   "key": "open_the_microwave_right_arm_part1",
+   "status": "修正并通过",
+   "trial": "W",
+   "failed": [],
+   "before": {
+    "longest_contact_gap_frames": 15,
+    "key": "open_the_microwave_right_arm_part1",
+    "side": "R",
+    "kind": "handle",
+    "window": [
+     127,
+     267
+    ],
+    "frames": 267,
+    "hold": 140,
+    "contact_frames": 88,
+    "contact_fraction": 0.6285714285714286,
+    "per_digit": [
+     138,
+     41,
+     89
+    ],
+    "peak_panel_or_rod_depth_mm": 12.25059588706011,
+    "held_p95_depth_mm": 12.24641921957001,
+    "peak_pad_target_mm": 27.15498409604469,
+    "elbow_lateral_min_cm": 27.463647723197937,
+    "humeral_twist_deg": 56.78410998037651,
+    "wrist_step_deg": 5.453609758140979,
+    "wrist_half_second_deg": 31.642474014051388,
+    "bad_joints": [],
+    "axes_excess_deg": 0,
+    "framed_contacts": {
+     "tasks": 0.6285714285714286
+    },
+    "handle_shell_depth_mm": 5.665280818939209
+   },
+   "before_views": {
+    "tasks": {
+     "frames": 267,
+     "target_any_visible_fraction": 1.0,
+     "target_in_frame_fraction": 1.0,
+     "side": "R",
+     "view": "tasks",
+     "window": [
+      127,
+      267
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.0,
+     "worst_sleeve_over_door": 0.0,
+     "max_held_sleeve_fraction": 0.01470920138888889,
+     "disconnected_right_hand_frames": 61,
+     "min_right_hand_pixels": 0,
+     "min_held_right_hand_pixels": 3290,
+     "max_sleeve_fraction": 0.0,
+     "max_sleeve_over_door_fraction": 0.0,
+     "min_visible_door_pixels": 29976,
+     "hand_or_door_invisible": 61,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 0.6285714285714286
+    }
+   },
+   "assessed": {
+    "longest_contact_gap_frames": 1,
+    "key": "open_the_microwave_right_arm_part1",
+    "side": "R",
+    "kind": "handle",
+    "window": [
+     76,
+     267
+    ],
+    "frames": 267,
+    "hold": 191,
+    "contact_frames": 190,
+    "contact_fraction": 0.9947643979057592,
+    "per_digit": [
+     190,
+     190,
+     189
+    ],
+    "peak_panel_or_rod_depth_mm": 2.244101531922912,
+    "held_p95_depth_mm": 1.324378628035197,
+    "peak_pad_target_mm": 22.09581257925143,
+    "elbow_lateral_min_cm": 14.218604564666748,
+    "humeral_twist_deg": 56.53636159429536,
+    "wrist_step_deg": 2.7711510414340292,
+    "wrist_half_second_deg": 20.495608253515694,
+    "bad_joints": [],
+    "axes_excess_deg": 0.033,
+    "framed_contacts": {
+     "tasks": 0.9947643979057592
+    },
+    "handle_shell_depth_mm": 2.4435431957244873
+   },
+   "assessed_views": {
+    "tasks": {
+     "frames": 267,
+     "target_any_visible_fraction": 1.0,
+     "target_in_frame_fraction": 1.0,
+     "side": "R",
+     "view": "tasks",
+     "window": [
+      76,
+      267
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.0,
+     "worst_sleeve_over_door": 0.0,
+     "max_held_sleeve_fraction": 0.01470920138888889,
+     "disconnected_right_hand_frames": 0,
+     "min_right_hand_pixels": 3,
+     "min_held_right_hand_pixels": 4131,
+     "max_sleeve_fraction": 0.0,
+     "max_sleeve_over_door_fraction": 0.0,
+     "min_visible_door_pixels": 30646,
+     "hand_or_door_invisible": 0,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 0.9947643979057592
+    }
+   },
+   "criteria": {
+    "mesh_contact_distance_mm": 4.5,
+    "site_radius_mm": 17,
+    "penetration_limit_mm": 3,
+    "minimum_grasp_fraction": 0.95,
+    "longest_contact_gap_frames": 4,
+    "minimum_elbow_offset_cm": 10,
+    "humeral_twist_max_deg": 67,
+    "wrist_max_deg_per_frame": 5,
+    "wrist_max_deg_in_half_second": 50,
+    "camera_margin_px": 12,
+    "minimum_contact_framing_fraction": 0.95,
+    "minimum_target_visible_fraction": 0.95,
+    "maximum_sleeve_screen_fraction": 0.35,
+    "maximum_sleeve_door_fraction": 0.55
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1/scene-check.json",
+   "sha256": "b5102e4d73275a8b931d6540e268ab2248c72678118913605545b04f4d1fc21d"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "78d7f3170c2b217527ce20f4703b0a8acae4261934f2774e95035c280dc91661",
+  "result_arrays": {
+   "local": "fd8ce33862fe40f02f2867de41d1745312245b91618b06b08a4b647c65587974",
+   "world_transform": "5c4271cff28dacf93890149f08398bf729092352937433da61af638d4f996ff0",
+   "ego": "5a73e2cee4985e6a10edb9bee858bed7fc9fa684029442a9c740d89f43895394",
+   "front": "33593078d07d6a3fbeb276a7f6a39caec3624b2e2a6c77d26c88c271aff65957",
+   "source_frame": "53745e9c78052f79b14e3ddeb9a06a5f9e817169ff2502cdbae997737b6b42b9",
+   "time": "8a0a3a877e5d4e0e4a3b941434ca0f039d44d53d071ee2995a1d41514352a6f9"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "open_the_microwave_right_arm_part1",
+    "category": "articulation_tasks",
+    "frames": 267,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/open_the_microwave_right_arm_part1/worker.npz",
+    "worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Open_v_with_right_arm_0722_gr_v3/microwave_gr/0000021/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "267"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Open_v_with_right_arm_0722_gr_v3/microwave_gr/0000021",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 2.8112169474521338e-08,
+     "max_axis_error": 1.0072104457414799e-07
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9909527178454303,
+      -0.12099704340011971,
+      -0.058072596663005946,
+      0.014839077834039928
+     ],
+     [
+      -0.05318068153396137,
+      -0.7512758037062315,
+      0.6578422925573718,
+      -0.4494189023971558
+     ],
+     [
+      -0.12322550915430622,
+      -0.648802267454411,
+      -0.7509135047658128,
+      1.2542887330055235
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 1.1068656085974812e-05,
+    "ego_mesh": "right_sleeve",
+    "sleeve_start": 0.4,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "3bfbcfbb4c6f068e6530fa063cd5be8aa08f460eb509859a264ff7908ed2423f",
+   "stage_sha256": "db70891ab272ccd2cea8a113a9461512ba633965b562b4b25ef5f7871f89b983",
+   "robot_sha256": "4f315ee1452ceed26333808480204c3e8dff1e8ad4f5b6d98f63632d008ca89c",
+   "video_sha256": "16632a55bc6d8225814318b7f0d4ebcc155d46100f04481c68fd86e239451469",
+   "frames": 267,
+   "microwave_review": {
+    "shown_on_web": true,
+    "pose": "修正并通过"
+   },
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "open_the_microwave_right_arm_part1",
+    "category": "articulation_tasks",
+    "frames": 267,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/open_the_microwave_right_arm_part1/worker.npz",
+    "worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_open_the_microwave_right_arm_part1",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Open_v_with_right_arm_0722_gr_v3/microwave_gr/0000021/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "267"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Open_v_with_right_arm_0722_gr_v3/microwave_gr/0000021",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     524.7994569929248,
+     524.7994569929248,
+     320.0,
+     -123.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999919292293,
+      -0.0,
+      -0.0001270493663149297,
+      -0.0033424038377321847
+     ],
+     [
+      0.00012704936631492973,
+      -0.0,
+      -0.9999999919292292,
+      2.1597188684175657
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      2.409299029278116
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 267,
+   "camera_sha256": "9868080738ebe15c151a3f17be9ee766c20335b699b5cec850e29dcb130ae503",
+   "stage_sha256": "db70891ab272ccd2cea8a113a9461512ba633965b562b4b25ef5f7871f89b983",
+   "robot_sha256": "4f315ee1452ceed26333808480204c3e8dff1e8ad4f5b6d98f63632d008ca89c",
+   "video_sha256": "3daf76e121962fc309044826adc21c13f3b32dc00712a302a5d232836ea28304",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+    "rendered_worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+    "source_camera_sha256": "3bfbcfbb4c6f068e6530fa063cd5be8aa08f460eb509859a264ff7908ed2423f",
+    "frames": 267,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 0.9999999999999999,
+    "worker_facing_alignment": 0.9963122663997533,
+    "subject": "head, elbows, hands and tabletop",
+    "camera_height_above_table_m": 1.6399999999999997,
+    "table_source": "/World/Table",
+    "world_corners": [
+     [
+      -0.8002015915765076,
+      -0.42156471422676894,
+      0.7692990292781161
+     ],
+     [
+      0.7976843825116484,
+      -0.4217677246288588,
+      0.7692990292781161
+     ],
+     [
+      0.7977913957858307,
+      0.4205290645847175,
+      0.7692990292781161
+     ],
+     [
+      -0.8000945783023253,
+      0.42073207498680737,
+      0.7692990292781161
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999996,
+    "pixel_bounds": [
+     141.5681846224055,
+     52.664445534981525,
+     498.4318153775945,
+     307.3355544650185
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+  "source_sha256": "e0da8e7bf9baf686d0c0c590dae3d4acbb521ccdb279d9e987945bda8e6f3e04",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-microwave-family",
+  "method": "Surface-aware wrist clearance path with bounded native arm IK",
+  "selected_checkpoint": "a1-body-contact/final/open_the_microwave_right_arm_part1",
+  "contact_events": [
+   {
+    "start": 127,
+    "end_exclusive": 267,
+    "side": "right",
+    "mode": "handle",
+    "link": "link0",
+    "digits": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "parameters": {
+   "seed_sha256": "4ff3d6e5f428161ea9d85a2e213439e76d15018f2026c9e618157348d489be7c",
+   "patch": {
+    "key": "open_the_microwave_right_arm_part1",
+    "kind": "handle",
+    "slots": [
+     0,
+     1,
+     2
+    ],
+    "window": [
+     76,
+     267
+    ],
+    "side": "R",
+    "surface_targets": [
+     [
+      0.29612485180627257,
+      0.056740175848678256,
+      0.10964671494458306
+     ],
+     [
+      0.29512485180627257,
+      0.04303421736087897,
+      0.10964671494458306
+     ],
+     [
+      0.29712485180627257,
+      0.04324472811774552,
+      0.09564671494458304
+     ]
+    ],
+    "mesh_size": [
+     0.3168910797654738,
+     0.057175692736635815,
+     0.23042596813337668
+    ],
+    "axis": "hinge to free edge, outward, upwards"
+   },
+   "variant": "W",
+   "method": "Surface-aware wrist clearance path with bounded native arm IK",
+   "parent_trial": "V",
+   "parent_sha256": "266c31774ef847252bb4ce925e26f0219b72cac2aad2f6e81842d35f30b002a3",
+   "anchor_frame": 207,
+   "anchor_rank": 0,
+   "wrist_in_door_frame": [
+    [
+     0.35185815783352786,
+     -0.4657188081827844,
+     -0.8119740259902837,
+     0.40588300968721314
+    ],
+    [
+     -0.235184386905082,
+     -0.883602738044545,
+     0.4048883173409869,
+     0.13666018583747863
+    ],
+    [
+     0.9060265239074808,
+     -0.04850040915317892,
+     0.4204326701705119,
+     0.14224580985445545
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "approach": "uniform wrist path length including rotation",
+   "smoothing_strength": 1.0,
+   "clearance_scale": 1.0,
+   "door_frame_displacement": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.7784578400330293e-07,
+     1.635690569909927e-07,
+     -1.3204264928121046e-08
+    ],
+    [
+     2.2485930390318122e-06,
+     1.7678269159828682e-06,
+     -1.6888595194010549e-07
+    ],
+    [
+     1.6081746074962546e-05,
+     1.1244047917834937e-05,
+     -1.2168889015215866e-06
+    ],
+    [
+     6.843000050143857e-05,
+     3.873405806357317e-05,
+     -5.236827305649594e-06
+    ],
+    [
+     0.00017568272470616422,
+     6.616759534634016e-05,
+     -1.365944735374767e-05
+    ],
+    [
+     0.0010203371710886026,
+     0.0005047250347547229,
+     -7.855461516597058e-05
+    ],
+    [
+     0.0008877665026120915,
+     -0.0005034138687726439,
+     -7.443134383734425e-05
+    ],
+    [
+     0.00016350146067154234,
+     -6.691750421418746e-05,
+     -1.3541654835571736e-05
+    ],
+    [
+     6.131309715122787e-05,
+     -3.902090958456423e-05,
+     -5.1680070284720066e-06
+    ],
+    [
+     1.4017322215618278e-05,
+     -1.1310594529375548e-05,
+     -1.1969259744982922e-06
+    ],
+    [
+     1.924130631665023e-06,
+     -1.7770524713555264e-06,
+     -1.657484085859403e-07
+    ],
+    [
+     1.4783696276504246e-07,
+     -1.6428911526739638e-07,
+     -1.2914080378217242e-08
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.1243472147689497e-08,
+     -2.1123965560669415e-07,
+     0.0
+    ],
+    [
+     -9.477501231498582e-08,
+     -2.3030745513465095e-06,
+     -1.9101893930248313e-08
+    ],
+    [
+     -4.5700840935329277e-07,
+     -1.5069761953433961e-05,
+     -2.390241395225812e-07
+    ],
+    [
+     -5.231713641321865e-07,
+     -5.503859496850938e-05,
+     -1.6949928846474848e-06
+    ],
+    [
+     3.7574674310235337e-06,
+     -0.00011360124376110998,
+     -7.115082568949168e-06
+    ],
+    [
+     -6.964186588365265e-06,
+     -0.0007589458042248274,
+     -2.609093324068818e-05
+    ],
+    [
+     0.0001231737855381076,
+     0.0004014713562181773,
+     -7.731552457585793e-05
+    ],
+    [
+     1.7165379278749943e-05,
+     -0.000848855352245631,
+     -6.980194013724689e-05
+    ],
+    [
+     -4.975779626479638e-05,
+     0.0008970115269454677,
+     -1.3166337552921343e-05
+    ],
+    [
+     -8.840127374093213e-06,
+     0.00012057978401910922,
+     -3.709623332292307e-06
+    ],
+    [
+     -4.731488018542135e-06,
+     6.769052845932515e-05,
+     -3.895567818535633e-07
+    ],
+    [
+     -1.2732913030170921e-06,
+     1.953581856991799e-05,
+     5.491928191634534e-08
+    ],
+    [
+     -1.9216527031585276e-07,
+     3.0628365548520236e-06,
+     2.063389622258837e-08
+    ],
+    [
+     -1.6268325268044865e-08,
+     2.857175481761967e-07,
+     2.8802331056147426e-09
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "local_rate_deg_per_frame": 3.96
+  },
+  "seed_archive": "solver-seed.npz",
+  "lineage": "lineage.json",
+  "regenerate": [
+   [
+    "solve_family.py",
+    "open_the_microwave_right_arm_part1",
+    "B"
+   ],
+   [
+    "clear_skin.py",
+    "open_the_microwave_right_arm_part1",
+    "B",
+    "C"
+   ],
+   [
+    "transport.py",
+    "open_the_microwave_right_arm_part1",
+    "C",
+    "I",
+    "0"
+   ],
+   [
+    "finish_motion.py",
+    "open_the_microwave_right_arm_part1",
+    "I",
+    "S",
+    "1.0"
+   ],
+   [
+    "clearance_path.py",
+    "open_the_microwave_right_arm_part1",
+    "S",
+    "T",
+    "1.0"
+   ],
+   [
+    "clearance_path.py",
+    "open_the_microwave_right_arm_part1",
+    "T",
+    "U",
+    "1.0"
+   ],
+   [
+    "clearance_path.py",
+    "open_the_microwave_right_arm_part1",
+    "U",
+    "V",
+    "1.0"
+   ],
+   [
+    "wrist_rate.py",
+    "open_the_microwave_right_arm_part1",
+    "V",
+    "W"
+   ]
+  ],
+  "intermediate_checks": {
+   "each_step": [
+    "inspect_hand.py",
+    "<variant>",
+    "open_the_microwave_right_arm_part1"
+   ],
+   "handle_shell": [
+    "handle_shell.py",
+    "open_the_microwave_right_arm_part1",
+    "<variant>"
+   ]
+  },
+  "door_geometry": "door-model",
+  "prior_checkpoint": "a1-microwave-family/final/open_the_microwave_right_arm_part1",
+  "idle_arm_pass": {
+   "input_worker": "bd3eab54170ee3cffbd3f64b73c6e4656be63e89d64385c5bec134d6b0e07cef",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py open_the_microwave_right_arm_part1 --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py open_the_microwave_right_arm_part1 --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "e0da8e7bf9baf686d0c0c590dae3d4acbb521ccdb279d9e987945bda8e6f3e04",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "78d7f3170c2b217527ce20f4703b0a8acae4261934f2774e95035c280dc91661",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "open_the_microwave_right_arm_part1",
+  "accepted": true,
+  "frames": 267,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      267
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 267,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.2453181428907475,
+     0.20233971080287597,
+     -1.3957988570535163,
+     0.396218501055077,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   },
+   "R": {
+    "contacts": [
+     [
+      127,
+      267
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 267
+   }
+  },
+  "limit_excess": -0.040003589839717524,
+  "shoulder": {
+   "L": 14.008164131740699,
+   "R": 56.53636159429536
+  },
+  "axis_excess": 0.033,
+  "previous_worker": "bd3eab54170ee3cffbd3f64b73c6e4656be63e89d64385c5bec134d6b0e07cef",
+  "worker": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 267,
+     "old_frames_with_vertex_in_frustum": 267,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 6.98,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 108.63,
+    "worst": 266,
+    "severe_frames": 55,
+    "over_10mm": 101
+   },
+   "Rforearm": {
+    "peak_mm": 133.39,
+    "worst": 255,
+    "severe_frames": 113,
+    "over_10mm": 120
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 261,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 5.29,
+    "worst": 261,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.16512466967105865,
+    -0.05993351340293884,
+    -0.05358697474002838
+   ],
+   "yaw_deg": 3.554741217681871,
+   "seed": "bd1da017ea0dae9645c718ff8beda6bae61d99c39b611223a1b4e6b273f2f884",
+   "steps": 750,
+   "stride": 1,
+   "joint_refinement": {
+    "source": 10,
+    "steps": 85,
+    "method": "sequence-constrained contact and native angular velocity refinement"
+   },
+   "wrist_angular_step_projection": {
+    "source": 11,
+    "margin_deg": 0.04
+   }
+  },
+  "validation": {
+   "key": "open_the_microwave_right_arm_part1",
+   "peak": 5.29,
+   "local_excess": -0.03955814663623736,
+   "native_axis_excess": 0.033,
+   "sides": {
+    "L": {
+     "hold_max": 0.0,
+     "hold_p95": 0.0,
+     "world_step_deg": 9.621713480540239e-14,
+     "world_half_second_deg": 9.621713480540239e-14,
+     "twist": 15.252587565018985,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 1.8410545266156348,
+     "hold_p95": 1.0911841603591803,
+     "world_step_deg": 3.0970151474861756,
+     "world_half_second_deg": 20.471145161710155,
+     "twist": 46.76175498881415,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 267,
+   "worker": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+   "ok": true
+  },
+  "seed": "bd1da017ea0dae9645c718ff8beda6bae61d99c39b611223a1b4e6b273f2f884",
+  "target_contact": {
+   "worker": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+   "events": [
+    {
+     "side": "R",
+     "begin": 127,
+     "end": 267,
+     "object": "link0",
+     "mode": "handle",
+     "near_p95_mm": 0.0846653420478104,
+     "near_max_mm": 0.2669910192489624,
+     "two_p95_mm": 0.16307618692517206,
+     "two_within_10mm": 1.0,
+     "near_worst": 140,
+     "digit_p50_mm": [
+      0.01084614172577858,
+      0.14538486301898956,
+      0.11959606409072876
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "3bfbcfbb4c6f068e6530fa063cd5be8aa08f460eb509859a264ff7908ed2423f",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/open_the_microwave_right_arm_part1/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "a05881321a309937d01d12224c269c6790e488ed23124069cc4f67bf800e5b95",
+  "events": [
+   {
+    "side": "R",
+    "begin": 127,
+    "end": 267,
+    "pad_visible_frames": 140,
+    "frames": 140,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

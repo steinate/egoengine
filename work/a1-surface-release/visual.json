@@ -1,0 +1,128 @@
+{
+  "heat_the_food_in_the_microwave": {
+    "version": "a1-contact-refit-v46",
+    "sha256": "060d3dd7f602ac151bd58d77bad79887c95e19119acb02270b4718ef6ec74efa",
+    "frame": 213,
+    "note": "F116 食物在官方头部画面内的投影为 9.3%。F185–213 可见右手带食物到炉口，F213–261 可看入炉和放置。正面机壳挡住指垫。另在 F100–320 检查右前臂皮肤和外套的袖口，两者均未检出穿炉壳的边。"
+  },
+  "stack_the_boxes_left_right": {
+    "version": "a1-contact-refit-v31",
+    "sha256": "f9d8b4cb5325db0377034dfd4a081e0d76452852952871d891579361f9d828e3",
+    "frame": 905,
+    "note": "两手分段放入方块，末段从托盘两侧抬起。正面可检查两手相对盘边的位置。"
+  },
+  "hang_the_cup_on_rack_left_arm": {
+    "version": "a1-contact-refit-v11",
+    "sha256": "7d565c2378c66ed2a3541c780a8510efad6ef4e27fc9340c47a6aef2a370d9eb",
+    "frame": 166,
+    "note": "左手从杯旁接触并抬向杯架。可对照正面手腕与杯的相对位置。"
+  },
+  "insert_the_markpen_in_penholder_right_arm": {
+    "version": "a1-contact-refit-v11",
+    "sha256": "8cbdcee8859091983f2215fd255ac592b09812a0ae47d2038b34af16034e17d1",
+    "frame": 358,
+    "note": "右手维持竖直捏持，插入后松手，可在正面核对笔与笔筒的方向。"
+  },
+  "collect_the_shoes": {
+    "version": "a1-contact-refit-v11",
+    "sha256": "173817fae7651eec22a1acde341fbfd5e85c69021bc8505b1f1633bf9c4cc6e8",
+    "frame": 661,
+    "note": "两段分别处理桌上的鞋，复查了两次抬起和放下时的手与鞋面。"
+  },
+  "close_the_microwave_left_arm": {
+    "version": "a1-contact-refit-v13",
+    "sha256": "7b89b05e0d3b007824d8c44e9468f2f3698295387df26b033ae88b291aa53e18",
+    "frame": 225,
+    "note": "左手在门的外侧施推，正面可看肘和门的相对运动。"
+  },
+  "close_the_microwave_left_arm_part1": {
+    "version": "a1-contact-refit-v21",
+    "sha256": "d544c115e7d7253d3e52d8f7c01d0e3195e0489e085745d60446a6d196fec75e",
+    "frame": 128,
+    "note": "中栏能看清左手随门扇推回。正面可见左肘，机身遮住门后局部。"
+  },
+  "close_the_microwave_right_arm_part1": {
+    "version": "a1-contact-refit-v26",
+    "sha256": "00e364cf9fd420a766a6a9668a7c3d07da9a7791616f8df92b2cc95e1b7a443b",
+    "frame": 111,
+    "note": "右手在中栏右缘随门推进。正面可查看推门同侧的前臂和门。"
+  },
+  "pull_the_storagefurniture_right_arm_bottom": {
+    "version": "a1-contact-refit-v15",
+    "sha256": "4fad2b995f0e7880aa521042d725afc29f0c76ab0040410ebff705262226994c",
+    "frame": 182,
+    "note": "右手随下层抽屉向外拉，正面可核对伸出的长度。袖口和柜体遮住部分指尖。"
+  },
+  "push_the_storagefurniture_left_arm_top": {
+    "version": "a1-contact-refit-v15",
+    "sha256": "86c7eaae8307bf0d6d5b93b92f5cd9fa496bf2901189c8fab5854c4f1e06763f",
+    "frame": 125,
+    "note": "从头部机位可看左手随上层抽屉前缘推回，正面能核对操作手一侧。"
+  },
+  "push_the_storagefurniture_left_arm_bottom": {
+    "version": "a1-contact-refit-v13",
+    "sha256": "ffd5aa35d9eb3c2c0d810d1566ac2a51ca9547666f38485916f39132f340c5fc",
+    "frame": 104,
+    "note": "左手从前上方接触下层抽屉并推回，可逐帧查看手指与抽屉前缘的关系。"
+  },
+  "single_pick_left_arm": {
+    "version": "a1-contact-refit-v22",
+    "sha256": "d56521a9453c40804c26be1345aa36c978c9f153d40ea4a29680c742024c5721",
+    "frame": 166,
+    "note": "从头部和正面可见左手与目标一起离开桌面。"
+  },
+  "push_the_storagefurniture_right_arm_middle": {
+    "version": "a1-contact-refit-v26",
+    "sha256": "4e3f72cf87f097d8400af2336e8d6a08adc76f051d511a3d9ab5b84a0af1b094",
+    "frame": 101,
+    "note": "右手在中层抽屉前缘推回。可以在正面对照手肘、抽屉与桌边。"
+  },
+  "push_the_storagefurniture_right_arm_bottom": {
+    "version": "a1-contact-refit-v33",
+    "sha256": "7a3f9e3513bab48ff62ffcf1ce0525d49f9e20a260bfb059d412168f2a02fd95",
+    "frame": 113,
+    "note": "下层抽屉推回时，右指在前缘外侧。已另查接近和收回阶段的桌面交叉。"
+  },
+  "pack_in_objects_part1": {
+    "version": "a1-contact-refit-v22",
+    "sha256": "8a74791d771e456b13fc97f8fa82db5c456249b04ba72028fd5580d5017077e8",
+    "frame": 515,
+    "note": "逐段检查了左手取第一件、右手装入剪刀及下一件物品，正面可核对操作手。"
+  },
+  "open_the_microwave_from_scratch": {
+    "version": "a1-contact-refit-v37",
+    "sha256": "f9524f850c6117e529d7b7e2994300c565fc60f81bf106abf81fd90742d53067",
+    "frame": 550,
+    "note": "复查两次右手到门边的动作，第二段在 F537–550 可以同时核对手腕和门边。正面可见肘部，机身遮住部分手指。"
+  },
+  "stack_the_boxes_right_left": {
+    "version": "a1-contact-refit-v39",
+    "sha256": "0b2f0302f7888635e40d916fe81bdeef14f0cba31bad8fb0419718e615a3ba11",
+    "frame": 486,
+    "note": "第二块方块抬起时可见手指与方块一起上升。重新解了左手两次接触之间的回程，消除了桌边相交和腕部急转。"
+  },
+  "hang_the_cup_on_rack_right_arm": {
+    "version": "a1-contact-refit-v49",
+    "sha256": "8c8c2d844a59cdab4886eff5764cd734347ab69047017848a4dabebced700bab",
+    "frame": 114,
+    "note": "在抬杯前补上中指接触。F114 可检查起动时的手型，F234 可见右手随杯抬高，正面可核对杯与手的位置。"
+  },
+  "open_the_microwave_right_arm_part1": {
+    "version": "a1-contact-refit-v51",
+    "sha256": "daa106e39a8e278c9dfce8f43374a92ba531a2eb221e8fca0db08940278aad17",
+    "frame": 34,
+    "note": "原门角在 F34 首次比首帧增大 0.2°。新版右手在 F21 已有双指接触，正面可见肘与门一起移动。F127 是原标注的关节交互窗起点。"
+  },
+  "stack_a_beef_sandwich": {
+    "version": "a1-contact-refit-v55",
+    "sha256": "936303ba6ac532a1b11b7805db37e6822e062fb3e6c9bd268b089bddb23d32ee",
+    "frame": 556,
+    "note": "分别复查了两片面包和牛肉的抓取与叠放。F446–483 牛肉经过头部画面左缘，正面可同步看左手。F556 可看放下，F865 可看最后一片面包。"
+  },
+  "rotate_the_left_hearth_right_arm_counterclockwise": {
+    "version": "a1-contact-refit-v82",
+    "sha256": "d49b6fd8c5113f724c81a096b7a311c7f075b4c42c9e3a97b76141342642b8b8",
+    "frame": 187,
+    "note": "官方头部画面可辨认手指靠近、捏合及随旋钮转动，正面可见右肘停在躯干外侧。袖口在画面右缘，旋钮保持可见。第 114–211 帧两指连续贴近旋钮的相对两侧。"
+  }
+}

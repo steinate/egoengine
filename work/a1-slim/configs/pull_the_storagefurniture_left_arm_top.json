@@ -1,0 +1,609 @@
+{
+ "key": "pull_the_storagefurniture_left_arm_top",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-articulation/pull_the_storagefurniture_left_arm_top/worker.npz",
+ "source_sha256": "d5a9d4806b291fd870dd8a563659b7c01cc170ef766fa0bd0ab9154ee89cfe7a",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/lift2/Pull_with_left_arm_0718_v2/storagefurniture_top/0000007/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+ "source_frames": 249,
+ "category": "articulation_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "side": "L",
+   "object": "source_contact",
+   "start": 84,
+   "end_exclusive": 140
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/pull_the_storagefurniture_left_arm_top",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/pull_the_storagefurniture_left_arm_top",
+   "method": null,
+   "worker_sha256": "d0ce01e41cd0e3dbd8c0d42dbb04a66d14a2e98c4b3df99e0647f26fba294fd0",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/pull_the_storagefurniture_left_arm_top",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "d954af8bf1aa78b72b802c8673b39b94013bf6002446a4774a60e62e2fbed2b1",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/pull_the_storagefurniture_left_arm_top",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3"
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top/scene-check.json",
+   "sha256": "0f4c992a0eac35230cabb6772537122b5a4b209fcf3430868749cc7b62c92a8f"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "f6a17d6a4ecd24a8cc5dec9c20b7ee9572b5e114e7d19da10ef17bc00cd4eb88",
+  "result_arrays": {
+   "local": "9894b71265570264b9890212d8481229712e592050431a19c7ea0aedd06e2f43",
+   "world_transform": "f09194b12db630776331812a016342ca4dd67e0cae70d4fc972d32d97ea49d6e",
+   "ego": "32e2b450984b7e8ab36c5a564a1d7799fc023cde4b478d3ae7f45886d1d07e92",
+   "front": "4c59a1e1d714785d8188efe56cb50ec7f7b6bdf756f42047c907f1997ec4b252",
+   "source_frame": "24cfba7316edc41d07261e0944d09d988251c8cf069ac395ac7e570d423cb8f1",
+   "time": "49a49f7395f2e3cfa68ee700ff7b5a8f9096b19f3d9ca0df99b84bb4cf7ee324"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "pull_the_storagefurniture_left_arm_top",
+    "category": "articulation_tasks",
+    "frames": 249,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/pull_the_storagefurniture_left_arm_top/worker.npz",
+    "worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Pull_with_left_arm_0718_v2/storagefurniture_top/0000007/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "249"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Pull_with_left_arm_0718_v2/storagefurniture_top/0000007",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 2.487372030094583e-08,
+     "max_axis_error": 1.1081712851870873e-07
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9999001169857609,
+      -0.01209290686284625,
+      0.007315576222554852,
+      0.007719293702393771
+     ],
+     [
+      -0.012092819602467882,
+      -0.46408618405349483,
+      0.885707501088665,
+      -0.5344815254211426
+     ],
+     [
+      -0.007315720465111584,
+      -0.8857074998972696,
+      -0.46418606706772664,
+      1.264007270336151
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.000808277686147358,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "0ce3f6563595ce18433f7203e575d49b15168441c5b3b0b1b88475a78ee9fb48",
+   "stage_sha256": "94ddcc3cc12bdaa698b2f6897b939197a8cd698c03f0e35a10bf49bc066695fb",
+   "robot_sha256": "8d1b98e8c5343c6b99bb29dd1e931b0a90a30041d2045fe615a572ae9573c01d",
+   "video_sha256": "d772e2925ae312507bcf3b5dbf0d23aa7dd35ad554d8f5136e648780f8ca47eb",
+   "frames": 249,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "pull_the_storagefurniture_left_arm_top",
+    "category": "articulation_tasks",
+    "frames": 249,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/pull_the_storagefurniture_left_arm_top/worker.npz",
+    "worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_pull_the_storagefurniture_left_arm_top",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Pull_with_left_arm_0718_v2/storagefurniture_top/0000007/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "249"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Pull_with_left_arm_0718_v2/storagefurniture_top/0000007",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     550.5117650291113,
+     550.5117650291113,
+     325.61359505388344,
+     -123.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999919292293,
+      -0.0,
+      -0.0001270493663149297,
+      -0.1606589905389316
+     ],
+     [
+      0.00012704936631492973,
+      -0.0,
+      -0.9999999919292292,
+      2.1820614012907193
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      2.187788559364633
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 249,
+   "camera_sha256": "27f056e12b2cedc41cee15e9f51972bc16f029f65d425bfc48c8a524c5d7bb67",
+   "stage_sha256": "94ddcc3cc12bdaa698b2f6897b939197a8cd698c03f0e35a10bf49bc066695fb",
+   "robot_sha256": "8d1b98e8c5343c6b99bb29dd1e931b0a90a30041d2045fe615a572ae9573c01d",
+   "video_sha256": "a6648537da49baa7431a7a9c65563fe164ac97657b436ef3f007fbf26de32390",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+    "rendered_worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+    "source_camera_sha256": "0ce3f6563595ce18433f7203e575d49b15168441c5b3b0b1b88475a78ee9fb48",
+    "frames": 249,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 0.9999999999999999,
+    "worker_facing_alignment": 0.9991322584564306,
+    "subject": "head, elbows, hands and tabletop",
+    "camera_height_above_table_m": 1.6399999999999997,
+    "table_source": "/World/Table",
+    "world_corners": [
+     [
+      -0.8002015915765076,
+      -0.42156471422676894,
+      0.5477885593646334
+     ],
+     [
+      0.7976843825116484,
+      -0.4217677246288588,
+      0.5477885593646334
+     ],
+     [
+      0.7977913957858307,
+      0.4205290645847175,
+      0.5477885593646334
+     ],
+     [
+      -0.8000945783023253,
+      0.42073207498680737,
+      0.5477885593646334
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999993,
+    "pixel_bounds": [
+     138.43959494398553,
+     31.58035295849689,
+     501.5604050560145,
+     328.4196470415031
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+  "source_sha256": "d5a9d4806b291fd870dd8a563659b7c01cc170ef766fa0bd0ab9154ee89cfe7a",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": {
+   "L": "constrained initial solution",
+   "R": "feasible closest solution"
+  },
+  "selected_checkpoint": "a1-body-contact/final/pull_the_storagefurniture_left_arm_top",
+  "contact_events": [
+   {
+    "side": "L",
+    "object": "source_contact",
+    "start": 84,
+    "end_exclusive": 140
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/pull_the_storagefurniture_left_arm_top",
+  "idle_arm_pass": {
+   "input_worker": "d0ce01e41cd0e3dbd8c0d42dbb04a66d14a2e98c4b3df99e0647f26fba294fd0",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py pull_the_storagefurniture_left_arm_top --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py pull_the_storagefurniture_left_arm_top --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "d5a9d4806b291fd870dd8a563659b7c01cc170ef766fa0bd0ab9154ee89cfe7a",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "f6a17d6a4ecd24a8cc5dec9c20b7ee9572b5e114e7d19da10ef17bc00cd4eb88",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "pull_the_storagefurniture_left_arm_top",
+  "accepted": true,
+  "frames": 249,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      84,
+      140
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 249
+   },
+   "R": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      249
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 249,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.26037108720279795,
+     -0.24578371354266115,
+     1.3894608752169146,
+     0.507533806556548,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   }
+  },
+  "limit_excess": -0.0842558814324823,
+  "shoulder": {
+   "L": 53.96556263271037,
+   "R": 16.99524148113335
+  },
+  "axis_excess": 0.0,
+  "previous_worker": "d0ce01e41cd0e3dbd8c0d42dbb04a66d14a2e98c4b3df99e0647f26fba294fd0",
+  "worker": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 249,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 20,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 22.1,
+    "worst": 33,
+    "severe_frames": 1,
+    "over_10mm": 8
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 3.53,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 22,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 31,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    0.013042808510363102,
+    -0.009600512683391571,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "seed": "d954af8bf1aa78b72b802c8673b39b94013bf6002446a4774a60e62e2fbed2b1",
+   "steps": 540,
+   "stride": 2,
+   "digit_closure": [
+    [
+     "L",
+     84,
+     140
+    ]
+   ]
+  },
+  "validation": {
+   "key": "pull_the_storagefurniture_left_arm_top",
+   "peak": 0.0,
+   "local_excess": -0.08425701264739693,
+   "native_axis_excess": 0.0,
+   "sides": {
+    "L": {
+     "hold_max": 30.661527113045224,
+     "hold_p95": 29.858293658832732,
+     "world_step_deg": 5.128618158198644,
+     "world_half_second_deg": 42.89142756126424,
+     "twist": 53.251173469926556,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.0,
+     "hold_p95": 0.0,
+     "world_step_deg": 5.964781916204913e-16,
+     "world_half_second_deg": 5.964781916204913e-16,
+     "twist": 18.480018955930944,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 249,
+   "worker": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+   "ok": true,
+   "finger_refit": {
+    "unchanged_proximal_pose": true,
+    "target_depths": [
+     {
+      "prior_p95": 0.0,
+      "current_p95": 0.0,
+      "increase_p95": 0.0
+     }
+    ],
+    "original_landmark_check_pass": false,
+    "grasp_check": true,
+    "depth_check": true
+   }
+  },
+  "seed": "d954af8bf1aa78b72b802c8673b39b94013bf6002446a4774a60e62e2fbed2b1",
+  "target_contact": {
+   "worker": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+   "events": [
+    {
+     "side": "L",
+     "begin": 84,
+     "end": 140,
+     "object": "source_contact",
+     "mode": "hold",
+     "near_p95_mm": 2.059417188167572,
+     "near_max_mm": 2.2350735664367676,
+     "two_p95_mm": 2.4693602323532104,
+     "two_within_10mm": 1.0,
+     "near_worst": 115,
+     "digit_p50_mm": [
+      1.7478857040405273,
+      2.067171573638916,
+      1.8909687995910645,
+      35.174781799316406,
+      49.53605651855469
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "0ce3f6563595ce18433f7203e575d49b15168441c5b3b0b1b88475a78ee9fb48",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/pull_the_storagefurniture_left_arm_top/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "8b769f7834bc30d6af1c4b2facf94b88c0bd630bf379db2166faa9987304baa3",
+  "events": [
+   {
+    "side": "L",
+    "begin": 84,
+    "end": 140,
+    "pad_visible_frames": 56,
+    "frames": 56,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "parcel-pilot-frozen-1",
+  "validation_raw_index": 4,
+  "development_episodes": [
+    "episode_000016",
+    "episode_000003"
+  ],
+  "hashes": {
+    "solve_episode.py": "d562d55164e9d8609b5802cef6ed155a8443ae1ba3aa5692f3142da7a6f3229e",
+    "temporal.py": "06d45d528711ea99e7e4122505a9519e25175837f4c204c43ccf96c57af05420",
+    "rule.json": "52bbd620c7dcf892ef725af33571ab4ab29618fe346c6d9793dae90ce0ac132c"
+  }
+}

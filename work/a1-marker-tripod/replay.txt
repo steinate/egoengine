@@ -1,0 +1,9 @@
+右手插记号笔的三指抓握，任务 insert_the_markpen_in_penholder_right_arm。
+使用 Carla 或 Eric 的原始 rig.npz、同人物原重定向 pose.npz，以及本 episode 的笔和笔筒距离场。服务器数据在 run/a1-hoi-quality/insert_the_markpen_in_penholder_right_arm/objects/{oo3d_object1,oo3d_object2}/field.npz。
+重新计算通过验收的姿态
+python solve.py RIG.npz OLD_POSE.npz PEN_FIELD.npz HOLDER_FIELD.npz OUT --reuse approved/carla/insert_the_markpen_in_penholder_right_arm/grasp.json
+重新检查两个指头的网格三角形和刚体间隙
+python check.py RIG.npz OLD_POSE.npz OUT/pose.npz PEN_FIELD.npz HOLDER_FIELD.npz
+依赖 Python、NumPy、SciPy。长度单位在优化器内为毫米，导出矩阵和原始几何使用米。HOLD=[217,499)，对应发布轨迹的帧号。几何距离场存在离散误差。验收分开记录接近、抓持和撤手阶段。网格相交指标覆盖食指与中指权重占优的三角形。参考真人三指抓握的拇指对指、食中指分离机制，并使用原生指骨、蒙皮、限位及接触面目标优化。
+批量调用
+将包内 a1-marker-tripod 放在 run 下，与 a1-domain-batch 同级。在 a1-domain-batch 使用随包的 variants.py。seed 20 (Carla) 和 16 (Eric) 固定先前的参考机位。其他种子按新手型筛选机位。

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternData-A1 · 机械臂与 Human ego</title>
+<style>
+:root {color-scheme:dark; font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; background:#101719; color:#f1f6f4}
+* {box-sizing:border-box}
+body {margin:0}
+main {max-width:1480px; margin:auto; padding:24px clamp(14px,3.2vw,52px) 44px}
+header, footer, .labels, .player-title {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header {border-bottom:1px solid #344447; padding-bottom:12px}
+h1 {font-size:clamp(18px,2vw,26px); margin:0}
+header span, footer, .player-title span {color:#afbfbe; font-size:14px}
+nav {display:flex; gap:7px; flex-wrap:wrap; margin:18px 0}
+button {font:inherit; color:inherit; cursor:pointer; border:1px solid #405253; border-radius:6px; background:#1a2729; padding:6px 12px; font-size:14px}
+button:hover {border-color:#98d4c9}
+button:focus-visible {outline:2px solid #cfea99; outline-offset:2px}
+button[aria-pressed=true] {background:#cee999; color:#18251b; border-color:#cee999; font-weight:650}
+.player-title {align-items:baseline; margin:16px 0 8px}
+h2 {font-size:20px; margin:0}
+figure {margin:0; overflow:hidden; border:1px solid #344447; border-radius:10px; background:#172123}
+.labels {gap:0}
+.labels span {width:50%; padding:7px 14px; font-weight:600}
+.labels span + span {border-left:1px solid #344447}
+video {display:block; width:100%; aspect-ratio:32/9; background:#0c1112}
+footer {margin-top:10px; flex-wrap:wrap}
+output {font-variant-numeric:tabular-nums}
+#error {color:#ffb9a6}
+</style>
+</head>
+<body><main>
+<header><h1>机械臂与 Human ego</h1><span>InternData-A1</span></header>
+<nav id="tasks" aria-label="选择任务"></nav>
+<div class="player-title"><h2 id="title"></h2><span id="duration"></span></div>
+<figure>
+<figcaption class="labels"><span>机械臂</span><span>人手 · 第一人称</span></figcaption>
+<video id="clip" controls playsinline muted preload="metadata" aria-label="机械臂与第一人称人手同步对照"></video>
+</figure>
+<footer><div><button id="back">上一帧</button> <button id="forward">下一帧</button> <output id="frame"></output></div><span>P 上一个任务　·　N 下一个任务</span></footer>
+<p id="error" role="alert" hidden>无法加载当前任务视频，请检查本地视频文件。</p>
+</main>
+<script>
+const rows = /*PAIR_DATA*/[];
+const byId = id => document.getElementById(id);
+const clip = byId('clip');
+const buttons = [];
+let index = 0;
+
+function selectTask(i, play) {
+  index = i;
+  const row = rows[i];
+  buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  byId('title').textContent = row.name;
+  byId('duration').textContent = row.frames + ' 帧 · 30 fps';
+  byId('frame').value = '0 / ' + (row.frames - 1);
+  byId('error').hidden = true;
+  clip.src = row.src;
+  clip.load();
+  if (play) clip.play().catch(() => {});
+}
+function frame() {
+  return Math.min(rows[index].frames - 1, Math.floor(clip.currentTime * 30 + 0.0001));
+}
+function step(delta) {
+  if (clip.readyState === 0) return;
+  clip.pause();
+  const next = Math.max(0, Math.min(rows[index].frames - 1, frame() + delta));
+  clip.currentTime = (next + 0.1) / 30;
+}
+clip.ontimeupdate = () => {byId('frame').value = frame() + ' / ' + (rows[index].frames - 1)};
+clip.onerror = () => {byId('error').hidden = false};
+byId('back').onclick = () => step(-1);
+byId('forward').onclick = () => step(1);
+rows.forEach((row, i) => {
+  const b = document.createElement('button');
+  b.textContent = row.name;
+  b.onclick = () => {if (i !== index) selectTask(i, true)};
+  buttons.push(b);
+  byId('tasks').append(b);
+});
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (!['KeyN','KeyP'].includes(e.code)) return;
+  e.preventDefault();
+  selectTask((index + (e.code === 'KeyN' ? 1 : -1) + rows.length) % rows.length, true);
+});
+const requested = new URLSearchParams(location.hash.slice(1)).get('task') || 'open_the_microwave_from_scratch';
+selectTask(Math.max(0, rows.findIndex(row => row.key === requested)), false);
+</script></body></html>

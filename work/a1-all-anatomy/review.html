@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InternData-A1 · 关节限位复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1600px;padding:24px 3vw 48px;color:#172a24;background:#f8f7f1;font:16px/1.5 Inter,system-ui,sans-serif}header,.row,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cbd3cc;margin-bottom:16px}h1{font-size:25px}h2{font-size:21px;margin:12px 0 2px}button,.action{cursor:pointer;background:white;border:1px solid #b4c3ba;border-radius:7px;color:#203e33;padding:7px 11px;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #467bce}button.on,[aria-pressed=true]{background:#205844;color:white;border-color:#205844}button:disabled{opacity:.5;cursor:default}.panel{background:#162d25;border-radius:12px;overflow:hidden;margin:14px 0 8px}.labels{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:#fff;font-weight:650;padding:7px 0}.panel video{display:block;width:100%;aspect-ratio:16/3;background:#111}.muted,small{color:#51675b}#metrics{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:5px 8px;border-bottom:1px solid #d6ded5;font-size:14px}#tasks{display:flex;gap:7px;flex-wrap:wrap}.flag{border-left:5px solid #bd6c21}.clear{border-left:5px solid #428769}.seen{box-shadow:inset 0 -3px #436ec0}.jump{font-size:14px;background:#fff2d9;border-color:#d0a76e}hr{border:0;border-top:1px solid #c7d1c9;margin:15px 0}.small{font-size:14px}button[hidden],video[hidden]{display:none}#empty{color:white;text-align:center;padding:38px}details{margin:12px 0}summary{cursor:pointer}input{font:inherit;border:1px solid #abbcb0;border-radius:7px;padding:7px}a{color:#1b624d}
+
+.review-notes{margin:16px 0;padding:16px;border:1px solid #c5d2c8;border-radius:10px;background:#fff}
+.review-notes label{font-weight:650}.review-notes textarea{display:block;width:100%;min-height:115px;resize:vertical;margin:8px 0;padding:11px;border:1px solid #aebfb3;border-radius:7px;font:inherit;line-height:1.6;color:inherit;background:#fffefa}
+.review-notes textarea:focus-visible{outline:3px solid #467bce}.note-error{color:#a33224}.has-note::after{content:' · 已备注';font-size:12px;color:inherit}
+</style></head><body>
+<header><h1>InternData-A1 · 关节限位复核</h1><div id="count"></div></header><nav id="cats"></nav>
+<section class="panel"><div class="labels"><span>机械臂 · 原始记录</span><span id="middle">Worker · 数据集机位</span><span>Worker · 固定正面</span></div><video id="v" controls playsinline preload="metadata"></video><div id="empty" hidden>新版录像尚未就绪</div></section>
+<div class="row" style="justify-content:space-between"><div><h2 id="title"></h2><div id="info" class="muted small"></div></div><div class="row"><button id="prev">← 上一项</button><button id="next">下一项 →</button></div></div>
+<div class="row" style="margin:10px 0"><button id="back">上一帧</button><span id="time"></span><button id="forward">下一帧</button><button id="eyeMode" hidden>看 Worker 双眼</button><button id="mark">标为人工通过</button><button id="save">下载本项 IK</button></div><div id="issues" class="row"></div><div id="scene" class="small"></div><div id="warnings" class="row"></div>
+<section class="review-notes" aria-label="当前任务人工备注">
+<div class="row" style="justify-content:space-between"><label for="taskNote">整段视频备注 · <span id="noteTask"></span></label><span id="noteStatus" class="small" role="status" aria-live="polite"></span></div>
+<textarea id="taskNote" placeholder="待填写：请对这个任务的整段视频留下意见，例如抓握是否自然、接触是否合理、动作是否平滑、视角是否合适，以及希望如何修改。"></textarea>
+<div class="row"><button id="noteExport">导出全部备注</button><button id="noteImport">导入备注</button><input id="noteFile" type="file" accept=".json,application/json" hidden><span id="noteCount" class="small muted"></span></div>
+<p class="small muted" style="margin:8px 0 0">每项备注针对整段视频，不绑定某一帧。输入即自动保存在当前浏览器，切换任务仍保留。填完后请导出 JSON 发给我，用于逐项修改；仅发送 HTML 不会包含浏览器中的备注。备注不会改变人工通过状态。</p>
+</section>
+<details><summary>双侧关节与接触测量</summary><div id="metrics"></div></details>
+<hr><div class="row" style="margin-bottom:10px"><strong id="group"></strong><input id="search" type="search" placeholder="搜索任务"><button id="filter">仅看接触待复核</button><button id="export">导出人工记录</button></div><div id="tasks"></div>
+<details class="small"><summary>复核口径</summary><p>以 30 fps 检查完整 Worker 骨架。腕屈伸 ±30°、侧偏 ±15°，肘屈曲 30–130°，前臂轴向旋转 ±50°。四指掌指屈曲上限依次为 68°、80°、84°、91°，近指间 85°，远指间 65°。数值按 Worker 中立姿态计算。肘部横向单帧位移阈值 8 mm，腕部单帧位移 42 mm，位置二阶差分 14 mm/帧²。逐帧检查单手异指及左右手指之间的三角网格相交。</p><p>在原交互时段，指定手指中至少两个指垫距离目标表面 3 mm 以内的帧应占 90%，有符号距离测得的最大手部压入应不超过 4 mm。布料采用对应材料片的无符号距离。橙色任务可跳到最大偏差帧。此处的绿色仅代表几何筛查通过。包络筛查用原 Worker 躯干截面估计手及前臂的侵入深度。指垫入镜按投影测量，实际遮挡须看视频。拇指对置按两侧接触距离及目标表面法向测量，已做自由承重试验的片段使用资产质量，只驱动手，另跑移开手的对照。试验要求位置误差小于 25 mm、转角误差小于 20°、有接触的帧超过 95%。部分外置机位提供 Worker 双眼补充视角。人工标记与具体动作版本绑定，保存在当前浏览器。</p></details>
+<script type="application/json" id="data">__ROWS__</script><script>
+document.addEventListener('DOMContentLoaded',()=>{const data=JSON.parse(document.querySelector('#data').textContent),$=s=>document.getElementById(s),v=$('v'),cats=[...new Set(data.map(x=>x.cat))],store='a1-anatomy-independent-v1';let states={};try{states=JSON.parse(localStorage.getItem(store)||'{}')}catch{}for(const x of data){if(x.human_verified_sha===x.sha&&!(x.k in states))states[x.k]=x.sha}let current=data.find(x=>x.k===location.hash.slice(1))||data.find(x=>x.available)||data[0],cat=current.cat,pending=false,url='',list=[],eye=false;
+// Notes are keyed by the stable task ID; record the exact motion version being reviewed.
+const noteStore='a1-task-review-comments-v1';
+let notes=Object.create(null), noteStorageOK=true;
+try {
+  const raw=JSON.parse(localStorage.getItem(noteStore)||'{}');
+  if(raw && typeof raw==='object' && !Array.isArray(raw)) {
+    for(const x of data) if(raw[x.k] && typeof raw[x.k].comment==='string') notes[x.k]=raw[x.k];
+  }
+} catch { noteStorageOK=false; }
+function noteSummary(){
+  $('noteCount').textContent=data.filter(x=>notes[x.k]?.comment?.trim()).length+' / '+data.length+' 项已备注';
+}
+function noteStatus(saved=false){
+  const entry=notes[current.k];
+  $('noteStatus').classList.toggle('note-error',!noteStorageOK);
+  $('noteStatus').textContent=!noteStorageOK?'浏览器存储不可用，请导出备注备份':
+    entry ? ((saved?'已自动保存':'已保存')+(entry.motion_sha256!==current.sha?' · 来自此前动作版本':'')) : '待填写';
+  noteSummary();
+}
+function showNote(){
+  $('noteTask').textContent=current.name;
+  $('taskNote').value=notes[current.k]?.comment||'';
+  noteStatus();
+}
+function persistNotes(){
+  try {localStorage.setItem(noteStore,JSON.stringify(notes));noteStorageOK=true;}
+  catch {noteStorageOK=false;}
+  noteStatus(true);
+}
+function editNote(){
+  notes[current.k]={comment:$('taskNote').value,task:current.k,name:current.name,category:current.cat,
+    episode:current.ep,motion_sha256:current.sha,updated_at:new Date().toISOString()};
+  persistNotes();nav();
+}
+$('taskNote').addEventListener('input',editNote);
+$('noteExport').onclick=()=>{
+  const payload={schema:'interndata-a1-task-comments/v1',exported_at:new Date().toISOString(),
+    tasks:data.map(x=>({task:x.k,name:x.name,category:x.cat,episode:x.ep,current_motion_sha256:x.sha,
+      human_verified:states[x.k]===x.sha,comment:notes[x.k]?.comment||'',
+      reviewed_motion_sha256:notes[x.k]?.motion_sha256||null,updated_at:notes[x.k]?.updated_at||null}))};
+  save(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'InternData-A1-逐任务备注-'+new Date().toISOString().slice(0,10)+'.json');
+};
+$('noteImport').onclick=()=>$('noteFile').click();
+$('noteFile').onchange=async()=>{
+  const file=$('noteFile').files[0];if(!file)return;
+  try {
+    const payload=JSON.parse(await file.text());
+    if(payload.schema!=='interndata-a1-task-comments/v1'||!Array.isArray(payload.tasks))throw new Error('请选择本网页导出的备注 JSON');
+    const incoming=new Map();
+    for(const row of payload.tasks){
+      if(typeof row.task!=='string'||typeof row.comment!=='string'||incoming.has(row.task))throw new Error('备注文件格式不正确');
+      if(data.some(x=>x.k===row.task)&&row.comment.trim())incoming.set(row.task,row);
+    }
+    const conflicts=[...incoming.values()].filter(r=>notes[r.task]?.comment?.trim()&&notes[r.task].comment!==r.comment);
+    if(conflicts.length&&!confirm('有 '+conflicts.length+' 项与当前备注不同，是否用导入内容替换？取消可保留现有备注。'))return;
+    for(const row of incoming.values())notes[row.task]={comment:row.comment,task:row.task,name:row.name,
+      category:row.category,episode:row.episode,motion_sha256:row.reviewed_motion_sha256||row.current_motion_sha256,
+      updated_at:row.updated_at||new Date().toISOString()};
+    persistNotes();showNote();nav();
+  } catch(error) { $('noteStatus').textContent='导入失败：'+error.message;$('noteStatus').classList.add('note-error'); }
+  finally {$('noteFile').value='';}
+};
+function btn(txt,act){const b=document.createElement('button');b.textContent=txt;b.onclick=act;return b}function blob(type,k,mime){const t=document.getElementById(type+'-'+k).textContent.trim(),s=atob(t),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:mime})}function save(b,name){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function nav(){const term=$('search').value.trim().toLowerCase();list=data.filter(x=>x.cat===cat&&(!pending||x.issues.length)&&(x.name+x.k).toLowerCase().includes(term));$('tasks').replaceChildren(...list.map(x=>{const b=btn(x.name,()=>display(x));b.title=x.issues.length?'接触几何待复核':'接触几何通过';b.className=(x.issues.length?'flag':'clear')+(states[x.k]===x.sha?' seen':'');b.classList.toggle('has-note',Boolean(notes[x.k]?.comment?.trim()));b.setAttribute('aria-pressed',String(x===current));return b}));$('cats').replaceChildren(...cats.map(c=>{const b=btn(c+' · '+data.filter(x=>x.cat===c).length,()=>{cat=c;$('search').value='';nav();if(list.length)display(list[0])});b.classList.toggle('on',cat===c);return b}));$('group').textContent=cat+' · '+list.length+' 项';$('filter').setAttribute('aria-pressed',pending);$('count').textContent=data.filter(x=>x.available).length+' / '+data.length+' 条三视角视频 · '+data.filter(x=>states[x.k]===x.sha).length+' 条人工通过';$('prev').disabled=$('next').disabled=list.length<2;}
+function seek(f){if(current.available&&Number.isFinite(v.duration)){v.pause();v.currentTime=Math.max(0,Math.min((f+.05)/30,v.duration-1/60))}}function display(x,keepMode=false){if(!keepMode)eye=false;current=x;cat=x.cat;showNote();v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url='';v.hidden=!x.available;$('empty').hidden=x.available;if(x.available){url=URL.createObjectURL(blob(eye?'eye':'v',x.k,'video/mp4'));v.src=url;v.load()}$('middle').textContent=eye?'补充视角 · Worker 双眼':'Worker · '+x.camtype;$('eyeMode').hidden=!x.supplement;$('eyeMode').textContent=eye?'看数据集原机位':'看补充机位 · Worker 双眼';$('title').textContent=x.name;$('info').textContent=x.k+' · '+x.ep+' · '+x.f+' 帧 · 30 fps';$('time').textContent='1 / '+x.f;$('mark').disabled=$('save').disabled=!x.available;$('mark').textContent=states[x.k]===x.sha?'撤销人工通过':'标为人工通过';$('issues').replaceChildren();if(x.issues.length){x.issues.forEach(i=>{const b=btn(i.text+' · 第 '+(i.f+1)+' 帧',()=>seek(i.f));b.className='jump';$('issues').append(b)})}else{$('issues').textContent='本轮接触几何筛查通过'}const sc=x.dynamic;const sections=[sc.cloth?'回放原布料逐帧形变。':'回放原场景物体轨迹。'];if(x.fluid){sections.push(x.liquid?'液体按对应任务的 PhysX 参数和容器轨迹重新模拟。原 episode 未保存粒子轨迹。':'原 episode 未保存液体粒子轨迹。')}if(x.k.includes('hearth'))sections.push('本条回放的旋钮最大转角 '+Math.max(...sc.animated.map(a=>a.rotation_deg)).toFixed(1)+'°。');$('scene').textContent=sections.join(' ');if(x.fluid&&x.liquid){const counts=x.liquid.inner_box_occupancy||{};for(const [name,q] of Object.entries(counts)){if(name!==x.liquid.container)sections.push(name+' 内部检测区粒子数 '+q.start+' → '+q.end+'，峰值 '+q.peak+'。')}}$('scene').textContent=sections.join(' ');const w=$('warnings');w.replaceChildren();const qa=x.checks;function flag(label,f){const b=btn(label+' · 第 '+(f+1)+' 帧',()=>seek(f));b.className='jump';w.append(b)}if(x.recorded_dark)for(const f of x.recorded_dark.frames_zero_based)flag('机械臂原片此帧也很暗',f);if(x.kettle){const h=x.kettle;flag('握紧壶把',h.start);flag('倾倒',h.tilt_frame);sections.push('把柄外侧掌面接触面积中位数 '+h.before.outer_palm_median_mm2+' → '+h.after.outer_palm_median_mm2+' mm²（距表面 2.5 mm 内）。外侧掌面与至少两根内侧指腹同时贴合 '+h.after.palm_inner_frames+'/'+h.after.frames+' 帧。');$('scene').textContent=sections.join(' ')}if(x.slice_report){for(const s of ['R','L']){const e=x.slice_report.sides[s];flag(s==='R'?'右手夹芝士片':'左手夹面包片',e.start);sections.push((s==='R'?'右手芝士片':'左手面包片')+'，拇指与至少两根对侧手指贴合 '+e.opposed+'/'+e.frames+' 帧，五指同时贴合 '+e.five+' 帧。指垫相对薄片位移 P95 '+e.slip+' mm。'+e.physics)}$('scene').textContent=sections.join(' ')}const torso=Object.entries(qa.torso).sort((a,b)=>b[1].peak-a[1].peak)[0];if(torso[1].peak>22)flag((torso[0][0]==='L'?'左':'右')+(torso[0].endsWith('hand')?'手':'前臂')+'进入躯干包络 '+torso[1].peak.toFixed(0)+' mm',torso[1].frame);const uncertain=qa.opposition.filter(o=>o.opposed_fraction<.5);if(uncertain.length&&x.contacts.some(e=>['food','grasp','hold'].includes(e.mode)||/pour_|insert_|pick_|rubbish|brushes|boxes|cups|shoes|water_corridor/.test(x.k)))flag(x.slice_report?'通用指尖最近点检查有疑点，见薄片指腹复验':'拇指与对侧指垫接触待核实',x.contacts.find(e=>e.event===uncertain[0].event).start);for(const e of x.loads){if(!e.contacts.passed||e.no_hand.passed)flag('撤去物体驱动后未通过承重测试',e.start)}const poor=qa.views[x.view].events.filter(e=>e.fraction<.5);if(poor.length&&!eye)flag('原机位接触区频繁出画',poor[0].first_outside);const m=$('metrics');m.replaceChildren();const tab=document.createElement('table'),add=(arr,head)=>{const tr=document.createElement('tr');arr.forEach(a=>{const td=document.createElement(head?'th':'td');td.textContent=a;tr.append(td)});tab.append(tr)};add(['全片测量','左侧','右侧'],true);for(const j of Object.keys(x.joint.L)){add([j,...['L','R'].map(s=>{const v=x.joint[s][j];return v.min===undefined?v.max+' mm/帧':v.min+' 至 '+v.max+'°'})])}add(['腕部最大单帧位移',x.speed.L+' mm',x.speed.R+' mm']);add(['腕部最大二阶差分',x.acc.L+' mm/帧²',x.acc.R+' mm/帧²']);add(['拇指三关节相对中立位峰值',...['L','R'].map(s=>x.thumb[s].thumb_max.map(n=>n.toFixed(1)+'°').join(' / '))]);m.append(tab);if(x.cloth){const cloth=document.createElement('p');cloth.textContent='拇指和食指分居布边两侧。'+x.cloth.events.map(e=> (e.side==='L'?'左手':'右手')+'第 '+(e.begin+1)+'–'+e.end+' 帧，两指同时靠近布边 '+e.two_pads_within_4mm+' / '+e.frames+' 帧').join('；')+'。骨盆三轴位移范围 '+x.cloth.pelvis_range_mm.join(' / ')+' mm。';m.append(cloth)}const geom=document.createElement('p');geom.textContent=x.contacts.map(e=>('第 '+(e.start+1)+'–'+e.end+' 帧，'+(e.side==='L'?'左':'右')+'手距表面 P95 '+e.distance_p95_mm+' mm，'+(e.thin_surface?'薄布采用无符号距离':'最大压入 '+e.hand_depth_max_mm+' mm'))).join('。');m.append(geom);const opposed=document.createElement('p');opposed.textContent=qa.opposition.map(o=>'交互 '+(o.event+1)+' 拇指与其余指垫同时贴近且表面法向相对的帧占 '+Math.round(100*o.opposed_fraction)+'%').join('。');m.append(opposed);if(x.cube){const report=document.createElement('p');report.textContent=Object.entries(x.cube).map(([s,h])=>(s==='L'?'左手':'右手')+'方块独立承重：抬升 '+(h.rollout.object_rise_mm/10).toFixed(1)+' 厘米，对向指垫同时接触 '+(h.contact_fraction*100).toFixed(1)+'%').join('。')+'。测试只驱动手。托盘段沿用原动作。';m.append(report)}if(x.loads.length){const loads=document.createElement('p');loads.textContent=x.loads.map(e=>'第 '+(e.start+1)+'–'+e.end+' 帧自由承重试验，质量 '+Math.round(e.mass_kg*1000)+' g，摩擦系数 '+e.friction+'，最大位置误差 '+e.contacts.max_carry_error_mm.toFixed(1)+' mm，最大转角误差 '+e.contacts.max_carry_rotation_deg.toFixed(1)+'°').join('。');m.append(loads)}const t=document.createElement('p');t.textContent='同手异指相交 '+x.digit_cross+' 帧；双手之间指网格相交 '+x.between+' 帧。';m.append(t);nav()}
+$('eyeMode').onclick=()=>{const time=v.currentTime||0;eye=!eye;display(current,true);v.addEventListener('loadedmetadata',()=>seek(Math.round(time*30)),{once:true})};$('mark').onclick=()=>{if(states[current.k]===current.sha)states[current.k]=null;else states[current.k]=current.sha;try{localStorage.setItem(store,JSON.stringify(states))}catch{}$('mark').textContent=states[current.k]?'撤销人工通过':'标为人工通过';nav()};$('save').onclick=()=>save(blob('cfg',current.k,'application/zip'),current.k+'-IK.zip');$('export').onclick=()=>save(new Blob([JSON.stringify(states,null,2)],{type:'application/json'}),'InternData-A1-人工复核.json');$('search').oninput=nav;$('filter').onclick=()=>{pending=!pending;nav();if(list.length&&!list.includes(current))display(list[0])};function move(d){if(list.length)display(list[(list.indexOf(current)+d+list.length)%list.length])}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('back').onclick=()=>seek(Math.round(v.currentTime*30)-1);$('forward').onclick=()=>seek(Math.round(v.currentTime*30)+1);v.ontimeupdate=()=>$('time').textContent=(Math.min(current.f-1,Math.round(v.currentTime*30))+1)+' / '+current.f;document.addEventListener('keydown',e=>{if(/INPUT|VIDEO|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}});display(current)});
+</script>

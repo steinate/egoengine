@@ -1,0 +1,17 @@
+{
+  "key": "open_the_microwave_from_scratch",
+  "seed": "a1-joint-replan/final/open_the_microwave_from_scratch/worker.npz",
+  "seed_sha256": "4947abb9c7da80374ddce6b4c29cdf79cb8963c0c4d179840f68116b8109ff02",
+  "contact_frames_half_open": [[171,338],[550,757]],
+  "side": "R",
+  "digits": ["Thumb","Index","Mid"],
+  "right_elbow_minimum_lateral_offset_m": 0.18,
+  "right_elbow_minimum_drop_from_camera_m": 0.12,
+  "humerus_twist_soft_limit_deg": 65,
+  "arm_dof_order": ["clavicle_x","clavicle_z","upperarm_rotvec_x","upperarm_rotvec_y","upperarm_rotvec_z","elbow_flexion","forearm_pronation","wrist_y","wrist_x","wrist_z"],
+  "arm_min_deg": [-10,-24,-155,-155,-155,5,-72,-35,-18,-32],
+  "arm_max_deg": [32,24,155,155,155,139,72,35,18,32],
+  "velocity_weight": 3.0,
+  "acceleration_weight": 22.0,
+  "iterations": 95
+}

@@ -1,0 +1,2 @@
+cd /mnt/data/pengjiaqi/egoengine-workspace/run/a1-slender-grip || exit 1
+exec bash run-fit.sh organize_the_brushes insert_the_flower_in_vase_right_arm insert_the_markpen_in_penholder_left_arm insert_the_markpen_in_penholder_right_arm arrange_the_tableware store_the_toothbrushes_part1 store_the_toothbrushes_part2 organize_the_glues_language insert_the_flower_in_vase_left_arm

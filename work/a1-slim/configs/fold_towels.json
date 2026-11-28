@@ -1,0 +1,687 @@
+{
+ "key": "fold_towels",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/fold_towels/worker.npz",
+ "source_sha256": "7588ac93f11227e230776d98f5d8562fa3f578bf0db4035ac1250fed7d380e5b",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/data/chunk-000/episode_000000.parquet",
+ "source_frames": 1900,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels",
+ "interaction_windows": [
+  {
+   "begin": 91,
+   "end": 780,
+   "vertex": 209,
+   "source_tip_to_vertex_median_m": 0.004541892266222971,
+   "side": "L"
+  },
+  {
+   "begin": 91,
+   "end": 780,
+   "vertex": 1609,
+   "source_tip_to_vertex_median_m": 0.006060092653590421,
+   "side": "R"
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/fold_towels",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/fold_towels",
+   "method": null,
+   "worker_sha256": "98065d64ba6db8bbb86266d1aad8147cb6306ff7958d40fbb6c342ab4ff05c19",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/fold_towels",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "f0935721a7c9538b5c23ec334278c10ad1a2db01fb8b1516cb3e2adc79e2b41f",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/fold_towels",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00"
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/fit.json"
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/fit.json",
+   "sha256": "fc39554bf559872d1dd1f43afb3099bebfd1ea36ac392ffb94f315bfab71cf13"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/motion.npz",
+   "sha256": "0132095e2be6fba775c3db76073667059f75549e0fa271e687af3d1a4b25ceb6"
+  },
+  {
+   "path": "/sim-oss/myData-A1/Code/Garment/assets/fold_towels/usd/fixed_lift2_towel_tuned_new_1.usd",
+   "sha256": "8f1a24cf4e32109e23a42454150b3797cfc5a0d148c50419a0953060ad415f72"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "fba677eb90616f1489eacc314dbb52c83a91c9d90060df8ac336f54ba02886f3",
+  "result_arrays": {
+   "local": "9ff5c6edc2933ba9b27be3e4951af97a0a878e185914086381ea5ca081411773",
+   "world_transform": "2a8c3811f9f334db07f069de30b702799421a4962297f3a666a4dd8483faa1ce",
+   "ego": "d04481423c188456fcbaebf7a666f48b268198101adb001f1b97a150a73ed48c",
+   "time": "6b019b9237ccbc0d8cae3d86d3567b6f9451d294bcc4ab2f79fe6efbff5204f8",
+   "source_frame": "06057632f5e53b0520afa25202aed155bd7200a4ce3479b7c25f88cf84e096a6"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "fold_towels",
+    "category": "basic_tasks",
+    "frames": 1900,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/fold_towels/worker.npz",
+    "worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels",
+    "original": "/sim-oss/myData-A1/Code/Garment/assets/fold_towels/usd",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "1900"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/data/chunk-000/episode_000000.parquet",
+    "raw": null,
+    "camera_source": "/sim-oss/myData-A1/Code/Garment/assets/fold_towels/camera/fixed_lift2_towel_tuned_new_1_exts.npz",
+    "convention": "Garment primary_exts Blender camera matrix_world; K from MeisterRender/render_lift2.py",
+    "crosscheck": {},
+    "K": [
+     323.52,
+     323.17,
+     320.0,
+     180.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.000116856945,
+      -0.743222577,
+      0.669044235,
+      0.4462799972271919
+     ],
+     [
+      -0.9999999920020793,
+      -0.00011680798551878466,
+      4.490377541376886e-05,
+      -0.006577794892306185
+     ],
+     [
+      4.477620979370496e-05,
+      -0.6690442350054219,
+      -0.743222584997917,
+      0.7455099937909027
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "b12b7690c241b8f189dd6b887ea69b13e72ed460630f4829749c63941414febb",
+   "stage_sha256": "9377ef442aee6cc74efc99c0699451363fd786e5e9322e9c0aaff4b31f3b1f16",
+   "robot_sha256": "5fde3279b3cb61b138cfcd61ae32c0df5d39bcf6eec90da1e1c8325fa3f6a0e1",
+   "video_sha256": "b2b2512afb019a44954e7287e61063c23dcdbabf5916829172f37a56ab1f44b8",
+   "frames": 1900,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "fold_towels",
+    "category": "basic_tasks",
+    "frames": 1900,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/fold_towels/worker.npz",
+    "worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/fold_towels",
+    "original": "/sim-oss/myData-A1/Code/Garment/assets/fold_towels/usd",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/videos/chunk-000/images.rgb.head/episode_000000.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "1900"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/data/chunk-000/episode_000000.parquet",
+    "raw": null,
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     780.0,
+     780.0,
+     321.43626670585945,
+     57.40126292280536
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.0,
+      -0.0,
+      -1.0,
+      3.061980891227722
+     ],
+     [
+      1.0,
+      -0.0,
+      -0.0,
+      0.0036827351432293653
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      0.9610000079870225
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 1900,
+   "camera_sha256": "d9fb9790a19080d38071a2b0086d6b9097eeb7088d17f58e98dd7b2459eb10f8",
+   "stage_sha256": "9377ef442aee6cc74efc99c0699451363fd786e5e9322e9c0aaff4b31f3b1f16",
+   "robot_sha256": "5fde3279b3cb61b138cfcd61ae32c0df5d39bcf6eec90da1e1c8325fa3f6a0e1",
+   "video_sha256": "025474aaa7c2f39980c18f84e9f66f62685662ec2f6e64a18742ecaa0e09991d",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+    "rendered_worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+    "source_camera_sha256": "b12b7690c241b8f189dd6b887ea69b13e72ed460630f4829749c63941414febb",
+    "frames": 1900,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.999956158747972,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      0.3999999761581421,
+      -0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      1.600000023841858,
+      -0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      1.600000023841858,
+      0.6000000238418579,
+      0.4010000079870224
+     ],
+     [
+      0.3999999761581421,
+      0.6000000238418579,
+      0.4010000079870224
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     85.99999070167536,
+     55.8512718541637,
+     554.0000092983246,
+     304.1487281458363
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+  "source_sha256": "7588ac93f11227e230776d98f5d8562fa3f578bf0db4035ac1250fed7d380e5b",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": {
+   "L": "contact IK",
+   "R": "contact IK"
+  },
+  "selected_checkpoint": "a1-body-contact/final/fold_towels",
+  "contact_events": [
+   {
+    "begin": 91,
+    "end": 780,
+    "vertex": 209,
+    "source_tip_to_vertex_median_m": 0.004541892266222971,
+    "side": "L"
+   },
+   {
+    "begin": 91,
+    "end": 780,
+    "vertex": 1609,
+    "source_tip_to_vertex_median_m": 0.006060092653590421,
+    "side": "R"
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/fold_towels",
+  "idle_arm_pass": {
+   "input_worker": "a835e99c01fb4c002aa189e1e9941cd6c2bedcb19aae3ebb875217ec15063453",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": []
+ },
+ "replay_command": "python3 replay.py fold_towels --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py fold_towels --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "7588ac93f11227e230776d98f5d8562fa3f578bf0db4035ac1250fed7d380e5b",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "fba677eb90616f1489eacc314dbb52c83a91c9d90060df8ac336f54ba02886f3",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "fold_towels",
+  "frames": 1900,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      91,
+      781
+     ]
+    ],
+    "parked": [
+     [
+      880,
+      1900
+     ]
+    ],
+    "transition": [
+     [
+      0,
+      80
+     ],
+     [
+      791,
+      880
+     ]
+    ],
+    "tested_frames": 1020,
+    "protected": 711,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.31506135135836005,
+     0.16170087385901394,
+     -1.4022320822663055,
+     0.5499999999999999,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -1.6569510292566045,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 4.025506191546612,
+    "half": 50.729535647423425,
+    "twist": 56.637760977039875,
+    "axes": 0.0
+   },
+   "R": {
+    "contacts": [
+     [
+      91,
+      781
+     ]
+    ],
+    "parked": [
+     [
+      880,
+      1900
+     ]
+    ],
+    "transition": [
+     [
+      0,
+      80
+     ],
+     [
+      791,
+      880
+     ]
+    ],
+    "tested_frames": 1020,
+    "protected": 711,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.35746204115793834,
+     -0.20180568088212356,
+     1.390453931114273,
+     0.5499999999999999,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.3333413730652466,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 3.9007844996880663,
+    "half": 44.12353238959014,
+    "twist": 67.6149993046032,
+    "axes": 0.0
+   }
+  },
+  "accepted": true,
+  "previous_worker": "a835e99c01fb4c002aa189e1e9941cd6c2bedcb19aae3ebb875217ec15063453",
+  "worker": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 1020,
+     "old_frames_with_vertex_in_frustum": 284,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 1020,
+     "old_frames_with_vertex_in_frustum": 299,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 19.24,
+    "worst": 61,
+    "severe_frames": 0,
+    "over_10mm": 9
+   },
+   "Lforearm": {
+    "peak_mm": 35.88,
+    "worst": 61,
+    "severe_frames": 13,
+    "over_10mm": 28
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 57,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 45.81,
+    "worst": 57,
+    "severe_frames": 29,
+    "over_10mm": 48
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 61,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 61,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 44,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 63,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    -0.015084038488566875,
+    0.009261349216103554,
+    0.0
+   ],
+   "yaw_deg": 0.0,
+   "seed": "f0935721a7c9538b5c23ec334278c10ad1a2db01fb8b1516cb3e2adc79e2b41f",
+   "steps": 540,
+   "stride": 2
+  },
+  "validation": {
+   "key": "fold_towels",
+   "peak": 0.0,
+   "local_excess": -0.26779411997166624,
+   "native_axis_excess": 0.0,
+   "sides": {
+    "L": {
+     "hold_max": 0.2881983349287928,
+     "hold_p95": 0.025446230025594624,
+     "world_step_deg": 3.9944801622449573,
+     "world_half_second_deg": 50.73952581884642,
+     "twist": 53.809151972813396,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 0.18523522667463402,
+     "hold_p95": 0.017640420416414566,
+     "world_step_deg": 3.876934242083848,
+     "world_half_second_deg": 43.951181580391314,
+     "twist": 66.82647219036892,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 1900,
+   "worker": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+   "ok": true
+  },
+  "seed": "f0935721a7c9538b5c23ec334278c10ad1a2db01fb8b1516cb3e2adc79e2b41f",
+  "target_contact": {
+   "worker": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+   "events": [
+    {
+     "side": "L",
+     "begin": 91,
+     "end": 780,
+     "object": "cloth",
+     "mode": "hold",
+     "near_p95_mm": 1.6671240606528803,
+     "near_max_mm": 1.9844944368196766,
+     "two_p95_mm": 2.140703322824126,
+     "two_within_10mm": 1.0,
+     "near_worst": 461,
+     "digit_p50_mm": [
+      1.3331017291261233,
+      1.5357968648804186,
+      12.95361570192241,
+      29.52553865023228,
+      49.410783779288124
+     ]
+    },
+    {
+     "side": "R",
+     "begin": 91,
+     "end": 780,
+     "object": "cloth",
+     "mode": "hold",
+     "near_p95_mm": 1.7325326547906101,
+     "near_max_mm": 2.072840219304696,
+     "two_p95_mm": 2.613362122460882,
+     "two_within_10mm": 1.0,
+     "near_worst": 234,
+     "digit_p50_mm": [
+      1.5850851019748757,
+      1.4799789135764323,
+      17.934323772426108,
+      33.60845089849931,
+      52.527938755381136
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "b12b7690c241b8f189dd6b887ea69b13e72ed460630f4829749c63941414febb",
+  "source": "/sim-oss/myData-A1/Code/Garment/assets/fold_towels/camera/fixed_lift2_towel_tuned_new_1_exts.npz",
+  "convention": "Garment primary_exts Blender camera matrix_world; K from MeisterRender/render_lift2.py",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/fold_towels/data/chunk-000/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "48d6e41d68cb0d37d098b839e1a6d604db164074002575bb99ed06d489596b00",
+  "events": [
+   {
+    "side": "L",
+    "begin": 91,
+    "end": 780,
+    "pad_visible_frames": 689,
+    "frames": 689,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "R",
+    "begin": 91,
+    "end": 780,
+    "pad_visible_frames": 689,
+    "frames": 689,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   }
+  ],
+  "visible_fraction": 1.0,
+  "longest_gap": 0
+ }
+}

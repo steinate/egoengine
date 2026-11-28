@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/facebookresearch/ContactOpt",
+  "commit": "9eeb59a1cdddf4a5e94fec39d77808ddd5ed512c",
+  "files": {
+    "contactopt/diffcontact.py": "1b8e2fac04aa2caa683c6cba3f9a77035ab8ce3f3d41ab392079dd415c08ec95",
+    "contactopt/util.py": "195b7f38fd1f70b41cfa22535744498c4aead272666f0f4d221228aa19b5c4da",
+    "contactopt/optimize_pose.py": "966fc8012afe2a7637337350e49fedf1f991bc87b0229f352cf51afac0b16b94",
+    "LICENSE": "a80c79b8f80e824c8ea0612b7abadb9c92c48673cf0adc20b2a7f43e2b19faa0"
+  }
+}

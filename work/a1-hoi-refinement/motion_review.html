@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>关节机构操作 · 手部动作对照</title>
+<style>
+*{box-sizing:border-box}body{max-width:1640px;margin:auto;padding:24px;background:#15191b;color:#f1f3f3;font:16px/1.55 system-ui,sans-serif}h1{font-size:26px;margin:0 0 14px}header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}button,select{background:#303b40;color:inherit;border:1px solid #68777c;border-radius:5px;font:inherit;padding:4px 9px}button{cursor:pointer}main{display:flex;gap:9px}figure{margin:0;flex:1;min-width:0}figcaption{margin:5px 0}video{width:100%;background:#111;display:block}input{flex:1;min-width:80px}small{color:#bcc9ce}a{color:#a8dbe8}details{margin-top:12px}@media(max-width:700px){main{flex-direction:column}}
+</style>
+<h1>手部动作对照</h1><header><label>任务 <select id="task"></select></label><span id="episode"></span></header>
+<main><figure><figcaption>上一版 · 第一人称</figcaption><video muted playsinline id="old"></video></figure><figure><figcaption>新版 · 同一第一人称</figcaption><video muted playsinline id="current"></video></figure><figure id="sidefig"><figcaption>新版 · 固定侧视</figcaption><video muted playsinline id="side"></video></figure></main>
+<nav><button id="play">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select><input id="seek" type="range" min="0" value="0" aria-label="帧"><output id="clock"></output></nav>
+<div id="marks" class="row"></div><p id="stats"></p><p id="contact"></p><small>逐帧位移取活动手指尖的峰值。物体按原轨迹回放，接触是根据指面与物体网格的几何关系估计的。</small>
+<script>
+const rows=TASK_DATA, el=id=>document.getElementById(id), task=el('task'), seek=el('seek'), master=el('current'), videos=[master,el('old'),el('side')];
+let row,shown,playing=false,serial=0;
+for(const r of rows)task.add(new Option(r.name,r.key));
+function stop(){serial++;playing=false;videos.forEach(v=>v.pause());el('play').textContent='播放'}
+function display(f){seek.value=f;el('clock').value=f+' / '+(row.frames-1)+' 帧'}
+function jump(f){stop();f=Math.max(0,Math.min(row.frames-1,f));for(const v of shown){if(v.readyState>=1)v.currentTime=(f+.1)/30}display(f)}
+function marker(f,label){const b=document.createElement('button');b.textContent=label+' · '+f;b.onclick=()=>jump(f);el('marks').append(b)}
+function load(){stop();row=rows.find(r=>r.key===task.value);const laptop=Boolean(row.lip);shown=videos.slice(0,laptop?3:2);el('sidefig').hidden=!laptop;
+master.src='视频/'+row.key+'.mp4';el('old').src='../关节机构操作-HOI精修/视频/'+row.key+'.mp4';if(laptop)el('side').src='视频/打开笔记本-侧视.mp4';else el('side').removeAttribute('src');seek.max=row.frames-1;display(0);el('episode').textContent=row.episode+' · 30 fps';el('marks').replaceChildren();
+if(laptop){marker(131,'接近盖沿');marker(row.lip.first_sustained_opposed_edge_frame,'上下指面就位');marker(row.lip.first_one_degree_open_frame,'盖子打开超过 1°');marker(250,'抬盖途中')}else{for(const c of row.contacts)marker(c.start,(c.side==='right'?'右手':'左手')+'交互开始')}
+const s=row.stats;el('stats').textContent='指尖最大单帧位移 '+s.max_tip_step_mm.join(' → ')+' 毫米　｜　手腕最大单帧转角 '+s.wrist_step_deg.join(' → ')+'°';
+const values=['接触阶段指面就位 '+row.contact_pct+'%','受力方向检查 '+row.force_pct+'%','全程最大估计穿入 '+Number(row.peak_mm).toFixed(1)+' 毫米'];if(row.torque!=null)values.push('平衡力偶检查 '+row.torque+'%');el('contact').textContent=values.join('　｜　')}
+function tick(n){if(n!==serial||!playing)return;const f=Math.min(row.frames-1,Math.floor(master.currentTime*30+.001));display(f);if(master.ended){stop();return}for(const v of shown.slice(1)){if(!v.seeking&&Math.abs(v.currentTime-master.currentTime)>.045)v.currentTime=master.currentTime}requestAnimationFrame(()=>tick(n))}
+el('play').onclick=async()=>{if(playing){stop();return}if(master.ended)jump(0);const n=++serial;for(const v of shown){v.playbackRate=Number(el('rate').value);if(v!==master)v.currentTime=master.currentTime}try{await Promise.all(shown.map(v=>v.play()));if(n!==serial)return;playing=true;el('play').textContent='暂停';tick(n)}catch{stop()}};
+el('prev').onclick=()=>jump(Number(seek.value)-1);el('next').onclick=()=>jump(Number(seek.value)+1);seek.oninput=()=>jump(Number(seek.value));el('rate').onchange=()=>shown.forEach(v=>v.playbackRate=Number(el('rate').value));task.onchange=load;if(rows.length){task.value=rows.find(r=>r.lip)?.key||rows[0].key;load()}
+</script></html>

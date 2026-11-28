@@ -1,0 +1,9 @@
+每个发布任务有独立目录。config.json 记录源 episode、场景、物体时序输入校验值、交互区间、当前人体解算方法、可用的历史检查点和每个机位的渲染输入。worker.npz 是该版的完整原生骨架解，含逐帧局部关节变换、根节点和源帧索引。rig.json 提供骨骼顺序与运动限位；axes.json 提供逐轴检查。各机位的 extrinsics.npz 含原始内外参与时间戳。
+
+在已部署 Isaac Sim 4.1 和 egoengine 的机器上解压，先运行
+python3 replay.py insert_the_markpen_in_penholder_right_arm --run /mnt/data/pengjiaqi/egoengine-workspace/run --out ./rendered --check-only
+去掉 --check-only 生成机械臂和人手双栏 MP4。可用 --view 选择 config.json 的 views 中列出的机位。需要对应的原始 USD、纹理、物体运动、Worker 资产和机械臂视频可访问。更换绝对挂载位置时也要重映射 USD 内的引用与外部数据挂载。
+
+四条插花、插笔任务另存了解算前的 solver-seed.npz、五指目标位置、接触分侧、求解步数、时间节点、逐帧接触和截面穿入检查。用 python3 rerun_solver.py <任务> --run <部署目录/run> --out <新文件.npz> 从该项 solver-input 的实际初值重新执行最后一次约束 IK，并与发布解按数组对照。recipe.json 指定该项真正使用的求解器和校验值。已有任务以保存的解复现发布动作；checkpoints 列出找到的阶段和参数证据，匹配的输出由 matches_release 标记。历史试算的随机状态和未落盘的命令行无法从最终动作反推。网页中的「待改进」可供查看，有关接触或入镜的不合格原因记录在 config.json 的 validation 里。
+
+每项还保存了 ik-parameters.npz。它给出与该任务原始输入不同的原生关节、每帧拟合的局部变换和其余必要的修正。python3 resolve.py <任务> --source <config.json 的 source_motion> --out <新文件.npz> 可从原始输入重建。逐数组结果由 config.json 里的 SHA-256 验证。

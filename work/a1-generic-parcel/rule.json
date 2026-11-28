@@ -1,0 +1,69 @@
+{
+  "schema": "human-ik-task-rule/v1",
+  "task": "pick_the_package_on_conveyor",
+  "object": "package_0",
+  "asset": "long_horizon/conveyor_food/package/package_2/Aligned_obj.usd",
+  "affordance": "padded_mailer_exposed_rim_opposition",
+  "grasp_prior": "approved_native_worker_object_local_contact",
+  "timing": {
+    "gripper_threshold_m": 0.084,
+    "minimum_closed_s": 0.2,
+    "lift_threshold_m": 0.004,
+    "approach_s": 2.0,
+    "closing_s": 0.5,
+    "contact_lead_s": 0.1
+  },
+  "limits_degrees": {
+    "elbow": [
+      30,
+      130
+    ],
+    "forearm_roll": [
+      -50,
+      50
+    ],
+    "wrist_flex": [
+      -30,
+      30
+    ],
+    "wrist_deviation": [
+      -15,
+      15
+    ]
+  },
+  "solver": {
+    "seed": 32,
+    "stance_search": "2 rim rotations x 5 contact-axis swivels x 4 anatomical seeds; infeasible contact candidates rejected",
+    "stance_max_nfev": 100,
+    "frame_max_nfev": 60,
+    "sequence_optimizer": {
+      "algorithm": "bounded Adam",
+      "iterations": 1100,
+      "device": "CUDA if available",
+      "body_knots": 12
+    },
+    "parameter_source": "Exact objective weights and numerical bounds are pinned by solve_episode.py and temporal.py hashes; rule descriptors are not all runtime overrides."
+  },
+  "qa": {
+    "contact_wrist_error_mm": 4,
+    "contact_rotation_error_deg": 5,
+    "penetration_mm": 4,
+    "finger_crossings": 0,
+    "wrist_step_mm": 42,
+    "wrist_acceleration_mm": 14,
+    "elbow_step_mm": 8
+  },
+  "camera": "exact_episode_head_extrinsics_and_intrinsics",
+  "body": "constant upright rotation; per-episode stance with at most 80 mm smooth whole-body reach compensation; no bone length changes",
+  "failure": "record_failure_do_not_relax_limits_or_modify_reference_trajectory",
+  "scope": "prototype for the verified package_2 mailer asset; no claim for arbitrary parcel shapes",
+  "references": [
+    "https://github.com/facebookresearch/ContactOpt",
+    "https://github.com/facebookresearch/spider"
+  ],
+  "limitations": [
+    "Shoulder biomechanical limits and scene collisions require additional validation",
+    "Current grip cache supports only the identified package_2 mesh at scale 1",
+    "No passive physical success claim"
+  ]
+}

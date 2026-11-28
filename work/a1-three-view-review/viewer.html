@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InternData-A1 · 三视角同步审阅</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ef;--ink:#162924;--soft:#53665f;--line:#bdcbc2;--active:#205443}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "PingFang SC","Helvetica Neue",sans-serif}main{width:min(100%,1960px);margin:auto;padding:20px clamp(12px,2.8vw,48px) 40px}header,.line,.controls,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,2.3vw,34px);letter-spacing:-.035em}h2{font-size:clamp(20px,1.8vw,27px)}h3{font-size:17px}.muted,small{color:var(--soft)}button,select,input,.download{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px}button,select,.download{cursor:pointer}button:hover,.download:hover{border-color:var(--active)}button[aria-pressed=true]{background:var(--active);color:white;border-color:var(--active)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cc870f;outline-offset:2px}.parts{margin:15px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.parts button{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;font-weight:600}.parts span{font-weight:400;font-variant-numeric:tabular-nums}.screen{overflow:hidden;border-radius:10px;background:#142922;color:white}.labels{display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(12px,1.15vw,18px);font-weight:600;text-align:center;padding:7px 0}.labels span+span{border-left:1px solid #53685c}video{display:block;width:100%;aspect-ratio:16/3;background:#071410}.info{padding:12px 0 9px}.controls,.links{justify-content:flex-start;gap:7px}.meta{font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere}.controls{padding:8px 0}.links{margin-left:auto}.download{text-decoration:none}.windows{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0;color:var(--soft);font-size:13px}.windows button{padding:3px 8px;color:var(--ink)}.notice{color:#65480c;background:#f4ead1;border-radius:6px;padding:6px 10px;margin-top:6px}.catalog{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.list{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.list button{text-align:left}.list button[aria-pressed=true]{font-weight:600}.frame{min-width:95px;font-variant-numeric:tabular-nums}input{width:min(260px,100%)}@media(max-width:720px){main{padding:12px}.parts{grid-template-columns:repeat(2,1fr)}.links{margin-left:0}.labels{font-size:12px}.catalog .line{align-items:flex-start}.parts button{padding:7px 10px}}
+</style></head><body><main>
+<header><h1>InternData-A1 · 三视角同步审阅</h1><span id="summary" class="muted"></span><a href="InternData-A1-90项三视角质检.html">逐项质检</a></header>
+<nav id="parts" class="parts" aria-label="任务分区"></nav>
+<section class="screen" aria-label="三路同步视频"><div class="labels"><span>机械臂 · 记录画面</span><span id="midview">Worker · 数据集机位</span><span>Worker · 固定正面第三人称</span></div><video id="video" aria-label="机械臂、第一人称和固定正面同步对照" preload="auto" playsinline controls></video></section>
+<div class="line info"><div><h2 id="name"></h2><p id="meta" class="muted meta"></p></div><div class="controls"><button id="prev" title="键盘 ←">← 上一项</button><button id="next" title="键盘 →">下一项 →</button></div></div>
+<div class="controls"><span id="counter" class="frame"></span><button id="back" title="键盘 ,">上一帧</button><button id="forth" title="键盘 .">下一帧</button><label>速度 <select id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label><div class="links"><a class="download" id="save">下载三视角视频</a><button id="config">下载本任务 IK 配置</button></div></div>
+<div id="windows" class="windows" hidden></div><p id="notice" class="notice" hidden></p>
+<section class="catalog"><div class="line"><h3 id="section"></h3><input type="search" id="search" aria-label="搜索本分区任务" placeholder="搜索本分区任务"></div><nav id="tasks" class="list" aria-label="任务列表"></nav><p id="empty" class="muted" hidden>本分区没有匹配的任务。</p></section>
+</main>
+<!-- ENTRIES -->
+<script>
+'use strict';
+const entries=JSON.parse(document.querySelector('#data').textContent);
+const $=id=>document.getElementById(id), player=$('video'), categories=[...new Set(entries.map(x=>x.cat))];
+let current, category, url, visible=[], frame=0, generation=0;
+function btn(text,handler){const b=document.createElement('button');b.textContent=text;b.onclick=handler;return b}
+function frameSet(n){frame=Math.max(0,Math.min(current.frames-1,n));$('counter').textContent=(frame+1)+' / '+current.frames+' 帧'}
+function seek(n){player.pause();frameSet(n);player.currentTime=(frame+.08)/30}
+function navigation(){
+  const q=$('search').value.trim().toLowerCase();visible=entries.filter(x=>x.cat===category&&[x.name,x.key,x.grip].join(' ').toLowerCase().includes(q));
+  $('tasks').replaceChildren(...visible.map(x=>{const b=btn(x.name,()=>pick(x));b.dataset.key=x.key;b.setAttribute('aria-pressed',String(current?.key===x.key));return b}));
+  $('empty').hidden=visible.length>0;$('section').textContent=category+' · '+visible.length+' 项';
+  $('prev').disabled=$('next').disabled=visible.length<2;
+  for(const x of $('parts').children)x.setAttribute('aria-pressed',String(x.dataset.cat===category));
+}
+function move(d){if(!visible.length)return;const i=visible.indexOf(current);pick(visible[i<0?0:(i+d+visible.length)%visible.length])}
+function pick(x){
+  const epoch=++generation;current=x;category=x.cat;navigation();
+  $('midview').textContent=x.recorded_view==='aligned'?'Worker · 数据集外部机位':'Human ego · 数据集头部机位';
+  player.pause();const old=url,raw=atob($('media-'+x.key).textContent),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));player.src=url;
+  player.defaultPlaybackRate=Number($('rate').value);player.playbackRate=player.defaultPlaybackRate;
+  if(old)URL.revokeObjectURL(old);
+  $('save').href=url;$('save').download=x.key+'-三视角.mp4';$('name').textContent=x.name;
+  $('meta').textContent=x.key+' · '+x.episode+' · '+x.frames+' 帧 · 30 fps';frameSet(0);
+  const notes=x.qa?.reasons||[];$('notice').hidden=!notes.length;$('notice').textContent=notes.length?'原任务复核记录 · '+notes.join('；'):'';
+  const w=(x.config.interaction_windows||[]).filter(r=>Number.isInteger(r.start)&&r.start>=0&&r.start<x.frames).sort((a,b)=>a.start-b.start);
+  $('windows').replaceChildren();$('windows').hidden=!w.length;
+  if(w.length){$('windows').append('跳至交互起点');for(const r of w){const hand=({L:'左手',R:'右手',left:'左手',right:'右手'})[r.side]||'';const b=btn(hand+' '+(r.start/30).toFixed(1)+' 秒',()=>seek(r.start));b.title=r.object||r.mode||'';$('windows').append(b)}}
+  try{history.replaceState(null,'','#'+encodeURIComponent(x.key))}catch{}
+  function track(t,m){if(epoch!==generation)return;frameSet(Math.round(m.mediaTime*30));player.requestVideoFrameCallback(track)}
+  if(player.requestVideoFrameCallback)player.requestVideoFrameCallback(track);
+}
+$('summary').textContent=categories.length+' 个分区 · '+entries.length+' 项任务';
+for(const c of categories){const b=btn(c,()=>{category=c;$('search').value='';pick(entries.find(x=>x.cat===c))});b.dataset.cat=c;const total=document.createElement('span');total.textContent=entries.filter(x=>x.cat===c).length+' 项';b.append(total);$('parts').append(b)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('back').onclick=()=>seek(frame-1);$('forth').onclick=()=>seek(frame+1);
+$('rate').onchange=()=>{player.playbackRate=Number($('rate').value)};
+$('search').oninput=navigation;
+player.ontimeupdate=()=>{if(!player.requestVideoFrameCallback)frameSet(Math.floor(player.currentTime*30+.0001))};
+player.onended=()=>frameSet(current.frames-1);
+$('config').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(current.config,null,2)],{type:'application/json'}));a.href=u;a.download=current.key+'-IK.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||document.fullscreenElement)return;
+ const action={'ArrowRight':()=>move(1),'ArrowLeft':()=>move(-1),',':()=>seek(frame-1),'.':()=>seek(frame+1)}[e.key];if(action){e.preventDefault();action()}});
+document.addEventListener('DOMContentLoaded',()=>{const init=entries.find(x=>'#'+x.key===location.hash)||entries[0];pick(init);
+ const f=new URL(location.href).searchParams.get('frame');
+ if(f!==null&&/^\d+$/.test(f)){const go=()=>{if(current===init)seek(Number(f))};if(player.readyState>=1)go();else player.addEventListener('loadedmetadata',go,{once:true})}
+});
+</script>
+<!-- STREAMS -->
+</body></html>

@@ -1,0 +1,1318 @@
+{
+ "key": "insert_the_flower_in_vase_right_arm",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-quality/insert_the_flower_in_vase_right_arm/worker.npz",
+ "source_sha256": "7c914f67894b1782c26b91ea15ed27e37fc61701de4f0d92b8315a5b11681f5c",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/videos/chunk-000/images.rgb.head/episode_000004.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/scene.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/data/chunk-000/episode_000004.parquet",
+ "source_frames": 449,
+ "category": "basic_tasks",
+ "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm",
+ "interaction_windows": [
+  {
+   "gripper_close": 111,
+   "motion_onset": 111,
+   "side": "R",
+   "object": "oo3d_object1",
+   "start": 108,
+   "end_exclusive": 401
+  }
+ ],
+ "matched_motion_path": "a1-idle-review/final/insert_the_flower_in_vase_right_arm",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/insert_the_flower_in_vase_right_arm",
+   "method": null,
+   "worker_sha256": "f9b52a13a55a6c61e7547f4f2c2215ce93af306ba08ab8ef743367f08639dcdb",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/insert_the_flower_in_vase_right_arm",
+   "method": {
+    "L": "feasible closest solution",
+    "R": "contact IK"
+   },
+   "worker_sha256": "d75fb6accc8c827396f4d6c69d40cad4fb0af9a42f83ca66f4a4200e77715b57",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/final/insert_the_flower_in_vase_right_arm",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+   "matches_release": true
+  }
+ ],
+ "solver_evidence": {
+  "recipe.json": {
+   "selected": "fix_choice_final",
+   "steps": [
+    "rerun_solver.py insert_the_flower_in_vase_right_arm --run <run> --out <new-worker.npz>"
+   ],
+   "pre_fit_seed": "solver-seed.npz",
+   "stage_config": "pinch.json",
+   "frozen_reconstruction": "resolve.py",
+   "thresholds": {
+    "distal_skin_gap_mm": 3,
+    "opposed_fraction": 0.9,
+    "shaft_cross_section_peak_mm": 3,
+    "table_peak_mm": 2
+   },
+   "final_solver": "contact_ik.py",
+   "initial_stage": "choice_final",
+   "initial_files": {
+    "worker.npz": "d949eb1e70377d4642a30e07a0ba1fed4982174055209ef88fc848c14a3f47a9",
+    "pinch.json": "06d4478c680603f5a7413270372f06cdce3576b53e7df534370394784eba8168"
+   },
+   "published_motion_sha256": "f1e003ef10741d0176ad3a0e1c4ee7cf377d8191123e314f9706cf22ed939c09"
+  },
+  "clearance.json": {
+   "before": {
+    "shaft_inside_peak_mm": 2.35,
+    "shaft_inside_p95_mm": 2.17,
+    "table_inside_peak_mm": 0,
+    "peak_table_frame": 110
+   },
+   "after": {
+    "shaft_inside_peak_mm": 1.85,
+    "shaft_inside_p95_mm": 0.0,
+    "table_inside_peak_mm": 0,
+    "peak_table_frame": 108
+   }
+  },
+  "shaft-check.json": {
+   "before": {
+    "hold_frames": 293,
+    "all_four_opposed_frames": 0,
+    "opposed_at_least_two_frames": 31,
+    "digit_frames": [
+     293,
+     293,
+     0,
+     6,
+     31
+    ],
+    "digit_side_gap_p95_mm": [
+     0.48,
+     0.29,
+     200.0,
+     200.0,
+     200.0
+    ],
+    "initial_wrist_above_shaft_mm": 98.23
+   },
+   "after": {
+    "hold_frames": 293,
+    "all_four_opposed_frames": 292,
+    "opposed_at_least_two_frames": 293,
+    "digit_frames": [
+     293,
+     293,
+     293,
+     293,
+     292
+    ],
+    "digit_side_gap_p95_mm": [
+     0.46,
+     0.47,
+     0.51,
+     0.47,
+     0.51
+    ],
+    "initial_wrist_above_shaft_mm": 93.47
+   }
+  },
+  "pinch.json": {
+   "key": "insert_the_flower_in_vase_right_arm",
+   "side": "R",
+   "begin": 108,
+   "end_exclusive": 401,
+   "object": "oo3d_object1",
+   "mesh_sha256": "9840f990f851f1a4c6da2feb8747a12e260965e327a865f92b26f65f6df0d1d0",
+   "object_coordinates": "registered rigid mesh; metres",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "thumb_outward": [
+    0.7378653886637497,
+    0.0,
+    0.6749479003686834
+   ],
+   "surface_targets_m": [
+    [
+     -0.002488193864908045,
+     0.030999999999999996,
+     0.008161944940310216
+    ],
+    [
+     -0.005939517892632909,
+     0.009999999999999995,
+     0.005636794342842286
+    ],
+    [
+     -0.00591893419863032,
+     0.026999999999999996,
+     0.005197150010632911
+    ],
+    [
+     -0.005701785087686205,
+     0.044,
+     0.004519023040056856
+    ],
+    [
+     -0.005504672963832755,
+     0.06,
+     0.0035581567759662585
+    ]
+   ],
+   "digit_order": [
+    "Thumb",
+    "Index",
+    "Mid",
+    "Ring",
+    "Pinky"
+   ],
+   "source_worker_sha256": "d75fb6accc8c827396f4d6c69d40cad4fb0af9a42f83ca66f4a4200e77715b57",
+   "iterations": 680,
+   "knot_stride_frames": 4,
+   "solver": "template2.py",
+   "output_sha256": "f1e003ef10741d0176ad3a0e1c4ee7cf377d8191123e314f9706cf22ed939c09",
+   "canonical_hand_to_object": [
+    [
+     -0.8538114971263754,
+     0.18656375572645084,
+     -0.48600449722676164,
+     -0.05354842858151617
+    ],
+    [
+     0.47235310077667236,
+     0.6700807809829712,
+     -0.5726033449172974,
+     -0.007147183641791344
+    ],
+    [
+     0.21883523509835656,
+     -0.7184608027924657,
+     -0.6602465618143194,
+     0.09811355946518753
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "native_finger_rotations": [
+    [
+     [
+      0.791901171207428,
+      -0.5866439938545227,
+      -0.169532909989357
+     ],
+     [
+      0.5837199091911316,
+      0.8087575435638428,
+      -0.07198742032051086
+     ],
+     [
+      0.17934201657772064,
+      -0.041952818632125854,
+      0.982891857624054
+     ]
+    ],
+    [
+     [
+      0.9910106062889099,
+      0.12828537821769714,
+      0.03795868158340454
+     ],
+     [
+      -0.13370564579963684,
+      0.9400590062141418,
+      0.3137066066265106
+     ],
+     [
+      0.00456057395786047,
+      -0.3159618377685547,
+      0.9487609267234802
+     ]
+    ],
+    [
+     [
+      0.1897197961807251,
+      -0.9818326234817505,
+      -0.0033273680601269007
+     ],
+     [
+      0.9807829856872559,
+      0.18967187404632568,
+      -0.04570908099412918
+     ],
+     [
+      0.04550977051258087,
+      0.0054084910079836845,
+      0.9989492297172546
+     ]
+    ],
+    [
+     [
+      0.7599311470985413,
+      -0.6499915719032288,
+      -0.003963972441852093
+     ],
+     [
+      0.6177648305892944,
+      0.7203299403190613,
+      0.31542229652404785
+     ],
+     [
+      -0.20216645300388336,
+      -0.24214798212051392,
+      0.9489431381225586
+     ]
+    ],
+    [
+     [
+      0.3220222294330597,
+      -0.9466610550880432,
+      -0.011594641953706741
+     ],
+     [
+      0.9463906288146973,
+      0.32221081852912903,
+      -0.022908801212906837
+     ],
+     [
+      0.02542278915643692,
+      -0.003595917485654354,
+      0.9996703267097473
+     ]
+    ],
+    [
+     [
+      0.7568727731704712,
+      -0.6535494327545166,
+      -0.00409580348059535
+     ],
+     [
+      0.6533533334732056,
+      0.756774365901947,
+      -0.020540039986371994
+     ],
+     [
+      0.016523530706763268,
+      0.012870189733803272,
+      0.9997806549072266
+     ]
+    ],
+    [
+     [
+      0.8669710755348206,
+      -0.4983372390270233,
+      0.004593990743160248
+     ],
+     [
+      0.4605488181114197,
+      0.7976394295692444,
+      -0.38944339752197266
+     ],
+     [
+      0.1904097944498062,
+      0.3397518992424011,
+      0.9210389256477356
+     ]
+    ],
+    [
+     [
+      0.24073363840579987,
+      -0.970565676689148,
+      -0.0070389495231211185
+     ],
+     [
+      0.9705309867858887,
+      0.2407931536436081,
+      -0.009388581849634647
+     ],
+     [
+      0.010807166807353497,
+      -0.004571371246129274,
+      0.9999311566352844
+     ]
+    ],
+    [
+     [
+      0.6979943513870239,
+      -0.7160964608192444,
+      -0.00312650459818542
+     ],
+     [
+      0.7157495617866516,
+      0.6977801322937012,
+      -0.028381919488310814
+     ],
+     [
+      0.022505806758999825,
+      0.01757262647151947,
+      0.9995922446250916
+     ]
+    ],
+    [
+     [
+      0.9995694756507874,
+      -0.02821916714310646,
+      -0.008031579665839672
+     ],
+     [
+      0.02325553633272648,
+      0.9289249181747437,
+      -0.36953702569007874
+     ],
+     [
+      0.017888762056827545,
+      0.36919116973876953,
+      0.9291812777519226
+     ]
+    ],
+    [
+     [
+      0.13177484273910522,
+      -0.9912796020507812,
+      0.0002011473261518404
+     ],
+     [
+      0.9912769794464111,
+      0.13177494704723358,
+      0.002316888887435198
+     ],
+     [
+      -0.002323190914466977,
+      -0.00010591495083644986,
+      0.9999973177909851
+     ]
+    ],
+    [
+     [
+      0.6762484908103943,
+      -0.7366636395454407,
+      -0.0038289399817585945
+     ],
+     [
+      0.7366599440574646,
+      0.6762584447860718,
+      -0.002575540216639638
+     ],
+     [
+      0.0044866600073874,
+      -0.0010789213702082634,
+      0.9999893307685852
+     ]
+    ],
+    [
+     [
+      0.9951508641242981,
+      0.09751082956790924,
+      -0.012896382249891758
+     ],
+     [
+      -0.09500738978385925,
+      0.9189937114715576,
+      -0.3826543092727661
+     ],
+     [
+      -0.025461243465542793,
+      0.38202404975891113,
+      0.923801600933075
+     ]
+    ],
+    [
+     [
+      0.653704822063446,
+      -0.7567322254180908,
+      0.005127229727804661
+     ],
+     [
+      0.7567195892333984,
+      0.6536035537719727,
+      -0.013339368626475334
+     ],
+     [
+      0.006743154488503933,
+      0.0125998854637146,
+      0.9998978972434998
+     ]
+    ],
+    [
+     [
+      0.912351131439209,
+      -0.4092438817024231,
+      -0.01160944439470768
+     ],
+     [
+      0.40909308195114136,
+      0.9123945236206055,
+      -0.013380452059209347
+     ],
+     [
+      0.016068261116743088,
+      0.007458326872438192,
+      0.9998430609703064
+     ]
+    ]
+   ],
+   "template_source_frame": 331,
+   "arm_fit_cost": 7.268333403163254,
+   "selected_template": "second_final",
+   "roll_degrees": -35,
+   "selection_solver": "choose.py",
+   "contact_ik": {
+    "seed": "choice_final",
+    "solver": "contact_ik.py",
+    "iterations": 64,
+    "clearance_m": 0.00045
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/fit.json"
+ },
+ "selected_method": "Contact-preserving Worker IK with body-side rest",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/fit.json",
+   "sha256": "425ebe017457238182c22984d6895550b1a792ca9ba1f6237e97727448fd0d34"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/motion.npz",
+   "sha256": "ad1bf868a7a05ffd117113ebe2d859f66d0859a9d0807bdc10dd6b0b04c6dec5"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "409730162507e838ece1d284acd27db8eec1b43d109603789074445489a8a565",
+  "result_arrays": {
+   "local": "45f8a128e922ae275c4458973e0a7d280db1b1f8348702f8b7708d3d35818521",
+   "world_transform": "87d6b79a9e5d76e8d151409b083285d76e20f64f6fa8cb31361410cec87168c0",
+   "ego": "b7e2e23625f620311c7e57c824482fc1be33e54a7cae0ca1b02f7bb5c17d8c44",
+   "time": "7145a193f64a9d38c34d527ab622b7229f11a6b1e8bdc7e678b0509bbce74e88",
+   "source_frame": "f93caecfd9a0eecc5aeae1390f194f807c3827314db3752c61d6aa944833b46e"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "insert_the_flower_in_vase_right_arm",
+    "category": "basic_tasks",
+    "frames": 449,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-idle-review/final/insert_the_flower_in_vase_right_arm/worker.npz",
+    "worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower_r",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/videos/chunk-000/images.rgb.head/episode_000004.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "449"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/data/chunk-000/episode_000004.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/right_hand_simple_arena_0723/0000001",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower_r/trajectory.npz",
+    "convention": "generation camera2env_head in USD optical axes",
+    "crosscheck": {},
+    "K": [
+     323.3450127395618,
+     323.3450127395618,
+     319.55,
+     182.18
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9954953533753943,
+      0.06816351212744531,
+      -0.06589944629851772,
+      -0.03064315721204427
+     ],
+     [
+      0.09480592996376926,
+      -0.7223812983840607,
+      0.6849650322378976,
+      -0.5053284582343627
+     ],
+     [
+      -0.0009149052980899358,
+      -0.6881271651078822,
+      -0.7255895310634554,
+      1.4639654783741392
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 4.018541331710438e-06,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "fb2f901b9a2dd166c0a86df6b0e1657a58dbe8e5c59ae53f332e16fd679b9518",
+   "stage_sha256": "f1620f62344df64b2ab9eba8d2899db602f530081835a6b494de7d0433ea2cd6",
+   "robot_sha256": "88fb0f5ff99a221e49bb04c7c1a09490513cfa75d7ee01223c9e207bd961a9b7",
+   "video_sha256": "f25390be8daa440831936c627007cec69aa9fcaba422f5f4e0f9f1a47c8a485d",
+   "frames": 449,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "insert_the_flower_in_vase_right_arm",
+    "category": "basic_tasks",
+    "frames": 449,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-slim/published/insert_the_flower_in_vase_right_arm/worker.npz",
+    "worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm/scene.usda",
+    "layout": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-layout/insert_the_flower_in_vase_right_arm",
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower_r",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/videos/chunk-000/images.rgb.head/episode_000004.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "449"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/data/chunk-000/episode_000004.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Place_flower/right_hand_simple_arena_0723/0000001",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     757.3522577888108,
+     757.3522577888108,
+     320.0,
+     71.3890366016216
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -1.0,
+      -0.0,
+      -0.0,
+      -0.03066791594028473
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      2.092698711156845
+     ],
+     [
+      0.0,
+      -1.0,
+      -0.0,
+      1.7243874263763428
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 449,
+   "camera_sha256": "e9d84cc1172ac804f7fd57a55a5b5db9f050d40238f1fd4b83576113d7ee523f",
+   "stage_sha256": "f1620f62344df64b2ab9eba8d2899db602f530081835a6b494de7d0433ea2cd6",
+   "robot_sha256": "88fb0f5ff99a221e49bb04c7c1a09490513cfa75d7ee01223c9e207bd961a9b7",
+   "video_sha256": "e7decb7db4b21838b6c61f37423b1ffbd6c3011f21ad1fc390354c0a7539ed53",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+    "rendered_worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+    "source_camera_sha256": "fb2f901b9a2dd166c0a86df6b0e1657a58dbe8e5c59ae53f332e16fd679b9518",
+    "frames": 449,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9992814378084329,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "registered tabletop corners",
+    "world_corners": [
+     [
+      -0.8009680175781246,
+      -0.42455065319824187,
+      1.0414530544776561
+     ],
+     [
+      0.8009680175781253,
+      -0.42455065319824187,
+      1.0414530544776561
+     ],
+     [
+      0.8009680175781253,
+      0.4245506531982424,
+      1.0414530544776561
+     ],
+     [
+      -0.8009680175781246,
+      0.4245506531982424,
+      1.0414530544776561
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     62.50023235180424,
+     29.999999999999993,
+     577.4997676481958,
+     330.0
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+  "source_sha256": "7c914f67894b1782c26b91ea15ed27e37fc61701de4f0d92b8315a5b11681f5c",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-slim",
+  "method": "object-relative five-pad shaft pinch; bounded temporal IK",
+  "selected_checkpoint": "a1-idle-review/final/insert_the_flower_in_vase_right_arm",
+  "contact_events": [
+   {
+    "gripper_close": 111,
+    "motion_onset": 111,
+    "side": "R",
+    "object": "oo3d_object1",
+    "start": 108,
+    "end_exclusive": 401
+   }
+  ],
+  "parameters": {
+   "key": "insert_the_flower_in_vase_right_arm",
+   "side": "R",
+   "begin": 108,
+   "end_exclusive": 401,
+   "object": "oo3d_object1",
+   "mesh_sha256": "9840f990f851f1a4c6da2feb8747a12e260965e327a865f92b26f65f6df0d1d0",
+   "object_coordinates": "registered rigid mesh; metres",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "thumb_outward": [
+    0.7378653886637497,
+    0.0,
+    0.6749479003686834
+   ],
+   "surface_targets_m": [
+    [
+     -0.002488193864908045,
+     0.030999999999999996,
+     0.008161944940310216
+    ],
+    [
+     -0.005939517892632909,
+     0.009999999999999995,
+     0.005636794342842286
+    ],
+    [
+     -0.00591893419863032,
+     0.026999999999999996,
+     0.005197150010632911
+    ],
+    [
+     -0.005701785087686205,
+     0.044,
+     0.004519023040056856
+    ],
+    [
+     -0.005504672963832755,
+     0.06,
+     0.0035581567759662585
+    ]
+   ],
+   "digit_order": [
+    "Thumb",
+    "Index",
+    "Mid",
+    "Ring",
+    "Pinky"
+   ],
+   "source_worker_sha256": "d75fb6accc8c827396f4d6c69d40cad4fb0af9a42f83ca66f4a4200e77715b57",
+   "iterations": 680,
+   "knot_stride_frames": 4,
+   "solver": "template2.py",
+   "output_sha256": "f1e003ef10741d0176ad3a0e1c4ee7cf377d8191123e314f9706cf22ed939c09",
+   "canonical_hand_to_object": [
+    [
+     -0.8538114971263754,
+     0.18656375572645084,
+     -0.48600449722676164,
+     -0.05354842858151617
+    ],
+    [
+     0.47235310077667236,
+     0.6700807809829712,
+     -0.5726033449172974,
+     -0.007147183641791344
+    ],
+    [
+     0.21883523509835656,
+     -0.7184608027924657,
+     -0.6602465618143194,
+     0.09811355946518753
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "native_finger_rotations": [
+    [
+     [
+      0.791901171207428,
+      -0.5866439938545227,
+      -0.169532909989357
+     ],
+     [
+      0.5837199091911316,
+      0.8087575435638428,
+      -0.07198742032051086
+     ],
+     [
+      0.17934201657772064,
+      -0.041952818632125854,
+      0.982891857624054
+     ]
+    ],
+    [
+     [
+      0.9910106062889099,
+      0.12828537821769714,
+      0.03795868158340454
+     ],
+     [
+      -0.13370564579963684,
+      0.9400590062141418,
+      0.3137066066265106
+     ],
+     [
+      0.00456057395786047,
+      -0.3159618377685547,
+      0.9487609267234802
+     ]
+    ],
+    [
+     [
+      0.1897197961807251,
+      -0.9818326234817505,
+      -0.0033273680601269007
+     ],
+     [
+      0.9807829856872559,
+      0.18967187404632568,
+      -0.04570908099412918
+     ],
+     [
+      0.04550977051258087,
+      0.0054084910079836845,
+      0.9989492297172546
+     ]
+    ],
+    [
+     [
+      0.7599311470985413,
+      -0.6499915719032288,
+      -0.003963972441852093
+     ],
+     [
+      0.6177648305892944,
+      0.7203299403190613,
+      0.31542229652404785
+     ],
+     [
+      -0.20216645300388336,
+      -0.24214798212051392,
+      0.9489431381225586
+     ]
+    ],
+    [
+     [
+      0.3220222294330597,
+      -0.9466610550880432,
+      -0.011594641953706741
+     ],
+     [
+      0.9463906288146973,
+      0.32221081852912903,
+      -0.022908801212906837
+     ],
+     [
+      0.02542278915643692,
+      -0.003595917485654354,
+      0.9996703267097473
+     ]
+    ],
+    [
+     [
+      0.7568727731704712,
+      -0.6535494327545166,
+      -0.00409580348059535
+     ],
+     [
+      0.6533533334732056,
+      0.756774365901947,
+      -0.020540039986371994
+     ],
+     [
+      0.016523530706763268,
+      0.012870189733803272,
+      0.9997806549072266
+     ]
+    ],
+    [
+     [
+      0.8669710755348206,
+      -0.4983372390270233,
+      0.004593990743160248
+     ],
+     [
+      0.4605488181114197,
+      0.7976394295692444,
+      -0.38944339752197266
+     ],
+     [
+      0.1904097944498062,
+      0.3397518992424011,
+      0.9210389256477356
+     ]
+    ],
+    [
+     [
+      0.24073363840579987,
+      -0.970565676689148,
+      -0.0070389495231211185
+     ],
+     [
+      0.9705309867858887,
+      0.2407931536436081,
+      -0.009388581849634647
+     ],
+     [
+      0.010807166807353497,
+      -0.004571371246129274,
+      0.9999311566352844
+     ]
+    ],
+    [
+     [
+      0.6979943513870239,
+      -0.7160964608192444,
+      -0.00312650459818542
+     ],
+     [
+      0.7157495617866516,
+      0.6977801322937012,
+      -0.028381919488310814
+     ],
+     [
+      0.022505806758999825,
+      0.01757262647151947,
+      0.9995922446250916
+     ]
+    ],
+    [
+     [
+      0.9995694756507874,
+      -0.02821916714310646,
+      -0.008031579665839672
+     ],
+     [
+      0.02325553633272648,
+      0.9289249181747437,
+      -0.36953702569007874
+     ],
+     [
+      0.017888762056827545,
+      0.36919116973876953,
+      0.9291812777519226
+     ]
+    ],
+    [
+     [
+      0.13177484273910522,
+      -0.9912796020507812,
+      0.0002011473261518404
+     ],
+     [
+      0.9912769794464111,
+      0.13177494704723358,
+      0.002316888887435198
+     ],
+     [
+      -0.002323190914466977,
+      -0.00010591495083644986,
+      0.9999973177909851
+     ]
+    ],
+    [
+     [
+      0.6762484908103943,
+      -0.7366636395454407,
+      -0.0038289399817585945
+     ],
+     [
+      0.7366599440574646,
+      0.6762584447860718,
+      -0.002575540216639638
+     ],
+     [
+      0.0044866600073874,
+      -0.0010789213702082634,
+      0.9999893307685852
+     ]
+    ],
+    [
+     [
+      0.9951508641242981,
+      0.09751082956790924,
+      -0.012896382249891758
+     ],
+     [
+      -0.09500738978385925,
+      0.9189937114715576,
+      -0.3826543092727661
+     ],
+     [
+      -0.025461243465542793,
+      0.38202404975891113,
+      0.923801600933075
+     ]
+    ],
+    [
+     [
+      0.653704822063446,
+      -0.7567322254180908,
+      0.005127229727804661
+     ],
+     [
+      0.7567195892333984,
+      0.6536035537719727,
+      -0.013339368626475334
+     ],
+     [
+      0.006743154488503933,
+      0.0125998854637146,
+      0.9998978972434998
+     ]
+    ],
+    [
+     [
+      0.912351131439209,
+      -0.4092438817024231,
+      -0.01160944439470768
+     ],
+     [
+      0.40909308195114136,
+      0.9123945236206055,
+      -0.013380452059209347
+     ],
+     [
+      0.016068261116743088,
+      0.007458326872438192,
+      0.9998430609703064
+     ]
+    ]
+   ],
+   "template_source_frame": 331,
+   "arm_fit_cost": 7.268333403163254,
+   "selected_template": "second_final",
+   "roll_degrees": -35,
+   "selection_solver": "choose.py",
+   "contact_ik": {
+    "seed": "choice_final",
+    "solver": "contact_ik.py",
+    "iterations": 64,
+    "clearance_m": 0.00045
+   }
+  },
+  "regenerate": [
+   "rerun_solver.py insert_the_flower_in_vase_right_arm --run <run> --out <new-worker.npz>"
+  ],
+  "selected_parameters": "pinch.json",
+  "seed_archive": "solver-seed.npz",
+  "prior_checkpoint": "a1-slim/production/final/insert_the_flower_in_vase_right_arm",
+  "idle_arm_pass": {
+   "input_worker": "f1e003ef10741d0176ad3a0e1c4ee7cf377d8191123e314f9706cf22ed939c09",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  }
+ },
+ "validation": {
+  "worker": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 0.5631399317406144
+  },
+  "publish": true,
+  "review_reasons": [
+   "official hold crop"
+  ]
+ },
+ "quality": {
+  "contact": {
+   "before": {
+    "hold_frames": 293,
+    "all_four_opposed_frames": 0,
+    "opposed_at_least_two_frames": 31,
+    "digit_frames": [
+     293,
+     293,
+     0,
+     6,
+     31
+    ],
+    "digit_side_gap_p95_mm": [
+     0.48,
+     0.29,
+     200.0,
+     200.0,
+     200.0
+    ],
+    "initial_wrist_above_shaft_mm": 98.23
+   },
+   "after": {
+    "hold_frames": 293,
+    "all_four_opposed_frames": 292,
+    "opposed_at_least_two_frames": 293,
+    "digit_frames": [
+     293,
+     293,
+     293,
+     293,
+     292
+    ],
+    "digit_side_gap_p95_mm": [
+     0.46,
+     0.47,
+     0.51,
+     0.47,
+     0.51
+    ],
+    "initial_wrist_above_shaft_mm": 93.47
+   }
+  },
+  "surface": {
+   "before": {
+    "shaft_inside_peak_mm": 2.35,
+    "shaft_inside_p95_mm": 2.17,
+    "table_inside_peak_mm": 0,
+    "peak_table_frame": 110
+   },
+   "after": {
+    "shaft_inside_peak_mm": 1.85,
+    "shaft_inside_p95_mm": 0.0,
+    "table_inside_peak_mm": 0,
+    "peak_table_frame": 108
+   }
+  }
+ },
+ "replay_command": "python3 replay.py insert_the_flower_in_vase_right_arm --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py insert_the_flower_in_vase_right_arm --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "7c914f67894b1782c26b91ea15ed27e37fc61701de4f0d92b8315a5b11681f5c",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "409730162507e838ece1d284acd27db8eec1b43d109603789074445489a8a565",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "insert_the_flower_in_vase_right_arm",
+  "accepted": true,
+  "frames": 449,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      449
+     ]
+    ],
+    "transition": [],
+    "protected": 0,
+    "tested_frames": 449,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 49,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.14060053240249806,
+     0.15812187427106086,
+     -1.3949783349653164,
+     0.39787484099276066,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -4.0
+   },
+   "R": {
+    "contacts": [
+     [
+      108,
+      401
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 449
+   }
+  },
+  "limit_excess": -0.3698773174978678,
+  "shoulder": {
+   "L": 10.897382663829347,
+   "R": 62.38482385720876
+  },
+  "axis_excess": 0.035,
+  "previous_worker": "f1e003ef10741d0176ad3a0e1c4ee7cf377d8191123e314f9706cf22ed939c09",
+  "worker": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 449,
+     "old_frames_with_vertex_in_frustum": 449,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "fb2f901b9a2dd166c0a86df6b0e1657a58dbe8e5c59ae53f332e16fd679b9518",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/flower_r/trajectory.npz",
+  "convention": "generation camera2env_head in USD optical axes",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/insert_the_flower_in_vase_right_arm/data/chunk-000/episode_000004.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "2c105e83a9cef223087c237dad15226ed41c696b0c60bea94030f70b9e71cf9b",
+  "events": [
+   {
+    "side": "R",
+    "begin": 108,
+    "end": 401,
+    "pad_visible_frames": 165,
+    "frames": 293,
+    "longest_out_of_frame": 128,
+    "outside_ranges": [
+     [
+      273,
+      401
+     ]
+    ]
+   }
+  ],
+  "visible_fraction": 0.5631399317406144,
+  "longest_gap": 128
+ }
+}

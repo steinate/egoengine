@@ -1,0 +1,924 @@
+{
+ "key": "heat_the_food_in_the_microwave",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-hoi-refinement/heat_the_food_in_the_microwave-continuous/worker.npz",
+ "source_sha256": "a7acf6308eded5ec4cac8fb4e9ed204a179da03fa8298d8386b43d23e3d2ed34",
+ "source_recording": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_39/microwave/2025-09-28_12_14_01_281655/images.rgb.head/demo.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave/replay.usdc",
+ "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+ "source_frames": 780,
+ "category": "articulation_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "start": 495,
+   "end_exclusive": 780,
+   "side": "left",
+   "mode": "push",
+   "link": "link0",
+   "digits": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "start": 141,
+   "end_exclusive": 262,
+   "side": "right",
+   "mode": "food",
+   "link": "food",
+   "digits": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/heat_the_food_in_the_microwave",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/heat_the_food_in_the_microwave",
+   "method": null,
+   "worker_sha256": "33e9522c3a53b1f7f1fbc5fd1ceca42d1c1f6dc3822cb5673669df899fce1e9e",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/heat_the_food_in_the_microwave",
+   "method": {
+    "L": "contact IK",
+    "R": "contact IK"
+   },
+   "worker_sha256": "b869bde6de90f9f70de19001b3f82a0f474dca80c423a2f37726d2fe20ed4cf1",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-microwave-family/final/heat_the_food_in_the_microwave",
+   "method": "time-coupled bounded arm and five-finger IK with mesh contact and elbow clearance",
+   "worker_sha256": "1787a867b1cb3a744990c28308a19c8acfd00759f0428b4b8144e1807220f480",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/edge/accepted/heat_the_food_in_the_microwave",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "852d2e951709cdb831d68ebf78147e95f64cb64dda5f07c55adb47aac650e9d3",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/heat_the_food_in_the_microwave",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915"
+  }
+ ],
+ "solver_evidence": {
+  "door_audit": {
+   "excluded_web_views": [],
+   "key": "heat_the_food_in_the_microwave",
+   "status": "修正并通过",
+   "trial": "A",
+   "failed": [],
+   "before": {
+    "longest_contact_gap_frames": 3,
+    "key": "heat_the_food_in_the_microwave",
+    "side": "L",
+    "kind": "push",
+    "window": [
+     495,
+     780
+    ],
+    "frames": 780,
+    "hold": 285,
+    "contact_frames": 277,
+    "contact_fraction": 0.9719298245614035,
+    "per_digit": [
+     279,
+     267,
+     279
+    ],
+    "peak_panel_or_rod_depth_mm": 0.4404687163424015,
+    "held_p95_depth_mm": 0.39234902149017925,
+    "peak_pad_target_mm": 11.67185902821765,
+    "elbow_lateral_min_cm": 3.22129987180233,
+    "humeral_twist_deg": 45.95311489165485,
+    "wrist_step_deg": 1.866290628199366,
+    "wrist_half_second_deg": 15.021262087859572,
+    "bad_joints": [],
+    "axes_excess_deg": 0.079,
+    "framed_contacts": {
+     "tasks": 0.9719298245614035
+    }
+   },
+   "before_views": {
+    "tasks": {
+     "frames": 780,
+     "target_any_visible_fraction": 0.9333333333333333,
+     "target_in_frame_fraction": 1.0,
+     "side": "L",
+     "view": "tasks",
+     "window": [
+      495,
+      780
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.5107366952178205,
+     "worst_sleeve_over_door": 0.5768699831279718,
+     "max_held_sleeve_fraction": 0.33273003472222223,
+     "disconnected_right_hand_frames": 0,
+     "min_right_hand_pixels": 925,
+     "min_held_right_hand_pixels": 925,
+     "max_sleeve_fraction": 0.32559895833333335,
+     "max_sleeve_over_door_fraction": 0.5768699831279718,
+     "min_visible_door_pixels": 3554,
+     "hand_or_door_invisible": 0,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 0.9719298245614035
+    }
+   },
+   "assessed": {
+    "longest_contact_gap_frames": 0,
+    "key": "heat_the_food_in_the_microwave",
+    "side": "L",
+    "kind": "push",
+    "window": [
+     495,
+     780
+    ],
+    "frames": 780,
+    "hold": 285,
+    "contact_frames": 285,
+    "contact_fraction": 1.0,
+    "per_digit": [
+     285,
+     285,
+     285
+    ],
+    "peak_panel_or_rod_depth_mm": 0.4411122424975433,
+    "held_p95_depth_mm": 0.44039807313438484,
+    "peak_pad_target_mm": 3.906456423563291,
+    "elbow_lateral_min_cm": 20.730724930763245,
+    "humeral_twist_deg": 45.009359561529635,
+    "wrist_step_deg": 0.6552745261964564,
+    "wrist_half_second_deg": 9.414349920911713,
+    "bad_joints": [],
+    "axes_excess_deg": 0.079,
+    "framed_contacts": {
+     "tasks": 1.0
+    }
+   },
+   "assessed_views": {
+    "tasks": {
+     "frames": 780,
+     "target_any_visible_fraction": 1.0,
+     "target_in_frame_fraction": 1.0,
+     "side": "L",
+     "view": "tasks",
+     "window": [
+      495,
+      780
+     ],
+     "invisible_during_contact": 0,
+     "p95_sleeve_over_door": 0.0,
+     "worst_sleeve_over_door": 0.0015338207474819775,
+     "max_held_sleeve_fraction": 0.0757638888888889,
+     "disconnected_right_hand_frames": 0,
+     "min_right_hand_pixels": 2843,
+     "min_held_right_hand_pixels": 4505,
+     "max_sleeve_fraction": 0.0686328125,
+     "max_sleeve_over_door_fraction": 0.0015338207474819775,
+     "min_visible_door_pixels": 3554,
+     "hand_or_door_invisible": 0,
+     "opposing_sites_framed_fraction": 1.0,
+     "framing_margin_px": 12,
+     "actual_contact_in_frame_fraction": 1.0
+    }
+   },
+   "criteria": {
+    "mesh_contact_distance_mm": 4.5,
+    "site_radius_mm": 17,
+    "penetration_limit_mm": 3,
+    "minimum_grasp_fraction": 0.95,
+    "longest_contact_gap_frames": 4,
+    "minimum_elbow_offset_cm": 10,
+    "humeral_twist_max_deg": 67,
+    "wrist_max_deg_per_frame": 5,
+    "wrist_max_deg_in_half_second": 50,
+    "camera_margin_px": 12,
+    "minimum_contact_framing_fraction": 0.95,
+    "minimum_target_visible_fraction": 0.95,
+    "maximum_sleeve_screen_fraction": 0.35,
+    "maximum_sleeve_door_fraction": 0.55
+   }
+  }
+ },
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave/scene-check.json",
+   "sha256": "d50f010ad06ab8ce8d1129c2d7c359fe376262443b0687be82d0dfd8625b4fb1"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "9b06063ed86dd35cd4871927123290b4f2a49849bf5df2f716273c68f5d6dcae",
+  "result_arrays": {
+   "local": "f158fd70a406f6c5a7512ec7360b39203e25b21e370a8de48b85e647f6f57667",
+   "world_transform": "e895627cfadbafca2daa624ac4bc25c7b7abeddf4a383b8abb37811ed214920d",
+   "ego": "67b33ed812c6f0f9e430a82ec2b2611fa0ea61fbb36b90ec5060f8ba1b5db0cf",
+   "front": "3cfef8769685f9ff57669d435044898866674d810607e7bacc646dada5a0c5aa",
+   "source_frame": "be35fdda15bbf506ce5c64b4f144315481306df586714bec6d174d9162e7a3b0",
+   "time": "f2005900ac3a7848c6819a803c28def20c0aa1e33f7dcbaaf41b5130e8769e4e"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "heat_the_food_in_the_microwave",
+    "category": "articulation_tasks",
+    "frames": 780,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/heat_the_food_in_the_microwave/worker.npz",
+    "worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_39/microwave/2025-09-28_12_14_01_281655/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "780"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_39/microwave/2025-09-28_12_14_01_281655",
+    "camera_source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+    "convention": "published OpenCV camera to robot to environment",
+    "crosscheck": {
+     "max_translation_m": 3.4119965741657194e-08,
+     "max_axis_error": 1.0274043190511284e-07
+    },
+    "K": [
+     323.3450012207031,
+     323.3450012207031,
+     319.54998779296875,
+     182.17999267578125
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9996901709463664,
+      0.022464903841442393,
+      -0.010718685022842287,
+      -0.00654889177531004
+     ],
+     [
+      0.023250669458799385,
+      -0.6890535473620724,
+      0.7243373628617135,
+      -0.47320047020912176
+     ],
+     [
+      0.008886421267406184,
+      -0.7243621587045658,
+      -0.6893623826072316,
+      1.2674221992492674
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.00010256486241392611,
+    "ego_mesh": "left_sleeve",
+    "sleeve_start": 0.4,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "9623945bf2a83e84b77effb9e890ef14d0809e94dc50eafeba75913a821550e5",
+   "stage_sha256": "d82fe8cfb37806a348c2de3bd35660777e97caaf420b1e59da817098d85488f3",
+   "robot_sha256": "58cc77d83f9ff5d14da38fece2b5bc9a0cfdf661211676bec280665d12b28353",
+   "video_sha256": "59907c6c5e6f62c340e9dbec3bcc784cdab55e912011034a2f25459004478afb",
+   "frames": 780,
+   "microwave_review": {
+    "shown_on_web": true,
+    "pose": "修正并通过"
+   },
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "heat_the_food_in_the_microwave",
+    "category": "articulation_tasks",
+    "frames": 780,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/heat_the_food_in_the_microwave/worker.npz",
+    "worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave/replay.usdc",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-five-replays/art_heat_the_food_in_the_microwave",
+    "robot": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_39/microwave/2025-09-28_12_14_01_281655/images.rgb.head/demo.mp4",
+    "video": {
+     "width": 1280,
+     "height": 720,
+     "r_frame_rate": "15/1",
+     "nb_frames": "780"
+    },
+    "parquet": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/Task_39/microwave/2025-09-28_12_14_01_281655",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     507.63546623382655,
+     507.63546623382655,
+     320.0,
+     -123.0
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.9999999919751501,
+      -0.0,
+      -0.00012668741008761027,
+      -0.028422801377715048
+     ],
+     [
+      0.00012668741008761027,
+      -0.0,
+      -0.9999999919751501,
+      2.145265070002178
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      2.399961357308404
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 780,
+   "camera_sha256": "9552b24df5abf83b0de8760db27276e4705c4907a14e16598d30f5680812279d",
+   "stage_sha256": "d82fe8cfb37806a348c2de3bd35660777e97caaf420b1e59da817098d85488f3",
+   "robot_sha256": "58cc77d83f9ff5d14da38fece2b5bc9a0cfdf661211676bec280665d12b28353",
+   "video_sha256": "694e6eecb4db51101757ac76f16d0b5ee65483bdc39b2766d1f5a303f91876aa",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+    "rendered_worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+    "source_camera_sha256": "9623945bf2a83e84b77effb9e890ef14d0809e94dc50eafeba75913a821550e5",
+    "frames": 780,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0000000000000002,
+    "worker_facing_alignment": 0.9999743295211997,
+    "subject": "head, elbows, hands and tabletop",
+    "camera_height_above_table_m": 1.6399999999999997,
+    "table_source": "/World/Table",
+    "world_corners": [
+     [
+      -0.8002012489199987,
+      -0.42036368102017574,
+      0.7599613573084042
+     ],
+     [
+      0.7976846497741206,
+      -0.4205661130479213,
+      0.7599613573084042
+     ],
+     [
+      0.7977910541626776,
+      0.4193309819324744,
+      0.7599613573084042
+     ],
+     [
+      -0.8000948445314416,
+      0.4195334139602199,
+      0.7599613573084042
+     ]
+    ],
+    "table_edge_vertical_difference_px": 5.684341886080802e-14,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     147.40394148049893,
+     66.7389200601987,
+     492.59605851950107,
+     293.2610799398014
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+  "source_sha256": "a7acf6308eded5ec4cac8fb4e9ed204a179da03fa8298d8386b43d23e3d2ed34",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-microwave-family",
+  "method": "time-coupled bounded arm and five-finger IK with mesh contact and elbow clearance",
+  "selected_checkpoint": "a1-body-contact/final/heat_the_food_in_the_microwave",
+  "contact_events": [
+   {
+    "start": 495,
+    "end_exclusive": 780,
+    "side": "left",
+    "mode": "push",
+    "link": "link0",
+    "digits": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "start": 141,
+    "end_exclusive": 262,
+    "side": "right",
+    "mode": "food",
+    "link": "food",
+    "digits": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "parameters": {
+   "seed_sha256": "982c256c2992769106ea6b1ad44a7bd16192ef2f0cb8b390c8781fe1461d2fcd",
+   "patch": {
+    "key": "heat_the_food_in_the_microwave",
+    "kind": "push",
+    "slots": [
+     1,
+     2,
+     3
+    ],
+    "window": [
+     495,
+     780
+    ],
+    "side": "L",
+    "surface_targets": [
+     [
+      0.13842312839248605,
+      0.00968970101415021,
+      0.13381781051849406
+     ],
+     [
+      0.12423827404574544,
+      0.009686930822186721,
+      0.1283117099523685
+     ],
+     [
+      0.1096505207349156,
+      0.009685044655908411,
+      0.12455658129351999
+     ]
+    ],
+    "mesh_size": [
+     0.27348453456903776,
+     0.035813556283097,
+     0.23854573534978274
+    ],
+    "axis": "hinge to free edge, outward, upwards"
+   },
+   "variant": "A",
+   "method": "time-coupled bounded arm and five-finger IK with mesh contact and elbow clearance"
+  },
+  "seed_archive": "solver-seed.npz",
+  "lineage": "lineage.json",
+  "regenerate": [
+   [
+    "solve_family.py",
+    "heat_the_food_in_the_microwave",
+    "A"
+   ]
+  ],
+  "intermediate_checks": {
+   "each_step": [
+    "inspect_hand.py",
+    "<variant>",
+    "heat_the_food_in_the_microwave"
+   ],
+   "handle_shell": []
+  },
+  "door_geometry": "door-model",
+  "prior_checkpoint": "a1-microwave-family/final/heat_the_food_in_the_microwave",
+  "idle_arm_pass": {
+   "input_worker": "1787a867b1cb3a744990c28308a19c8acfd00759f0428b4b8144e1807220f480",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+  "kinematic_reasons": [],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 1.0
+  },
+  "publish": true,
+  "review_reasons": [
+   "official hold crop"
+  ]
+ },
+ "replay_command": "python3 replay.py heat_the_food_in_the_microwave --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py heat_the_food_in_the_microwave --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "a7acf6308eded5ec4cac8fb4e9ed204a179da03fa8298d8386b43d23e3d2ed34",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "9b06063ed86dd35cd4871927123290b4f2a49849bf5df2f716273c68f5d6dcae",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "heat_the_food_in_the_microwave",
+  "frames": 780,
+  "sides": {
+   "L": {
+    "contacts": [
+     [
+      495,
+      780
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      395
+     ]
+    ],
+    "transition": [
+     [
+      395,
+      484
+     ]
+    ],
+    "tested_frames": 395,
+    "protected": 296,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.15082663286357903,
+     0.26732116419532076,
+     -1.3830044709828102,
+     0.39728163719289866,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.09829257454569262,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 6.521779057186616,
+    "half": 59.567917188005595,
+    "twist": 35.445649144800655,
+    "axes": 0.079
+   },
+   "R": {
+    "contacts": [
+     [
+      141,
+      262
+     ]
+    ],
+    "parked": [
+     [
+      0,
+      41
+     ],
+     [
+      361,
+      780
+     ]
+    ],
+    "transition": [
+     [
+      41,
+      130
+     ],
+     [
+      272,
+      361
+     ]
+    ],
+    "tested_frames": 460,
+    "protected": 142,
+    "unconfirmed_visibility": {
+     "tasks": 0
+    },
+    "width": 90,
+    "park_rad": [
+     0.0,
+     0.0,
+     -0.3023476015027179,
+     -0.22866219064288834,
+     1.3939122076233512,
+     0.5278704251673368,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "peak_limit_excess": -0.1765211927528707,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 5.63274235990341,
+    "half": 67.11400952176967,
+    "twist": 32.72213146068509,
+    "axes": 0.079
+   }
+  },
+  "accepted": true,
+  "previous_worker": "1787a867b1cb3a744990c28308a19c8acfd00759f0428b4b8144e1807220f480",
+  "worker": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+  "checked_cameras": [
+   "tasks"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 395,
+     "old_frames_with_vertex_in_frustum": 395,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 460,
+     "old_frames_with_vertex_in_frustum": 460,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 33.86,
+    "worst": 459,
+    "severe_frames": 25,
+    "over_10mm": 31
+   },
+   "Lforearm": {
+    "peak_mm": 57.67,
+    "worst": 459,
+    "severe_frames": 166,
+    "over_10mm": 281
+   },
+   "Rhand": {
+    "peak_mm": 39.0,
+    "worst": 99,
+    "severe_frames": 26,
+    "over_10mm": 42
+   },
+   "Rforearm": {
+    "peak_mm": 51.83,
+    "worst": 99,
+    "severe_frames": 39,
+    "over_10mm": 114
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 445,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 5.33,
+    "worst": 446,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 304,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 1.42,
+    "worst": 84,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    0.007145713083446026,
+    -0.04450981318950653,
+    0.0
+   ],
+   "seed": "852d2e951709cdb831d68ebf78147e95f64cb64dda5f07c55adb47aac650e9d3",
+   "steps": 540,
+   "stride": 2
+  },
+  "validation": {
+   "key": "heat_the_food_in_the_microwave",
+   "peak": 5.33,
+   "local_excess": -0.1765211927528707,
+   "native_axis_excess": 0.079,
+   "sides": {
+    "L": {
+     "hold_max": 0.08961094637722024,
+     "hold_p95": 0.034355426768634824,
+     "world_step_deg": 6.137771676731606,
+     "world_half_second_deg": 59.367535120156425,
+     "twist": 33.798064658111,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 1.6240044401119043,
+     "hold_p95": 0.5068551944304843,
+     "world_step_deg": 5.375499118611173,
+     "world_half_second_deg": 67.48565974719571,
+     "twist": 28.611638902849677,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 780,
+   "worker": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+   "ok": true
+  },
+  "seed": "852d2e951709cdb831d68ebf78147e95f64cb64dda5f07c55adb47aac650e9d3",
+  "target_contact": {
+   "worker": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+   "events": [
+    {
+     "side": "L",
+     "begin": 495,
+     "end": 780,
+     "object": "link0",
+     "mode": "push",
+     "near_p95_mm": 0.018950883671641352,
+     "near_max_mm": 0.4901139736175537,
+     "two_p95_mm": 0.0394150197505951,
+     "two_within_10mm": 1.0,
+     "near_worst": 687,
+     "digit_p50_mm": [
+      0.01589476875960827,
+      0.008396437391638756,
+      0.01598619669675827
+     ]
+    },
+    {
+     "side": "R",
+     "begin": 141,
+     "end": 262,
+     "object": "food",
+     "mode": "food",
+     "near_p95_mm": 0.0962582677602768,
+     "near_max_mm": 0.21553805470466614,
+     "two_p95_mm": 0.2822364866733551,
+     "two_within_10mm": 1.0,
+     "near_worst": 253,
+     "digit_p50_mm": [
+      0.09406924247741699,
+      0.05384739115834236,
+      0.035333145409822464
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "9623945bf2a83e84b77effb9e890ef14d0809e94dc50eafeba75913a821550e5",
+  "source": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+  "convention": "published OpenCV camera to robot to environment",
+  "episode": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-coverage/release-samples/articulation_tasks/heat_the_food_in_the_microwave/episode_000000.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "fe38a7415f7667fce9f3dde7dfdbc4f094b69ee49956bd36f816c3f47b692915",
+  "events": [
+   {
+    "side": "L",
+    "begin": 495,
+    "end": 780,
+    "pad_visible_frames": 285,
+    "frames": 285,
+    "longest_out_of_frame": 0,
+    "outside_ranges": []
+   },
+   {
+    "side": "R",
+    "begin": 141,
+    "end": 262,
+    "pad_visible_frames": 68,
+    "frames": 121,
+    "longest_out_of_frame": 53,
+    "outside_ranges": [
+     [
+      141,
+      194
+     ]
+    ]
+   }
+  ],
+  "visible_fraction": 0.8694581280788177,
+  "longest_gap": 53
+ }
+}

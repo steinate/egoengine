@@ -1,0 +1,21 @@
+{
+  "version": "native-thumb-cmc3-mcp1-ip1-v1",
+  "scope": "Experimental candidates only; do not rewrite manually approved tasks",
+  "distal_thumb": "MCP and IP hinge rotations, no independent longitudinal twist",
+  "mcp_flex_deg": [-5, 55],
+  "ip_flex_deg": [-5, 63],
+  "range_status": "Conservative animation working bounds, not population-wide anatomical limits",
+  "cmc": "Existing bounded three-dimensional opposition; requires separate natural-pose validation",
+  "axis_calibration": "Native skeleton and volar skin; not equivalent to cadaveric axis measurement",
+  "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3627365/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3653006/",
+    "https://pubmed.ncbi.nlm.nih.gov/7586826/"
+  ],
+  "acceptance": [
+    "Re-optimize contact instead of clipping an existing motion after the fact",
+    "Native skin inter-digit and digit-palm collision checks",
+    "No phase discontinuity or object/camera/timestamp edits",
+    "Full ego and front visual review; physics proxy success alone is insufficient"
+  ]
+}

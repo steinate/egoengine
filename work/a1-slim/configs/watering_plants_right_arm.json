@@ -1,0 +1,705 @@
+{
+ "key": "watering_plants_right_arm",
+ "source_motion": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/worker.npz",
+ "source_sha256": "4eb039ff922d51de954531d197dc7b0612d89ee9a2aa5c3deacd28cf61b53319",
+ "source_recording": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+ "source_scene": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+ "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+ "source_frames": 833,
+ "category": "basic_tasks",
+ "layout": null,
+ "interaction_windows": [
+  {
+   "side": "R",
+   "object": "watering_can",
+   "begin": 159,
+   "end": 827,
+   "source_onset": 164,
+   "local_contact": [
+    0.08708529174327845,
+    0.01335450634360312,
+    -0.010555244982242577
+   ]
+  }
+ ],
+ "matched_motion_path": "a1-body-contact/final/watering_plants_right_arm",
+ "checkpoints": [
+  {
+   "stage": "a1-joint-replan/plans/watering_plants_right_arm",
+   "method": null,
+   "worker_sha256": "11934a69be03f28256a3965dc12c492385132834afa5c90dd06b0c0774e4cc20",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/polished/final/watering_plants_right_arm",
+   "method": "native-axis, whole-arm and grasp-constrained replanning",
+   "worker_sha256": "8f9ddcf9393c2c0f4c382a9b1b40a8c1a10bb9584fdee5c2acbf0725ceaee65e",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/remedy/final/watering_plants_right_arm",
+   "method": {
+    "L": "feasible closest solution",
+    "R": "contact IK"
+   },
+   "worker_sha256": "38168de9b02774fc634946c86d0baeb6dc01ab818813c1c94b182f0df35052fc",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/precision/final/watering_plants_right_arm",
+   "method": "framewise contact correction with world and local rotation bounds",
+   "worker_sha256": "e4ba26aaf8d6c4e5dfddd975942746d2ccc744e9953012a0ebc42f2abb67be50",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/upperarm/final/watering_plants_right_arm",
+   "method": "framewise contact correction with world and local rotation bounds",
+   "worker_sha256": "ebed0be50f1009e59dd0b037912e9c2cdc867167b10dfe96d2256ba77e79bcc9",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/settled/final/watering_plants_right_arm",
+   "method": "native upper-arm and whole-hand velocity projection",
+   "worker_sha256": "0c7a70685b621ad20a25291543925c00e23031970e10c08c5b09a2c24f87854d",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/native/final/watering_plants_right_arm",
+   "method": {
+    "L": "feasible closest solution",
+    "R": "contact IK"
+   },
+   "worker_sha256": "6e84eade4e966827fe698c3adf26fc129d3ad7a2089bca16bb6981dad7c76067",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/palm/final/watering_plants_right_arm",
+   "method": "multi-start full palm transform IK with native longitudinal twist bound",
+   "worker_sha256": "a88b449bd99c34d72c46053a83d82036105296bfa81098384a638c13f4f84523",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/handle/final/watering_plants_right_arm",
+   "method": "pinch and wrap around registered outer watering handle",
+   "worker_sha256": "25d99017a158630e1ccb422e0207c29d16fdd28a0ea60197de1b19209f63df89",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/wrap/final/watering_plants_right_arm",
+   "method": "opposed patches on registered upright watering handle",
+   "worker_sha256": "648a6fd92ea7fab8f3432f24b542777960ae5ac1c33498df7dfdf7b15063173f",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-joint-replan/wrap_settled/final/watering_plants_right_arm",
+   "method": "native upper-arm and whole-hand velocity projection",
+   "worker_sha256": "8a54e8e105dac3b261766fea610d9662c3eb1193476a27fc1fd7343ede2debc9",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-idle-review/accepted/watering_plants_right_arm",
+   "method": "body-side rest between interactions",
+   "worker_sha256": "8d67d43703504f25e4160749f14c312ef07a0fb8e3dcfd0dd821cecdc3fae0df",
+   "matches_release": false
+  },
+  {
+   "stage": "a1-body-contact/final/watering_plants_right_arm",
+   "method": "Native Worker IK with torso collision and object contact constraints",
+   "matches_release": true,
+   "worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb"
+  }
+ ],
+ "solver_evidence": {},
+ "assets": {
+  "layout_fit": null
+ },
+ "selected_method": "Native Worker IK with torso collision and object contact constraints",
+ "scene_inputs": [
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/objects.npz",
+   "sha256": "df03f705c2cd8c26e0dcb4f0cf89ad7f042bbe8fd103892b199a3333c55152da"
+  },
+  {
+   "path": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/retarget.json",
+   "sha256": "09acaea475f94109c281e4df308db8f47c12d1a5e39a7c1a8f47009208fc18f2"
+  }
+ ],
+ "fitted_parameters": {
+  "file": "ik-parameters.npz",
+  "sha256": "89595d4076abfaf968e9e898782cc3cd9db45c2e931b4bbd7f59d6fb614cbe1e",
+  "result_arrays": {
+   "local": "06836702b4f9a3123799d810fbe32903372bf9a6461e83665f1e143dd9286db2",
+   "world_transform": "5512c80caead6a34f23a679bfd21e35e707f00230ff74ddcecb3466a533d9617",
+   "ego": "3802addc5a3fec7fe0cc3b0aa4b753a4ede2cd7b6efe7f1ae620da9d70249842",
+   "time": "e434732232c94cedfa9a09c69d2057f4a737d9fcd57111386b7f401110a27059",
+   "source_frame": "df5d9a993089242e5596d4cfcf8c716098ce08269e7dc28775bdbab87128fef1"
+  },
+  "native_joint_indices": [
+   49,
+   50,
+   51,
+   52,
+   53,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   77,
+   78,
+   79,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98
+  ]
+ },
+ "schema": 1,
+ "original_run": "/mnt/data/pengjiaqi/egoengine-workspace/run",
+ "default_view": "tasks",
+ "views": {
+  "tasks": {
+   "input": {
+    "key": "watering_plants_right_arm",
+    "category": "basic_tasks",
+    "frames": 833,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/final/watering_plants_right_arm/worker.npz",
+    "worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "833"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+    "camera_source": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001/lmdb",
+    "convention": "generation camera2env_pose in USD axes, named head index from lmdb/info.json",
+    "crosscheck": {},
+    "K": [
+     323.3450127395618,
+     323.3450127395618,
+     319.55,
+     182.18
+    ],
+    "first_camera_to_world_cv": [
+     [
+      0.9995591534339512,
+      0.027342119636176162,
+      -0.01157183132456852,
+      -0.016486074031089273
+     ],
+     [
+      0.028069985976362552,
+      -0.7432972358446491,
+      0.6683721232015822,
+      -0.29524421814998963
+     ],
+     [
+      0.009673400316850472,
+      -0.6684022947892275,
+      -0.7437370487254247,
+      1.248515730071528
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 4.591652966202063e-06,
+    "idle_release_renderer": true
+   },
+   "camera_sha256": "f539414496d975894d5a6d69675da50e58978cc2ba05aeba5cd30c45aaf65bf9",
+   "stage_sha256": "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+   "robot_sha256": "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d",
+   "video_sha256": "2baba7e884089a38138c25059fa6e194ebaf6c3cb505dd21b996e036a8f22019",
+   "frames": 833,
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64"
+   }
+  },
+  "front": {
+   "input": {
+    "key": "watering_plants_right_arm",
+    "category": "basic_tasks",
+    "frames": 833,
+    "worker": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-body-contact/registered/a6b28fe5cc931955/watering_plants_right_arm/worker.npz",
+    "worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+    "stage": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm/set.usda",
+    "layout": null,
+    "original": "/mnt/data/pengjiaqi/egoengine-workspace/run/a1-basic-review/watering_plants_right_arm",
+    "robot": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/videos/chunk-000/images.rgb.head/episode_000003.mp4",
+    "video": {
+     "width": 640,
+     "height": 360,
+     "r_frame_rate": "30/1",
+     "nb_frames": "833"
+    },
+    "parquet": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+    "raw": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001",
+    "camera_source": "Fixed level camera normal to measured tabletop edge",
+    "convention": "OpenCV optical axes (+X right, +Y down, +Z forward) to scene world; translation in metres",
+    "crosscheck": {},
+    "K": [
+     749.4735193190783,
+     749.4735193190783,
+     376.94490116180936,
+     71.98942779352926
+    ],
+    "first_camera_to_world_cv": [
+     [
+      -0.00012704937411060017,
+      -0.0,
+      0.9999999919292283,
+      -2.1395547362993383
+     ],
+     [
+      -0.9999999919292283,
+      -0.0,
+      -0.00012704937411060017,
+      -0.15346594669104208
+     ],
+     [
+      0.0,
+      -1.0,
+      -0.0,
+      1.4301247787475586
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "camera_motion_m": 0.0,
+    "view": "front",
+    "full_body": true,
+    "idle_release_renderer": true
+   },
+   "frames": 833,
+   "camera_sha256": "88103e6b4e3a26df51c4faceec27ded1d33f84e6a152a59d9fba780ec60c8a96",
+   "stage_sha256": "0c6658c169728fe9ce145b78a6ff140c488bfda63c1ed94a2ef588ab018986e1",
+   "robot_sha256": "81c4bc94f32eef314d11b5bdeffae7a0fc44cf1b7b6f1feeeee8e7598c1fa34d",
+   "video_sha256": "01ccb11e4a1a3001e53bb9d771b2df55a6c6d3a9608b768c7104be2f12d1425b",
+   "renderer_sha256": {
+    "render.py": "971d1f8fc81a250142c28f5ff24736ebbec98f1f9c5990edc897c73b73b7999c",
+    "worker_skin.py": "9ff975fd5f8da7d2c09530e47864ec33593e53059c532c432b262e9061c5f4e3",
+    "front_skin.py": "7ce66ee942c20da4892bc125ef65c3c7fa39fa4f00acef0167c0af253cfffc64",
+    "guard.py": "61d2c6fa7cec3f3c0dcf0ce78772d818790fd5c44040fdb29890e33bf56a3a01"
+   },
+   "framing": {
+    "worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+    "rendered_worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+    "source_camera_sha256": "f539414496d975894d5a6d69675da50e58978cc2ba05aeba5cd30c45aaf65bf9",
+    "frames": 833,
+    "pitch_deg": 0,
+    "roll_deg": 0,
+    "front_alignment": 1.0,
+    "worker_facing_alignment": 0.9995324217739859,
+    "subject": "head, elbows, hands and tabletop",
+    "table_source": "/World/table",
+    "world_corners": [
+     [
+      -0.800201553575544,
+      -0.42156472007009843,
+      0.7416132671724034
+     ],
+     [
+      0.7976843446170936,
+      -0.4217677304750022,
+      0.7416132671724034
+     ],
+     [
+      0.7977913578993255,
+      0.42052907041369186,
+      0.7416132671724034
+     ],
+     [
+      -0.8000945402933121,
+      0.42073208081859564,
+      0.7416132671724034
+     ]
+    ],
+    "table_edge_vertical_difference_px": 0.0,
+    "min_depth_m": 1.9999999999999998,
+    "pixel_bounds": [
+     161.7080228718349,
+     29.999999999999993,
+     478.2919771281652,
+     330.0
+    ]
+   }
+  }
+ },
+ "rig": "Reallusion Worker native skeleton",
+ "simulator": "Isaac Sim 4.1",
+ "motion": {
+  "file": "worker.npz",
+  "sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+  "source_sha256": "4eb039ff922d51de954531d197dc7b0612d89ee9a2aa5c3deacd28cf61b53319",
+  "joint_names_and_bounds": "rig.json",
+  "native_axis_limits_and_measurements": "axes.json"
+ },
+ "solver": {
+  "code_directory": "code/a1-joint-replan",
+  "method": "native upper-arm and whole-hand velocity projection",
+  "selected_checkpoint": "a1-body-contact/final/watering_plants_right_arm",
+  "contact_events": [
+   {
+    "side": "R",
+    "object": "watering_can",
+    "begin": 159,
+    "end": 827,
+    "source_onset": 164,
+    "local_contact": [
+     0.08708529174327845,
+     0.01335450634360312,
+     -0.010555244982242577
+    ]
+   }
+  ],
+  "prior_checkpoint": "a1-joint-replan/final/watering_plants_right_arm",
+  "idle_arm_pass": {
+   "input_worker": "8a54e8e105dac3b261766fea610d9662c3eb1193476a27fc1fd7343ede2debc9",
+   "parameters": "idle.json",
+   "frozen_result": "worker.npz",
+   "contact_transforms_verified": true
+  },
+  "body_contact_pass": "body-contact.json"
+ },
+ "validation": {
+  "worker": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+  "kinematic_reasons": [
+   "contact landmark displacement",
+   "opposed grasp duration"
+  ],
+  "visibility_reasons": [],
+  "in_frame_fraction": {
+   "tasks": 0.5299401197604791,
+   "eyes": 1.0,
+   "overview": 1.0
+  },
+  "publish": false,
+  "review_reasons": [
+   "official hold crop"
+  ]
+ },
+ "replay_command": "python3 replay.py watering_plants_right_arm --run <egoengine-workspace/run> --out <output-folder>",
+ "front_replay_command": "python3 replay.py watering_plants_right_arm --view front --run <egoengine-workspace/run> --out <output-folder>",
+ "ik_reconstruction": {
+  "seed": "pre-ik-worker.npz",
+  "seed_sha256": "4eb039ff922d51de954531d197dc7b0612d89ee9a2aa5c3deacd28cf61b53319",
+  "coefficients": "ik-parameters.npz",
+  "coefficients_sha256": "89595d4076abfaf968e9e898782cc3cd9db45c2e931b4bbd7f59d6fb614cbe1e",
+  "verified": "all native Worker arrays match"
+ },
+ "front_character_inputs": {
+  "human41/assets/characters/Assets/Characters/Reallusion/Worker/Props/Worker.usd": "f6a84cb98861ec5c2c98e6b15d5ca5a71e613a256da5fc43c8aafabfcf9db207",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/visual-template.usdc": "b0c3465cc71ac0269def73e3af8f937957b999df9f5a257878fd08d9a82c6352",
+  "task-pairs/hang_cup/seed-43-explicit/human/skin-cache/manifest.json": "0caf661cedbc03a511189bb8f22eaf75ec82a62498ccc1f463d179252245cfb5",
+  "human41/output/worker-mocap-prior.npz": "3797b3b5daae56d472fdd924c248afa1fcc10a82cfeb315e3424e564b21b650e"
+ },
+ "idle_arm_solution": {
+  "key": "watering_plants_right_arm",
+  "frames": 833,
+  "accepted": true,
+  "sides": {
+   "L": {
+    "contacts": [],
+    "parked": [
+     [
+      0,
+      833
+     ]
+    ],
+    "transition": [],
+    "tested_frames": 833,
+    "protected": 0,
+    "unconfirmed_visibility": {
+     "tasks": 0,
+     "eyes": 0
+    },
+    "width": 65,
+    "park_rad": [
+     0.0,
+     0.0,
+     -1.3651285619876488,
+     -1.2125356796994333,
+     -0.6618992071363573,
+     0.1200000000000031,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "waypoint_elbow": 18,
+    "waypoint_shoulder": 0,
+    "setback": 0.6000000000000001,
+    "peak_limit_excess": -3.999999999999994,
+    "penetration_frames": 0,
+    "deepest_m": 0.0,
+    "speed": 1.2244461219186855e-14,
+    "half": 1.2244461219186855e-14
+   },
+   "R": {
+    "contacts": [
+     [
+      159,
+      828
+     ]
+    ],
+    "parked": [],
+    "transition": [],
+    "tested_frames": 0,
+    "protected": 833
+   }
+  },
+  "previous_worker": "8a54e8e105dac3b261766fea610d9662c3eb1193476a27fc1fd7343ede2debc9",
+  "worker": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+  "checked_cameras": [
+   "tasks",
+   "eyes"
+  ],
+  "camera_validation": {
+   "L": {
+    "tasks": {
+     "parked": 833,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    },
+    "eyes": {
+     "parked": 833,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   },
+   "R": {
+    "tasks": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    },
+    "eyes": {
+     "parked": 0,
+     "old_frames_with_vertex_in_frustum": 0,
+     "new_frames_without_separating_plane": 0
+    }
+   }
+  },
+  "body_contact_recheck": {
+   "worker": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+   "parked_hand_or_forearm_visible_frames": 0
+  }
+ },
+ "body_contact": {
+  "method": "20 supporting planes per horizontal section of the Worker jacket in chest coordinates; native skinned hands and forearms at every frame",
+  "severe_threshold_mm": 22,
+  "before": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 218,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 83.83,
+    "worst": 539,
+    "severe_frames": 88,
+    "over_10mm": 104
+   }
+  },
+  "replanned": true,
+  "after": {
+   "Lhand": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Lforearm": {
+    "peak_mm": 0.0,
+    "worst": 0,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rhand": {
+    "peak_mm": 0.0,
+    "worst": 690,
+    "severe_frames": 0,
+    "over_10mm": 0
+   },
+   "Rforearm": {
+    "peak_mm": 0.0,
+    "worst": 532,
+    "severe_frames": 0,
+    "over_10mm": 0
+   }
+  },
+  "solver": {
+   "stance_delta_m": [
+    0.025464016944169998,
+    -0.008983280509710312,
+    0.00582780921831727
+   ],
+   "yaw_deg": 4.020393633215722,
+   "seed": "8d67d43703504f25e4160749f14c312ef07a0fb8e3dcfd0dd821cecdc3fae0df",
+   "steps": 1000,
+   "stride": 1
+  },
+  "validation": {
+   "key": "watering_plants_right_arm",
+   "peak": 0.0,
+   "local_excess": -0.03194550021529263,
+   "native_axis_excess": 0,
+   "sides": {
+    "L": {
+     "hold_max": 0.0,
+     "hold_p95": 0.0,
+     "world_step_deg": 8.868503908345518e-15,
+     "world_half_second_deg": 8.868503908345518e-15,
+     "twist": 84.79881740986605,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    },
+    "R": {
+     "hold_max": 11.767643301247405,
+     "hold_p95": 5.876549561717411,
+     "world_step_deg": 6.590592812728828,
+     "world_half_second_deg": 68.58588572446834,
+     "twist": 89.12696709144257,
+     "park_intrusions": 0,
+     "new_table_mm": 0.0
+    }
+   },
+   "frames": 833,
+   "worker": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+   "ok": true,
+   "target_surface_validation": {
+    "unchanged_proximal_pose": false,
+    "target_depths": [
+     {
+      "prior_p95": 1.6718818049412218,
+      "current_p95": 1.6457715071737764,
+      "increase_p95": 0.0979415548499673
+     }
+    ],
+    "original_landmark_check_pass": false,
+    "grasp_check": true,
+    "depth_check": true
+   }
+  },
+  "seed": "8d67d43703504f25e4160749f14c312ef07a0fb8e3dcfd0dd821cecdc3fae0df",
+  "target_contact": {
+   "worker": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+   "events": [
+    {
+     "side": "R",
+     "begin": 159,
+     "end": 827,
+     "object": "watering_can",
+     "mode": "hold",
+     "near_p95_mm": 0.11099505536258207,
+     "near_max_mm": 14.901687622070312,
+     "two_p95_mm": 1.321259832382202,
+     "two_within_10mm": 0.9985029940119761,
+     "near_worst": 380,
+     "digit_p50_mm": [
+      0.0654766708612442,
+      0.700835108757019,
+      0.030180610716342926,
+      0.04527556151151657,
+      0.26035284996032715
+     ]
+    }
+   ]
+  }
+ },
+ "official_camera_verification": {
+  "ok": true,
+  "compared_extrinsics_sha256": "f539414496d975894d5a6d69675da50e58978cc2ba05aeba5cd30c45aaf65bf9",
+  "source": "/manip-oss/myData-A1/sim/raw_data/lift2/watering_right/render/0000001/lmdb",
+  "convention": "generation camera2env_pose in USD axes, named head index from lmdb/info.json",
+  "episode": "/sim-oss/gaoxing/InternData-A1/unzip/basic_lift2/watering_plants_right_arm/data/chunk-000/episode_000003.parquet",
+  "recorded_view": "tasks",
+  "max_abs_errors": {
+   "T_world_from_camera_cv": 0.0,
+   "T_camera_cv_from_world": 0.0,
+   "T_world_from_camera_usd": 0.0,
+   "K_fx_fy_cx_cy": 0.0,
+   "timestamp_s": 0.0,
+   "frame_index": 0.0
+  }
+ },
+ "recorded_contact_visibility": {
+  "worker_sha256": "b3fc106452574208d73f6a52a2c5fa00418ffd7447bb1f48a94c9107ab9a32bb",
+  "events": [
+   {
+    "side": "R",
+    "begin": 159,
+    "end": 827,
+    "pad_visible_frames": 354,
+    "frames": 668,
+    "longest_out_of_frame": 275,
+    "outside_ranges": [
+     [
+      189,
+      228
+     ],
+     [
+      263,
+      538
+     ]
+    ]
+   }
+  ],
+  "visible_fraction": 0.5299401197604791,
+  "longest_gap": 275
+ }
+}
