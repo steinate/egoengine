@@ -40,6 +40,15 @@ def main():
         cfg = json.loads((folder / "config.json").read_text())
         if sha(folder / "worker.npz") != qa["worker_sha256"]:
             raise RuntimeError("Motion changed after verification")
+        for view in ("ego", "front"):
+            info = json.loads((folder / view / "input.json").read_text())
+            if (
+                info["worker_sha256"] != qa["worker_sha256"]
+                or sha(info["worker"]) != qa["worker_sha256"]
+            ):
+                raise RuntimeError(
+                    "Render motion differs from the verified native motion"
+                )
         if not cfg.get("selected_grasps") or any(
             g.get("grasp_prior") != "official_GrabNet" for g in cfg["selected_grasps"]
         ):
