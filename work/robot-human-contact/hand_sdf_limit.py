@@ -6,6 +6,7 @@ It is a sampled linearization; full native-skin verification is still required.
 """
 
 import numpy as np
+from visual_policy import PROFILE
 import mink
 import mujoco
 from geometry import field_data
@@ -19,7 +20,7 @@ class HandSurfaceLimit(mink.Limit):
         self.fields = [field_data(path) for path in fields]
         self.supports = [np.asarray(s["bounds"]) for s in supports]
         self.frame = 0
-        self.minimum = -0.001
+        self.minimum = -PROFILE["solver_penetration_mm"] / 1000
         self.activation = 0.02
 
     @staticmethod

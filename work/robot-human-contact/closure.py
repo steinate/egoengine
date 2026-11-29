@@ -5,6 +5,43 @@ from scipy.spatial.transform import Rotation
 from geometry import fk, hits
 
 
+def pregrasp(rig, skin, side, curve):
+    """Geometry-derived preshape with 10 mm clearance above the fitted aperture."""
+    names = [n.split("/")[-1] for n in rig["names"]]
+    ids = [
+        names.index(side + "_" + d + str(j))
+        for d in ["Thumb", "Index", "Mid", "Ring", "Pinky"]
+        for j in (1, 2, 3)
+    ]
+    local = np.repeat(rig["rest"][None], len(curve), 0)
+    local[:, ids, :3, :3] = curve
+    G = fk(local, rig["parents"], np.eye(4))
+    tips = np.stack([[skin.points(g)[v].mean(0) for v in skin.tip[:2]] for g in G])
+    axis = tips[-1, 1] - tips[-1, 0]
+    norm = np.linalg.norm(axis)
+    if norm < 1e-6:
+        return dict(fraction=0.0, reason="degenerate opposed aperture")
+    aperture = np.abs((tips[:, 1] - tips[:, 0]) @ (axis / norm))
+    allowed = np.flatnonzero(aperture >= aperture[-1] + 10.0)
+    fraction = float(allowed[-1] / (len(curve) - 1)) if len(allowed) else 0.0
+    return dict(
+        fraction=fraction,
+        clearance_mm=10.0,
+        fitted_aperture_mm=float(aperture[-1]),
+        aperture_curve_mm=aperture.tolist(),
+    )
+
+
+def approach_amount(frame, lead, contact_start, final_close_start, fraction):
+    def ease(value):
+        value = np.clip(value, 0.0, 1.0)
+        return value**3 * (10 - 15 * value + 6 * value**2)
+
+    first = ease((frame - lead) / max(1, final_close_start - lead))
+    last = ease((frame - final_close_start) / max(1, contact_start - final_close_start))
+    return fraction * first + (1 - fraction) * last
+
+
 def plan(rig, skin, side, grip):
     names = [s.split("/")[-1] for s in rig["names"]]
     ids = [

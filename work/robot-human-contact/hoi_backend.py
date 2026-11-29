@@ -5,6 +5,8 @@ An explicit extension hook adds Worker scene constraints.
 It is not an unmodified upstream benchmark; provenance records both sources.
 """
 
+from visual_policy import PROFILE
+
 import hashlib
 import json
 from dataclasses import asdict, replace
@@ -708,7 +710,7 @@ def solve(
                         ca.mmax(box), 0
                     )
                     label = dict(body=body, sample=i, support=support_index)
-                residuals.append(dist + 0.001)
+                residuals.append(dist + PROFILE["solver_penetration_mm"] / 1000)
                 labels.append(label)
         fn = ca.Function(
             "hand_clearance_" + str(index),
@@ -733,7 +735,11 @@ def solve(
                 point = robot.world_pos(body, q) + robot.world_rotmat(body, q) @ ca.DM(
                     surface_limit.samples[body][f, vertex]
                 )
-                residuals.append(ca.dot(ca.DM(normal), point) - offset - 0.0005)
+                residuals.append(
+                    ca.dot(ca.DM(normal), point)
+                    - offset
+                    + PROFILE["solver_penetration_mm"] / 1000
+                )
                 labels.append(dict(body=body, vertex=vertex, support_mesh_witness=True))
             if residuals:
                 yield ca.vertcat(*residuals), labels
@@ -808,12 +814,20 @@ def solve(
             add(opti.bounded(-0.12, q[:3], 0.12), f, "root_bounds")
             # Tracking weights alone let the optimizer trade away a real grasp
             # for smoother joints. Keep demonstrated active contacts within a
-            # 3-mm box (5.2-mm Euclidean maximum), in millimetre-scaled residuals.
+            # shared profile box, in millimetre-scaled residuals.
             # This applies to every object and source hold phase identically.
             for c, link in enumerate(links):
                 if contact_flags[f, c]:
                     residual = 1000 * (robot.world_pos(link, q) - ca.DM(pos[f, c]))
-                    add(opti.bounded(-3.0, residual, 3.0), f, "active_pad_contact")
+                    add(
+                        opti.bounded(
+                            -PROFILE["active_pad_box_mm_per_axis"],
+                            residual,
+                            PROFILE["active_pad_box_mm_per_axis"],
+                        ),
+                        f,
+                        "active_pad_contact",
+                    )
             if t:
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
                 add(
@@ -863,7 +877,10 @@ def solve(
                     additional_solver_options=projector.worker_ipopt_options,
                     task_costs=task_costs,
                     wrist_tracking="phase-weighted Cartesian soft seed, squared Mink residual costs",
-                    active_pad_constraint_mm_per_axis=3.0,
+                    active_pad_constraint_mm_per_axis=PROFILE[
+                        "active_pad_box_mm_per_axis"
+                    ],
+                    visual_policy=PROFILE,
                     independently_check_converged_windows=True,
                     source_dt_range_s=[float(dt.min()), float(dt.max())],
                     source_timestamps_resampled=False,

@@ -23,7 +23,12 @@ from worker_model import (
     native_pose,
     ease,
 )
-from closure import plan as plan_closure, sample as sample_closure
+from closure import (
+    plan as plan_closure,
+    sample as sample_closure,
+    pregrasp,
+    approach_amount,
+)
 
 RULE = dict(
     clavicle_degrees=[-35, 10],
@@ -218,7 +223,7 @@ def stand_outside_support(world, base, parents, names, forward, supports):
     raise RuntimeError("No upright placement outside source support surfaces")
 
 
-def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
+def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_rank=0):
     started = time.monotonic()
     record = json.loads((jobdir / "contacts.json").read_text())
     if not record.get("events"):
@@ -256,6 +261,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
     # Shared finite candidate search for the entire clip, never per-frame body drift.
     trials = []
     best = None
+    ranked_solutions = []
     # Geometry-derived search has no task/episode lookup. Deduplicate projected
     # placements: several forward offsets can collapse onto the same table edge.
     lateral = np.cross([0.0, 0.0, 1.0], forward)
@@ -403,10 +409,12 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                 + total * 0.01
                 + (abs(advance) + abs(side_offset) + abs(height)) * 0.005
             )
-            if ok and (best is None or score < best[0]):
-                best = (score, world, choices)
-    if best is None:
-        raise RuntimeError("No common stance found")
+            if ok:
+                ranked_solutions.append((score, world, choices))
+    ranked_solutions.sort(key=lambda item: item[0])
+    if not 0 <= candidate_rank < len(ranked_solutions):
+        raise RuntimeError("No more feasible common stance candidates")
+    best = ranked_solutions[candidate_rank]
     W = best[1]
     for event, candidate, pads in best[2]:
         event.update(
@@ -426,6 +434,8 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
         )
         curve, qa = plan_closure(rig, skin, event["side"], event["grip"])
         event["closure"] = curve
+        event["pregrasp"] = pregrasp(rig, skin, event["side"], curve)
+        qa["pregrasp"] = event["pregrasp"]
         np.savez_compressed(out / f"closure-{i:02d}.npz", rotations=curve)
         closure_reports.append(qa)
     sequence = np.repeat(base[None], n, 0)
@@ -467,9 +477,12 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
             offset = np.linalg.inv(refs[side][b]) @ event["goals"][b]
             for f in range(lead, tail):
                 if f < b:
-                    close = ease(
-                        (f - max(lead, b - round(0.5 / dt)))
-                        / max(1, min(b - lead, round(0.5 / dt)))
+                    close = approach_amount(
+                        f,
+                        lead,
+                        b,
+                        max(lead, b - round(0.5 / dt)),
+                        event["pregrasp"]["fraction"],
                     )
                 elif f < e:
                     goals[f] = event["goals"][f]
@@ -653,6 +666,8 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
         worker_sha256=sha(out / "worker.npz"),
         solver_sha256=sha(__file__),
         stance_candidates=trials,
+        initialization_rank=candidate_rank,
+        available_initializations=len(ranked_solutions),
         initialization_recovery=initialization_recovery,
         selected_grasps=[
             dict(

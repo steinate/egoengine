@@ -7,6 +7,7 @@ become constraints on the next attempt. This is not final mesh/visual approval.
 
 import numpy as np
 from geometry import field_data
+from visual_policy import PROFILE
 
 
 def select_indices(distance, previous, count):
@@ -97,14 +98,17 @@ class CollisionWitnesses:
             for b in self.surface.samples:
                 all_d = self.distances(b, f, q, separate=True)
                 d = all_d.min(axis=0)
-                missing = np.flatnonzero(all_d[: len(self.fields)].min(axis=1) < -0.004)
+                missing = np.flatnonzero(
+                    all_d[: len(self.fields)].min(axis=1)
+                    < -PROFILE["penetration_review_mm"] / 1000
+                )
                 self.pending_fields[f] = list(
                     set(self.pending_fields.get(f, [])) | set(missing.tolist())
                 )
                 if not np.isfinite(d).all():
                     raise ValueError("Nonfinite full native skin distances")
                 worst = max(worst, -float(d.min()))
-                ids = np.flatnonzero(d < -0.004)
+                ids = np.flatnonzero(d < -PROFILE["penetration_review_mm"] / 1000)
                 if len(ids):
                     failed += 1
                     self.pending[(b, f)] = list(

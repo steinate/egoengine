@@ -451,22 +451,104 @@ def run(
 def run_job(args):
     import contextlib
     import traceback
+    from solve_motion import run as prepare_motion
+    from verify_motion import verify
 
-    source, folder = args[3], args[4]
+    run_root, contacts, grasps, source, folder, window, upstream = args
     folder.mkdir()
+    attempts = folder / "attempts"
+    attempts.mkdir()
+    records, complete = [], []
     with (folder / "solver.log").open(
         "w", buffering=1
     ) as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-        try:
-            run(*args)
-            return source.name, "complete_motion_pending_verification"
-        except Exception as exc:
-            (folder / "failure.json").write_text(
-                json.dumps(
-                    dict(error=repr(exc), traceback=traceback.format_exc()), indent=2
+        for rank in range(3):
+            trial = attempts / f"{rank:02d}"
+            trial.mkdir()
+            seed = source
+            try:
+                if rank:
+                    seed = attempts / f"initialization-{rank:02d}"
+                    seed.mkdir()
+                    original = json.loads((source / "config.json").read_text())
+                    support = (
+                        Path(original["support_cache"]).parents[1]
+                        if original.get("support_cache")
+                        else None
+                    )
+                    rig = np.load(run_root / "human41/output/worker-mocap-prior.npz")
+                    prepare_motion(
+                        contacts,
+                        grasps,
+                        rig,
+                        seed,
+                        support_cache=support,
+                        run_root=run_root,
+                        candidate_rank=rank,
+                    )
+                print("COMMON_INITIALIZATION_ATTEMPT", rank, flush=True)
+                run(run_root, contacts, grasps, seed, trial, window, upstream)
+                verify(run_root, contacts, trial)
+                qa = json.loads((trial / "verification.json").read_text())
+                records.append(
+                    dict(
+                        rank=rank,
+                        status=qa["status"],
+                        directory=str(trial),
+                        source=str(seed),
+                    )
                 )
+                complete.append(
+                    (
+                        len(qa.get("failed_rows", [])),
+                        qa.get("max_object_depth_mm", 1e9),
+                        trial,
+                    )
+                )
+                if qa["status"] == "geometry_pass_visual_pending":
+                    break
+            except Exception as exc:
+                failure = dict(error=repr(exc), traceback=traceback.format_exc())
+                (trial / "failure.json").write_text(json.dumps(failure, indent=2))
+                records.append(
+                    dict(
+                        rank=rank,
+                        status="solve_failed",
+                        directory=str(trial),
+                        error=repr(exc),
+                        source=str(seed),
+                    )
+                )
+                if "No more feasible common stance" in str(exc):
+                    break
+            finally:
+                (folder / "attempts.json").write_text(json.dumps(records, indent=2))
+        if complete:
+            passed = [
+                r for r in records if r["status"] == "geometry_pass_visual_pending"
+            ]
+            chosen = (
+                Path(passed[0]["directory"])
+                if passed
+                else min(complete, key=lambda row: row[:2])[2]
             )
-            return source.name, "FAILED " + repr(exc)
+            # Promote aliases only inside this fresh experiment. Every attempted
+            # initialization and its source/config remain available for audit.
+            for child in chosen.iterdir():
+                (folder / child.name).symlink_to(
+                    child, target_is_directory=child.is_dir()
+                )
+            return (
+                source.name,
+                json.loads((chosen / "verification.json").read_text())["status"],
+            )
+        (folder / "failure.json").write_text(
+            json.dumps(
+                dict(error="All common initializations failed", attempts=records),
+                indent=2,
+            )
+        )
+        return source.name, "FAILED all common initializations"
 
 
 def main():

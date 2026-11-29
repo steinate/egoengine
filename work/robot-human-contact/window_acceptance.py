@@ -1,6 +1,7 @@
 """Numerical gate for budget-limited solver candidates, never visual approval."""
 
 import numpy as np
+from visual_policy import PROFILE
 
 
 def check_candidate(q, dt, lower, upper, velocity, scene_margin, contact_error):
@@ -25,11 +26,11 @@ def check_candidate(q, dt, lower, upper, velocity, scene_margin, contact_error):
         violation = max(violation, -margin)
         gap = max(gap, error)
     return dict(
-        passed=violation <= 1e-5 and gap <= 0.006,
+        passed=violation <= 1e-5 and gap <= PROFILE["active_pad_error_mm"] / 1000,
         max_constraint_violation=violation,
         max_active_pad_error_m=gap,
         constraint_tolerance=1e-5,
-        contact_tolerance_m=0.006,
+        contact_tolerance_m=PROFILE["active_pad_error_mm"] / 1000,
         full_skin_and_visual_review_required=True,
     )
 

@@ -169,13 +169,15 @@ def main():
                 "upstream.py",
                 "upstream-lock.json",
                 "policy.json",
+                "visual_policy.py",
+                "hand_sdf_limit.py",
             ]
             recompute_motion = any(
                 previous["code_sha256"].get(name) != manifest["code_sha256"].get(name)
-                for name in ("solve_motion.py", "phase_targets.py")
+                for name in ("solve_motion.py", "phase_targets.py", "closure.py")
             )
             for name in dependencies:
-                if name == "solve_motion.py":
+                if name in ("solve_motion.py", "closure.py"):
                     continue
                 if previous["code_sha256"].get(name) != manifest["code_sha256"].get(
                     name

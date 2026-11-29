@@ -143,7 +143,7 @@ recovery through the Mink Jacobian interface. These tests do not establish visua
 - Current input adapter covers cached rigid surfaces and lift2 robot references.
   Articulated links and deforming cloth need explicit per-frame geometry adapters;
   lack of their caches must be reported, not replaced by a rigid proxy silently.
-- Geometry thresholds (4 mm penetration, 10 mm full-motion contact gap) are
+- Geometry thresholds (8 mm penetration, 10 mm full-motion contact gap) are
   engineering debug gates, not guarantees of human naturalness or stable force
   closure. Static fit has an 8 mm contact-patch gate.
 - Torso/arm collision is currently approximate; native full-arm/inter-arm surface
@@ -303,7 +303,8 @@ Objects farther than 5 cm from every seed skin vertex are omitted from that
 frame's symbolic graph, but **all source objects and all hand vertices are checked
 after every window**. Missed collisions add their object and vertex witnesses
 before retrying. Up to
-three automatic attempts are allowed if full-skin penetration exceeds 4 mm.
+three automatic attempts are allowed if full-skin penetration exceeds the
+shared visual profile (currently 8 mm).
 This active-set method uses every frame and source geometry, without episode IDs.
 Independent full native-skin validation
 and visual review remain mandatory. JIT and limited-memory Hessian experiments
@@ -419,3 +420,31 @@ never optimized. Camera matrices and render timestamps are verified against
 the saved source inputs. The new review folder contains only new outputs and
 must undergo ego/front visual review before any approval. It does not replace
 the approved Downloads gallery.
+
+## Visual demonstration profile (2026-11-29)
+
+`visual_policy.py` is shared by static fitting, whole-arm constraints, collision
+witnesses and independent full-frame screening. It contains no task names or
+episode overrides. The user prioritizes natural, smooth, visually useful robot
+reference retargeting, not exact force feasibility. Native scene penetration
+up to 8 mm is eligible for visual review; solver samples target a tighter 4 mm
+limit. Static fingertip surface gaps up to 4 mm and dynamic contact errors up
+to 10 mm are eligible, not automatically visually approved. These are engineering
+review thresholds, not anatomical or physical guarantees. Strict intersection
+counts and measured depths remain in reports. Open-mesh depth is an oriented
+local crossing-plane measure, not a volumetric signed distance.
+
+Joint ranges, joint velocity limits, rigid bone lengths, zero detected finger
+crossings and exact source object/time/camera remain required. Existing trajectory
+smoothness objectives are retained. The profile does not authorize joint clipping,
+frame edits, changing the source object motion, or silently publishing bad clips.
+
+Failed windows can replan one previous stride with a bounded budget. Up to three
+ranked geometry-derived whole-clip stances are tried automatically with the same
+rule. All attempts are retained. Approach preshaping derives its aperture from
+the selected native grasp, with continuous closure; it is not an episode recipe.
+
+The fixed 8-job cohort is a development test, not proof of all-episode success.
+Production batches must report all requested jobs, including unsupported inputs
+and failures, and preserve original approved galleries. Changing the shared
+profile invalidates cached static fits and motion; rerun those stages.

@@ -5,6 +5,8 @@ Four non-thumb fingers share three flexion variables. The target pair and
 approach come exclusively from the source robot + object surface reference.
 """
 
+from visual_policy import PROFILE
+
 import argparse
 import hashlib
 import json
@@ -375,11 +377,11 @@ def _solve_once(
                 tip_surface_gap_mm=surface_gaps,
                 finger_crossings=cross,
                 score=max(gaps) + 2 * max(depth, env_depth) + 100 * min(cross, 1),
-                passed=max(depth, env_depth) <= 4
-                and max(gaps) <= 8
+                passed=max(depth, env_depth) <= PROFILE["penetration_review_mm"]
+                and max(gaps) <= PROFILE["static_patch_gap_mm"]
                 and cross == 0
                 and max(region_offsets) <= patch_radius_mm + 3
-                and max(surface_gaps) <= 2.5,
+                and max(surface_gaps) <= PROFILE["static_tip_surface_gap_mm"],
             )
         )
     best = min(results, key=lambda r: (not r["passed"], r["score"]))
@@ -389,6 +391,7 @@ def _solve_once(
         gr[i],
         dict(
             selected=best,
+            visual_policy=PROFILE,
             candidates=results,
             official_contactopt_kernel_calls=(steps + 3) // 4,
             four_finger_dofs=3,

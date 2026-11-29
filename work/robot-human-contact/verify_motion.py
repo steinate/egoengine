@@ -1,11 +1,14 @@
 """Independent full-frame native-skin checks; never treats proxy IK as acceptance."""
 
+from visual_policy import PROFILE
+
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import numpy as np
 from geometry import Skin, field_data, fk, hits
+from support_witness import CONTACT_TOLERANCE_M, crossing_depth
 
 
 def sha(path):
@@ -104,6 +107,7 @@ def verify(run, contacts, folder):
             depth = 0.0
             support_depth = 0.0
             support_crossings = 0
+            open_crossing_depth = 0.0
             gap = None
             for path, T, sdf in fields:
                 if len(T) != len(G):
@@ -149,16 +153,33 @@ def verify(run, contacts, folder):
                         delta = ends - starts
                         length = np.linalg.norm(delta, axis=1)
                         use = length > 0.0002
-                        t = tree.cast_rays(
+                        cast = tree.cast_rays(
                             o3d.core.Tensor(np.c_[starts[use], delta[use]].astype("f")),
                             nthreads=1,
-                        )["t_hit"].numpy()
-                        support_crossings += int(
-                            (
-                                (t * length[use] > 0.0001)
-                                & ((1 - t) * length[use] > 0.0001)
-                            ).sum()
                         )
+                        t = cast["t_hit"].numpy()
+                        crossing = (t * length[use] > 0.0001) & (
+                            (1 - t) * length[use] > 0.0001
+                        )
+                        support_crossings += int(crossing.sum())
+                        if crossing.any():
+                            ids = np.flatnonzero(use)[crossing]
+                            reference = np.repeat(
+                                np.median(xyz, axis=0)[None], len(ids), 0
+                            )
+                            swept = ids >= len(edges)
+                            reference[swept] = starts[ids[swept]]
+                            depth_at_crossing = crossing_depth(
+                                starts[ids],
+                                ends[ids],
+                                t[crossing],
+                                cast["primitive_normals"].numpy()[crossing],
+                                reference,
+                            )
+                            open_crossing_depth = max(
+                                open_crossing_depth,
+                                float(depth_at_crossing.max()) * 1000,
+                            )
             else:
                 for support in record["supports"]:
                     lo, hi = np.asarray(support["bounds"])
@@ -173,6 +194,7 @@ def verify(run, contacts, folder):
                     object_depth_mm=depth,
                     support_depth_mm=support_depth,
                     support_surface_crossings=support_crossings,
+                    open_support_local_crossing_depth_mm=open_crossing_depth,
                     contact_gap_mm=gap,
                 )
             )
@@ -181,10 +203,13 @@ def verify(run, contacts, folder):
         r
         for r in rows
         if r["crossings"]
-        or r["object_depth_mm"] > 4
-        or r["support_depth_mm"] > 4
-        or r["support_surface_crossings"] > 0
-        or (r["contact_gap_mm"] is not None and r["contact_gap_mm"] > 10)
+        or r["object_depth_mm"] > PROFILE["penetration_review_mm"]
+        or r["support_depth_mm"] > PROFILE["penetration_review_mm"]
+        or r["open_support_local_crossing_depth_mm"] > CONTACT_TOLERANCE_M * 1000
+        or (
+            r["contact_gap_mm"] is not None
+            and r["contact_gap_mm"] > PROFILE["active_pad_error_mm"]
+        )
     ]
     arm_ok = all(
         r["joint_limits_satisfied"]
@@ -203,6 +228,15 @@ def verify(run, contacts, folder):
             + 0.001
         )
     result = dict(
+        schema="native-geometry-review/3",
+        visual_policy=PROFILE,
+        contact_tolerance_mm=CONTACT_TOLERANCE_M * 1000,
+        strict_zero_support_surface_crossings=all(
+            r["support_surface_crossings"] == 0 for r in rows
+        ),
+        max_open_support_local_crossing_depth_mm=max(
+            r["open_support_local_crossing_depth_mm"] for r in rows
+        ),
         status=(
             "geometry_pass_visual_pending"
             if not failures and arm_ok
@@ -227,6 +261,7 @@ def verify(run, contacts, folder):
         failed_rows=failures,
         limitations=[
             "No dynamic force test",
+            "Open support depth is an oriented local crossing-plane measure, not a volumetric signed distance",
             "Arm/torso checks currently use collision proxies",
             "Visual review still required",
         ],

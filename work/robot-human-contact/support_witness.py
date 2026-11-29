@@ -7,6 +7,24 @@ hand-edited frames, signed-volume assumption for open meshes, or source edits.
 
 import numpy as np
 
+from visual_policy import PROFILE
+
+CONTACT_TOLERANCE_M = PROFILE["penetration_review_mm"] / 1000
+
+
+def crossing_depth(starts, ends, hit, normals, reference):
+    """Depth beyond an oriented local surface; not an open-mesh volume SDF.
+
+    Reference is the hand bulk for edges and the preceding point for sweeps.
+    A sweep exiting a shallow contact may be conservatively counted as depth.
+    """
+    point = starts + hit[:, None] * (ends - starts)
+    normal = normals.copy()
+    normal[np.sum((reference - point) * normal, axis=1) < 0] *= -1
+    da = np.sum((starts - point) * normal, axis=1)
+    db = np.sum((ends - point) * normal, axis=1)
+    return np.maximum(0.0, -np.minimum(da, db))
+
 
 class SupportWitnesses:
     def __init__(self, paths, triangles):
@@ -32,6 +50,8 @@ class SupportWitnesses:
 
     def review(self, positions, start):
         intersections = 0
+        maximum_depth = 0.0
+        raw_frames = set()
         failed_frames = set()
         for body, sequence in positions.items():
             if body not in self.edges:
@@ -65,7 +85,7 @@ class SupportWitnesses:
                     ]
                     intersections += len(ids)
                     if len(ids):
-                        failed_frames.add((body, f))
+                        raw_frames.add((body, f))
                     for segment, face in zip(ids, faces):
                         triangle = tri[int(face)]
                         normal = np.cross(
@@ -86,7 +106,35 @@ class SupportWitnesses:
                         )
                         if np.dot(reference - center, normal) < 0:
                             normal = -normal
-                        for vertex in np.unique(vertex_ids[segment]):
+                        depth = max(
+                            0.0,
+                            -float(
+                                min(
+                                    (starts[segment] - center) @ normal,
+                                    (ends[segment] - center) @ normal,
+                                )
+                            ),
+                        )
+                        maximum_depth = max(maximum_depth, depth)
+                        if depth <= CONTACT_TOLERANCE_M:
+                            continue
+                        failed_frames.add((body, f))
+                        signed = (xyz - center) @ normal
+                        projected = xyz - signed[:, None] * normal
+                        nearby = np.all(
+                            (projected >= triangle.min(0) - 0.01)
+                            & (projected <= triangle.max(0) + 0.01),
+                            axis=1,
+                        )
+                        # Constrain all vertices on the forbidden side of this
+                        # finite local patch, not only the two first edge hits.
+                        # Otherwise adjacent edges can replace each other over
+                        # successive retries without clearing the rail.
+                        affected = np.union1d(
+                            vertex_ids[segment],
+                            np.flatnonzero(nearby & (signed < 0.0005)),
+                        )
+                        for vertex in affected:
                             key = (body, f, int(vertex), mesh_id, int(face))
                             self.planes[key] = (normal.copy(), float(normal @ center))
         return dict(
@@ -94,6 +142,10 @@ class SupportWitnesses:
             intersections=intersections,
             failed_hand_frames=len(failed_frames),
             retained_planes=len(self.planes),
+            intersection_hand_frames=len(raw_frames),
+            strict_zero_intersections=intersections == 0,
+            max_local_plane_crossing_depth_mm=maximum_depth * 1000,
+            contact_tolerance_mm=CONTACT_TOLERANCE_M * 1000,
         )
 
     def frame_planes(self, body, frame):
@@ -128,6 +180,11 @@ def selftest():
         planes = witness.frame_planes("hand", 8)
         assert planes and any(vertex == 0 for vertex, _, _ in planes)
         assert all(normal[2] > 0.99 for _, normal, _ in planes)
+        minor = crossed.copy()
+        minor[..., 2] = np.maximum(minor[..., 2], -0.001)
+        minor_check = witness.review({"hand": minor}, 8)
+        assert minor_check["passed"] and not minor_check["strict_zero_intersections"]
+        assert minor_check["max_local_plane_crossing_depth_mm"] <= 1.001
         safe = crossed.copy()
         safe[..., 2] = 0.01
         assert witness.review({"hand": safe}, 8)["passed"]
