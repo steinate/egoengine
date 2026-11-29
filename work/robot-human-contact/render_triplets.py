@@ -22,12 +22,19 @@ def main():
     p.add_argument("--batch", type=Path, required=True)
     p.add_argument("--ffmpeg", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--include-rejected",
+        action="store_true",
+        help="Render complete rejected candidates for explicit diagnostic review; never mark accepted",
+    )
     a = p.parse_args()
     batch = a.batch.resolve()
     jobs = []
     for path in sorted((batch / "refined-motion").glob("*/verification.json")):
         qa = json.loads(path.read_text())
-        if qa["status"] != "geometry_pass_visual_pending":
+        if qa["status"] != "geometry_pass_visual_pending" and not (
+            a.include_rejected and qa["status"] == "geometry_failed"
+        ):
             continue
         folder = path.parent
         cfg = json.loads((folder / "config.json").read_text())
@@ -153,6 +160,9 @@ def main():
                 sha256=sha(dest),
                 frames=info["frames"],
                 visual_review="pending",
+                geometry_status=json.loads((folder / "verification.json").read_text())[
+                    "status"
+                ],
                 human_approved=False,
             )
         )

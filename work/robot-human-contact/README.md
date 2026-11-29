@@ -598,3 +598,10 @@ every frame within ±3 of contact/release boundaries. It writes separate ego and
 front contact sheets plus an explicit coverage record. Sampling must never be
 reported as all-frame visual approval; suspicious intervals require denser
 inspection and the complete motion still receives the full-frame geometry gate.
+
+`collect_review.py` retains every catalog entry and collects result/configuration,
+source-contact and camera receipts plus the exact Worker motion for complete
+candidates. It does not copy scene assets. Later recovery roots may supply a
+previously missing terminal result. `render_triplets.py --include-rejected` is
+an explicit diagnostic option for complete geometry-rejected candidates; the
+manifest retains their geometry status and never assigns human approval.
