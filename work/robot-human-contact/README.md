@@ -261,8 +261,18 @@ cohort. This is not a complete-motion success rate. Batch 03 adds native finger
 core repulsion, and batch 04 corrects contact-link semantics. Batch 05 reuses
 batch 03 preparation and factors repeated scene constraints into shared CasADi
 functions; no geometry gates are relaxed. All eight jobs remain in each report.
-At this record's update, full-motion validation is still running and no new
-complete video has been accepted. A separately labelled solver-only ablation
+Batches 01–05 produced no accepted complete clips. The common solver now uses
+20-frame windows, phase-aware Cartesian approach/release guidance and the same
+squared residual weights as Mink. Batch 09 isolates these solver changes using
+unchanged batch 03 preparation; batch 10 recomputes all eight jobs with additional
+native-pad-aligned learned seeds and contact-first stance selection. Both runs
+are development experiments. Batch 09 completed the marker's 547-frame motion,
+but independent native-skin verification rejected 3 frames (7.335 mm maximum
+penetration); that is not an accepted video. Batch 10 passed 10/12 static grasps,
+but no complete clip passed. Batches 11/12 retain those two preparations and
+add common velocity-feasible window initialization and automatic full-skin
+collision witnesses. No task-specific exceptions or frame corrections are used;
+accepted videos remain unchanged. A separately labelled solver-only ablation
 uses old geometric grasps and must not be presented as GrabNet output.
 
 The solver-only `solver-ablation03` produced no complete accepted clips: cup
@@ -273,8 +283,21 @@ those timestamps and uses their actual deltas, allowing up to 0.1% quantization
 variation for the upstream nominally uniform smoothness stencil. Truly irregular
 timelines are still rejected explicitly. This fixes input compatibility, not
 grasp quality. Limited-memory IPOPT regressed the real-scene timing and was not
-kept; exact Hessians remain in use. Failed windows reject the clip immediately
-and preserve diagnostics rather than silently returning its seed.
+kept; exact Hessians remain in use. Rejected windows stop the clip and preserve diagnostics rather than silently
+returning its seed. A wall-time/iteration-limited iterate can continue only after
+independent finite-value, joint-bound, source-time velocity, scene-constraint
+(1e-5 tolerance) and actual active-pad (6 mm maximum) checks. Such windows are
+explicitly recorded as `feasible_iterate`, with `optimality_converged=false`.
+They are not solver convergence or clip acceptance. `bounded_warm_start` projects
+only unpinned numerical seed frames onto the same bounds and source-time velocity
+envelope; it does not change contact targets or previously accepted overlaps.
+`collision_witness.py` checks all native hand vertices in each solved window and
+selects 48 nearby vertices per hand/frame for the next constrained solve. Up to
+three automatic attempts are allowed if full-skin penetration exceeds 4 mm.
+This active-set method uses every frame and source geometry, without episode IDs.
+Independent full native-skin validation
+and visual review remain mandatory. JIT and limited-memory Hessian experiments
+were measured and discarded because they increased runtime or regressed convergence.
 
 The official repository's
 [`scripts/prepare_data.sh`](https://github.com/otaheri/GrabNet/blob/c90ce891952e251bed5fd37bf054d2272bad59ee/scripts/prepare_data.sh)
@@ -338,7 +361,12 @@ gate. Merely enabling it does not imply every candidate passes.
 and rigid-coordinate equivariance; it is not a natural-grasp test.
 
 The shared policy uses 64 GrabNet candidates per contact, projects the best 16
-near the robot contact region, then fits contact and finger constraints.
+near the robot contact region, preserves those 16 seeds, and adds 16 rigid
+alignments of their native thumb/index pad pair to the robot contact pair. This
+changes neither finger pose nor object scale; all 32 seeds undergo the same
+contact, penetration and finger-intersection fitting/gates. The stance selector
+ranks actual contact error first, using wrist/orientation seed error only as a
+small tie-breaker. These changes apply to every job, with no task-name branch.
 Four fingers share flexion variables; the thumb has separate bounded opposition.
 Left-hand candidates reflect the object and right-hand predictions. This is
 not a separately trained left-hand model. Finger pose fitting and whole-arm
@@ -346,7 +374,7 @@ trajectory solving are staged, not a jointly optimized physical hand simulator.
 
 HOI integration fixes upright rotation and limits shared root translation/speed,
 adds sampled native-hand SDF and arm/torso proxy constraints, and rejects failed
-or capped windows. Complete-skin validation follows because proxy/sampled checks
+windows or budget-limited candidates that fail the independent feasibility gate. Complete-skin validation follows because proxy/sampled checks
 alone cannot establish nonpenetration. Object transforms and timestamps are
 never optimized. Camera matrices and render timestamps are verified against
 the saved source inputs. The new review folder contains only new outputs and

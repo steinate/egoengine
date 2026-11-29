@@ -274,6 +274,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                             pads = (candidate["anchors"] - H[:3, 3]) @ H[:3, :3]
                             cfg.update(q0)
                             errors = []
+                            seed_errors = []
                             collision = 0.0
                             for f in np.unique(
                                 np.linspace(
@@ -309,9 +310,9 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                                         axis=1,
                                     ).max()
                                 )
-                                errors.append(
+                                errors.append(pad_error)
+                                seed_errors.append(
                                     max(
-                                        pad_error,
                                         0.05
                                         * np.linalg.norm(
                                             Rotation.from_matrix(
@@ -332,7 +333,12 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                                         for a, b in limits[1].geom_id_pairs
                                     ),
                                 )
-                            cost = max(errors) + np.mean(errors) * 0.1 + collision * 10
+                            cost = (
+                                max(errors)
+                                + np.mean(errors) * 0.1
+                                + collision * 10
+                                + 0.005 * np.mean(seed_errors)
+                            )
                             if winner is None or cost < winner[0]:
                                 winner = (cost, candidate, pads, max(errors))
                         worst = max(worst, winner[3])
@@ -345,7 +351,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                 dict(
                     advance=advance,
                     height=height,
-                    worst_contact_or_wrist_error_m=worst,
+                    worst_contact_error_m=worst,
                     qp_completed=ok,
                 )
             )

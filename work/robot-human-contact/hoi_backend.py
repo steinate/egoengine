@@ -103,7 +103,9 @@ def load_projector(upstream):
     if original.count(anchor) != 1:
         raise RuntimeError("Upstream interface changed; review adapter")
     adapted = original.replace(
-        anchor, "        self.worker_constraints(opti, q_traj, prep, ws)\n" + anchor
+        anchor,
+        "        self.worker_constraints(opti, q_traj, prep, ws)\n"
+        "        total_cost += self.worker_tracking(q_traj, ws)\n" + anchor,
     )
     time_anchor = "            tg = ws + t  # global frame index"
     if adapted.count(time_anchor) != 1:
@@ -121,6 +123,7 @@ def load_projector(upstream):
         '                opti.subject_to(q_traj[t, :] == ca.DM(accumulated["q"][tg, :]).T)': '                opti.subject_to(q_free[t, :] == ca.DM(np.r_[accumulated["q"][tg, :3], accumulated["q"][tg, 7:]]).T)',
         '        opti.set_initial(q_traj, accumulated["q"][ws:we])': '        opti.set_initial(q_free, np.concatenate([accumulated["q"][ws:we, :3], accumulated["q"][ws:we, 7:]], axis=1))',
         "        except RuntimeError as e:": "        except RuntimeError as e:\n            self.worker_failure(opti, ws, we)",
+        '        opti.solver("ipopt", ipopt_opts)': '        ipopt_opts.update(self.worker_ipopt_options)\n        opti.solver("ipopt", ipopt_opts)',
     }
     for before, after in replacements.items():
         if adapted.count(before) != 1:
@@ -131,20 +134,46 @@ def load_projector(upstream):
     exec(compile(adapted, str(source), "exec"), module.__dict__)
 
     class WorkerProjector(module.PinocchioMotionProjectorWindow):
-        def _solve_window(self, *args, **kwargs):
-            result = super()._solve_window(*args, **kwargs)
-            if result is None:
-                # A failed window is not an acceptable boundary for the next.
-                # Fail this clip immediately; the batch proceeds to other jobs.
-                raise RuntimeError("Official HOI window failed; no reference fallback")
-            return result
+        def _solve_window(self, prep, ws, we, accumulated):
+            working = dict(accumulated)
+            working["q"] = accumulated["q"].copy()
+            self.worker_warm_start(working["q"], ws, we)
+            for attempt in range(3):
+                self.worker_select_witnesses(working["q"][ws:we], ws)
+                self.worker_feasible_candidate = None
+                result = super()._solve_window(prep, ws, we, working)
+                if result is None and self.worker_feasible_candidate is not None:
+                    self.window_status[-1]["numerical_status"] = self.window_status[-1][
+                        "status"
+                    ]
+                    self.window_status[-1]["status"] = "feasible_iterate"
+                    self.window_status[-1]["optimality_converged"] = False
+                    result = {"q": self.worker_feasible_candidate}
+                if result is None:
+                    raise RuntimeError(
+                        "Official HOI window failed; no reference fallback"
+                    )
+                check = self.worker_review_skin(result["q"], ws)
+                self.window_status[-1]["native_skin_review"] = check
+                self.window_status[-1]["collision_attempt"] = attempt + 1
+                if check["passed"]:
+                    return result
+                working["q"][ws:we] = result["q"]
+                print(
+                    "    Full native skin found collision witnesses; re-solving common window",
+                    check,
+                    flush=True,
+                )
+            raise RuntimeError(
+                "Native skin collision remained after automatic witness refinement"
+            )
 
     return WorkerProjector, dict(
         upstream=source_lock,
         official_window_sha256=sha(source),
         adapted_window_sha256=hashlib.sha256(adapted.encode()).hexdigest(),
         adapter_sha256=sha(__file__),
-        extension="eliminated upright quaternion, native-hand scene constraints, source frame dt, reject failed window immediately",
+        extension="adaptive full-skin collision witnesses, short windows, native pad contacts, phase-aware Cartesian tracking, source frame dt, exact Hessian; budget iterates require explicit feasibility/contact checks",
     )
 
 
@@ -221,12 +250,27 @@ def solve(
     body_collision_limit=None,
     contact_pads=None,
     contact_active=None,
+    closure_weight=None,
+    task_costs=None,
 ):
     sys.path.insert(0, str(upstream))
     import casadi as ca
     import mujoco
     import pinocchio as pin
     from hoi_retarget.config import ProjectionConfig
+
+    if task_costs is None:
+        from solve_motion import RULE
+
+        task_costs = RULE
+    if contact_pads is None or contact_active is None:
+        raise ValueError(
+            "Explicit native contact pads and source contact phases are required"
+        )
+    if closure_weight is None:
+        closure_weight = {
+            side: np.asarray(mask, dtype=float) for side, mask in contact_active.items()
+        }
 
     out = Path(output)
     urdf = out / "worker.urdf"
@@ -255,17 +299,25 @@ def solve(
             base_ang_vel_max=0.01,
         ),
         window=replace(
-            cfg.window, max_wall_time=120.0, keep_last_iterate_on_failure=False
+            cfg.window,
+            window_size=20,
+            max_wall_time=20.0,
+            keep_last_iterate_on_failure=False,
         ),
         object=replace(
             cfg.object,
             pin_orient_links=tuple(links),
+            # Mink task costs multiply residuals before squaring. Preserve that
+            # common policy when adapting it to scalar NLP objective weights.
+            contact_weight=task_costs["contact_cost"] ** 2,
             # Two pads share one wrist orientation; preserve its total weight.
-            pin_orient_w=cfg.object.pin_orient_w / 2,
+            pin_orient_w=task_costs["wrist_orientation_cost"] ** 2 / 2,
         ),
     )
     projector = Projector(cfg, min_object_height=-10)
+    projector.worker_ipopt_options = {}
     failures = []
+    spans = []
 
     def record_failure(opti, start, end):
         stats = opti.stats()
@@ -279,10 +331,88 @@ def solve(
             values = stats.get("iterations", {}).get(key, [])
             if len(values):
                 info[key] = float(values[-1])
+        try:
+            values = np.asarray(opti.debug.value(opti.g)).ravel()
+            low = np.asarray(opti.debug.value(opti.lbg)).ravel()
+            high = np.asarray(opti.debug.value(opti.ubg)).ravel()
+            violation = np.maximum(np.maximum(low - values, values - high), 0)
+            info["largest_constraint_violations"] = []
+            for idx in np.argsort(violation)[-20:][::-1]:
+                label = dict(kind="upstream_joint_or_velocity_or_pinned")
+                for span in spans:
+                    if span["start"] <= idx < span["end"]:
+                        label = {
+                            k: v
+                            for k, v in span.items()
+                            if k not in ("start", "end", "labels")
+                        }
+                        if span.get("labels"):
+                            label["detail"] = span["labels"][idx - span["start"]]
+                        break
+                info["largest_constraint_violations"].append(
+                    dict(index=int(idx), amount=float(violation[idx]), **label)
+                )
+            # Preserve the numerical-failure iterate for audit. Only the separate
+            # feasibility gate below can admit it for subsequent full-clip QA.
+            free = np.asarray(opti.debug.value(opti.x)).reshape(
+                end - start, -1, order="F"
+            )
+            np.savez_compressed(
+                out / f"failed-window-{start:05d}-{end:05d}.npz",
+                q_free=free,
+                constraint_values=values,
+                lower=low,
+                upper=high,
+            )
+            full = np.c_[
+                free[:, :3],
+                np.tile([0.0, 0.0, 0.0, 1.0], (end - start, 1)),
+                free[:, 3:],
+            ]
+            safety = verify_candidate(full, start)
+            safety["original_constraint_violation_max"] = float(np.max(violation))
+            safety["passed"] = bool(
+                safety["passed"]
+                and np.isfinite(violation).all()
+                and np.max(violation) <= 1e-5
+            )
+            info["candidate_checks"] = safety
+            if (
+                stats.get("return_status")
+                in ("Maximum_WallTime_Exceeded", "Maximum_Iterations_Exceeded")
+                and safety["passed"]
+            ):
+                projector.worker_feasible_candidate = full
+        except Exception as exc:
+            info["diagnostic_error"] = repr(exc)
         failures.append(info)
 
     projector.worker_failure = record_failure
     robot = projector.robot
+
+    def tracking(qtraj, ws):
+        cost = 0
+        for t in range(qtraj.shape[0]):
+            if ws > 0 and t < cfg.window.pin_frames:
+                continue
+            f = ws + t
+            q = qtraj[t, :].T
+            for side, T in targets.items():
+                phase = float(closure_weight[side][f])
+                weight = 100 * (1 - phase) + task_costs["wrist_position_cost"] * phase
+                error = robot.world_pos(side + "_hand", q) - ca.DM(T[f, :3, 3])
+                cost += weight**2 * ca.sumsqr(error)
+                # Native wrist orientation remains a soft seed, not a grasp
+                # point. The held pad-pair objective is much stronger.
+                R = robot.world_rotmat(side + "_hand", q)
+                cost += (
+                    (1 - phase)
+                    * task_costs["wrist_orientation_cost"] ** 2
+                    * ca.sumsqr(R - ca.DM(T[f, :3, :3]))
+                )
+        return cost
+
+    projector.worker_tracking = tracking
     names = [
         model.joint(j).name
         for j in range(model.njnt)
@@ -301,6 +431,30 @@ def solve(
     # The upstream finite-difference smoothness stencil is retained only for
     # nominally uniform recordings (<= 0.1% delta variation).
     projector.worker_dt = np.r_[dt[0], dt]
+
+    def warm_start(qs, start, end):
+        # Upstream seeds the unpinned tail from coarse IK, which can jump far
+        # from the corrected overlap. Project only this numerical initializer
+        # onto the same joint/root bounds and source-time velocity envelope.
+        # Contact targets, source trajectory and accepted overlap stay intact.
+        from window_acceptance import bounded_warm_start
+
+        lower, upper = robot.q_lower.copy(), robot.q_upper.copy()
+        velocity = np.zeros(robot.nq)
+        lower[:3], upper[:3], velocity[:3] = -0.12, 0.12, 0.03
+        lower[3:7] = upper[3:7] = [0.0, 0.0, 0.0, 1.0]
+        for iq, iv in zip(robot.joint_q_indices, robot.joint_v_indices):
+            velocity[iq] = robot.v_abs[iv]
+        bounded_warm_start(
+            qs[start:end],
+            projector.worker_dt[start:end],
+            lower,
+            upper,
+            velocity,
+            cfg.window.pin_frames if start else 0,
+        )
+
+    projector.worker_warm_start = warm_start
     # Independent FK check over every reference frame, plus random configurations.
     mjdata = mujoco.MjData(model)
     errors = []
@@ -397,6 +551,7 @@ def solve(
     # construction and repeated Hessian evaluation; this changes no residuals.
     q_scene = ca.MX.sym("q_scene", robot.model.nq)
     body_residuals = []
+    body_labels = []
     if body_collision_limit is not None:
         for ga, gb in body_collision_limit.geom_id_pairs:
             A, B = proxy(ga, q_scene), proxy(gb, q_scene)
@@ -407,6 +562,12 @@ def solve(
             for alpha in np.linspace(0, 1, 9):
                 point = (1 - alpha) * A[1] + alpha * A[2]
                 body_residuals.append(point_distance(point, B) - A[3] - 0.003)
+                body_labels.append(
+                    dict(
+                        pair=[model.geom(ga).name, model.geom(gb).name],
+                        sample=float(alpha),
+                    )
+                )
     body_function = (
         ca.Function(
             "body_clearance", [q_scene], [ca.vertcat(*body_residuals)], {"cse": True}
@@ -414,36 +575,42 @@ def solve(
         if body_residuals
         else None
     )
-    sample_ids = {
-        body: np.linspace(
-            0,
-            surface_limit.samples[body].shape[1] - 1,
-            min(24, surface_limit.samples[body].shape[1]),
-        ).astype(int)
-        for body in hand_names
-    }
+    from collision_witness import CollisionWitnesses
+
+    witnesses = CollisionWitnesses(robot, surface_limit, count=48)
+    projector.worker_select_witnesses = witnesses.select
+    projector.worker_review_skin = witnesses.review
     point_args = [
-        ca.MX.sym("pts_" + body, 3, len(sample_ids[body])) for body in hand_names
+        ca.MX.sym("pts_" + body, 3, witnesses.counts[body]) for body in hand_names
     ]
     pose_args = [ca.MX.sym("pose_" + str(i), 3, 4) for i in range(len(fields))]
     hand_residuals = []
+    hand_labels = []
     for body, pts in zip(hand_names, point_args):
         p = robot.world_pos(body, q_scene)
         R = robot.world_rotmat(body, q_scene)
         for i in range(pts.shape[1]):
             xyz = p + R @ pts[:, i]
-            for (_, lo, hi, sdf), T in zip(fields, pose_args):
+            for field_index, ((_, lo, hi, sdf), T) in enumerate(zip(fields, pose_args)):
                 local = T[:, :3].T @ (xyz - T[:, 3])
                 clipped = ca.fmin(ca.fmax(local, ca.DM(lo)), ca.DM(hi))
                 dist = sdf(clipped) + ca.sqrt(ca.sumsqr(local - clipped) + 1e-12)
                 hand_residuals.append(dist + 0.001)
-            for bounds in surface_limit.supports:
+                hand_labels.append(
+                    dict(
+                        body=body,
+                        sample=i,
+                        object=str(surface_limit.field_paths[field_index]),
+                    )
+                )
+            for support_index, bounds in enumerate(surface_limit.supports):
                 lo, hi = bounds
                 b = ca.fabs(xyz - ca.DM((lo + hi) / 2)) - ca.DM((hi - lo) / 2)
                 dist = ca.sqrt(ca.sumsqr(ca.fmax(b, 0)) + 1e-12) + ca.fmin(
                     ca.mmax(b), 0
                 )
                 hand_residuals.append(dist + 0.001)
+                hand_labels.append(dict(body=body, sample=i, support=support_index))
     hand_function = (
         ca.Function(
             "hand_clearance",
@@ -455,31 +622,99 @@ def solve(
         else None
     )
 
+    def verify_candidate(qs, start):
+        """Independent numerical check; never uses IPOPT's convergence flag.
+
+        This is a window candidate gate, not complete-skin/visual acceptance.
+        Infeasible or detached iterates cannot advance the trajectory.
+        """
+        from window_acceptance import check_candidate
+
+        lower = robot.q_lower.copy()
+        upper = robot.q_upper.copy()
+        velocity = np.zeros(robot.nq)
+        lower[:3], upper[:3], velocity[:3] = -0.12, 0.12, 0.03
+        lower[3:7] = upper[3:7] = [0.0, 0.0, 0.0, 1.0]
+        for iq, iv in zip(robot.joint_q_indices, robot.joint_v_indices):
+            velocity[iq] = robot.v_abs[iv]
+
+        def margin(i, q):
+            f = start + i
+            value = 1.0
+            if body_function is not None:
+                value = min(value, float(np.asarray(body_function(q)).min()))
+            if hand_function is not None:
+                args = [
+                    surface_limit.samples[body][f, witnesses.indices[body][f]].T
+                    for body in hand_names
+                ]
+                args.extend(T[f, :3, :] for T, *_ in fields)
+                value = min(value, float(np.asarray(hand_function(q, *args)).min()))
+            return value
+
+        def gap(i, q):
+            f = start + i
+            return max(
+                [
+                    float(
+                        np.linalg.norm(
+                            np.asarray(robot.world_pos(link, q)).ravel() - pos[f, c]
+                        )
+                    )
+                    for c, link in enumerate(links)
+                    if contact_flags[f, c]
+                ]
+                or [0.0]
+            )
+
+        return check_candidate(
+            qs,
+            projector.worker_dt[start + 1 : start + len(qs)],
+            lower,
+            upper,
+            velocity,
+            margin,
+            gap,
+        )
+
     def constraints(opti, qtraj, prep, ws):
+        spans.clear()
+
+        def add(expression, frame, kind, labels=None):
+            start = opti.ng
+            opti.subject_to(expression)
+            spans.append(
+                dict(start=start, end=opti.ng, frame=frame, kind=kind, labels=labels)
+            )
+
         for t in range(qtraj.shape[0]):
             if ws > 0 and t < cfg.window.pin_frames:
                 continue
             f = ws + t
             q = qtraj[t, :].T
-            opti.subject_to(opti.bounded(-0.12, q[:3], 0.12))
+            add(opti.bounded(-0.12, q[:3], 0.12), f, "root_bounds")
             if t:
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
-                opti.subject_to(
+                add(
                     opti.bounded(
                         -0.03 * projector.worker_dt[f],
                         translation_delta,
                         0.03 * projector.worker_dt[f],
-                    )
+                    ),
+                    f,
+                    "root_velocity",
                 )
             if body_function is not None:
-                opti.subject_to(body_function(q) >= 0)
+                add(body_function(q) >= 0, f, "body_collision", body_labels)
             if hand_function is not None:
                 args = [
-                    surface_limit.samples[body][f, sample_ids[body]].T
+                    surface_limit.samples[body][f, witnesses.indices[body][f]].T
                     for body in hand_names
                 ]
                 args.extend(T[f, :3, :] for T, *_ in fields)
-                opti.subject_to(hand_function(q, *args) >= 0)
+                add(
+                    hand_function(q, *args) >= 0, f, "hand_scene_collision", hand_labels
+                )
 
     projector.worker_constraints = constraints
     motion = dict(
@@ -511,6 +746,9 @@ def solve(
                 dict(
                     provenance=provenance,
                     solver_configuration=asdict(cfg),
+                    additional_solver_options=projector.worker_ipopt_options,
+                    task_costs=task_costs,
+                    wrist_tracking="phase-weighted Cartesian soft seed, squared Mink residual costs",
                     source_dt_range_s=[float(dt.min()), float(dt.max())],
                     source_timestamps_resampled=False,
                     fk_error_max=max(errors),
@@ -526,7 +764,10 @@ def solve(
                 default=str,
             )
         )
-    if any(w["status"] != "solved" for w in projector.window_status):
+    if any(
+        w["status"] not in ("solved", "feasible_iterate")
+        for w in projector.window_status
+    ):
         raise RuntimeError(
             "Official solver left failed/capped windows; refusing partial reference fallback"
         )

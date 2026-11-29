@@ -66,9 +66,9 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
                 flex_seeds.append(flex)
     projected = None
     if prior is not None:
-        from prior_to_worker import project
+        from prior_to_worker import project, condition_on_robot_patch
 
-        projected = project(rig, skin, side, prior, targets)
+        projected = condition_on_robot_patch(project(rig, skin, side, prior, targets))
         seeds = projected["H"]
         target_seeds = projected["targets"]
         flex_seeds = projected["parameters"][:, 9:]
@@ -376,7 +376,8 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
                 else {
                     k: v
                     for k, v in projected.items()
-                    if k in ("source_candidate_ids", "bone_direction_rmse")
+                    if k
+                    in ("source_candidate_ids", "bone_direction_rmse", "seed_kinds")
                 }
             ),
             device=device,

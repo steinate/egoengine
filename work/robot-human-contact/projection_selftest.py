@@ -8,7 +8,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from geometry import Skin, fk
-from prior_to_worker import project
+from prior_to_worker import project, condition_on_robot_patch
 
 
 def main():
@@ -68,6 +68,32 @@ def main():
             abs(projected["parameters"] - baseline["parameters"]).max()
         )
         assert error < 1e-8 and parameter_error < 1e-4, (side, error, parameter_error)
+        # Patch conditioning must preserve learned joint parameters and native
+        # scale, including the antiparallel-axis case, in any world coordinates.
+        for reverse in (False, True):
+            trial = dict(baseline)
+            trial["targets"] = baseline["native_tips"][
+                :, :: -1 if reverse else 1
+            ].copy() + [0.03, -0.02, 0.01]
+            conditioned = condition_on_robot_patch(trial)
+            relocated = dict(trial)
+            relocated["H"] = transform @ trial["H"]
+            for key in ("targets", "native_tips"):
+                relocated[key] = trial[key] @ transform[:3, :3].T + transform[:3, 3]
+            moved_conditioned = condition_on_robot_patch(relocated)
+            assert np.allclose(
+                moved_conditioned["H"], transform @ conditioned["H"], atol=1e-8
+            )
+            assert np.array_equal(
+                conditioned["parameters"], np.concatenate([trial["parameters"]] * 2)
+            )
+            assert np.allclose(
+                conditioned["native_tips"][1].mean(0), trial["targets"][0].mean(0)
+            )
+            assert np.allclose(
+                np.linalg.norm(np.diff(conditioned["native_tips"], axis=1), axis=2),
+                np.linalg.norm(np.diff(trial["native_tips"], axis=1), axis=2),
+            )
         records.append(
             dict(
                 side=side,

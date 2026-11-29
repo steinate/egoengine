@@ -127,16 +127,9 @@ def run(
     samples = {}
     for side in "LR":
         skin = Skin(run_root / "a1-slender-grip" / ("skin-" + side + ".npz"), rig, side)
-        vertex_ids = np.unique(
-            np.concatenate(
-                [np.linspace(0, len(skin.coef) - 1, 48).astype(int)]
-                + [
-                    ids[np.linspace(0, len(ids) - 1, min(10, len(ids))).astype(int)]
-                    for ids in skin.tip
-                ]
-            )
-        )
-        xyz = np.stack([skin.points(G)[vertex_ids] * 0.001 for G in source_G])
+        # Keep all native skin vertices available to automatic collision witness
+        # selection. The NLP still constrains a small fixed active set per frame.
+        xyz = np.stack([skin.points(G) * 0.001 for G in source_G])
         if side in sides:
             hand = source_G[:, names.index(side + "_Hand")]
             samples[side + "_hand"] = np.einsum(
@@ -280,6 +273,8 @@ def run(
                 body_collision_limit=limits[1],
                 contact_pads=pads,
                 contact_active=active,
+                closure_weight=closure_weight,
+                task_costs=config["rule"],
             )
         else:
             from trajectory_qp import solve
