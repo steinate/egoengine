@@ -16,6 +16,7 @@ def main():
     for name in ["run", "output", "data-python", "ik-python"]:
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--select", nargs="*")
+    p.add_argument("--motion-workers", type=int, default=4)
     p.add_argument(
         "--reuse-preparation",
         type=Path,
@@ -55,6 +56,8 @@ def main():
             p.error("Missing trained dependency; no fallback: " + ", ".join(missing))
         if a.coarse_only:
             p.error("GrabNet + official HOI cohort requires complete refinement")
+    if a.motion_workers < 1:
+        p.error("motion-workers must be positive")
     if not 0 <= a.shard_index < a.shard_count:
         p.error("Invalid shard index/count")
     out = a.output.resolve()
@@ -71,6 +74,7 @@ def main():
         status="running",
         started_unix=time.time(),
         shard=[a.shard_index, a.shard_count],
+        motion_workers=a.motion_workers,
         cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"),
         code_sha256={
             f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in code.iterdir()
@@ -142,6 +146,8 @@ def main():
             if use_prior:
                 required.add("grabnet")
             done = {r["stage"] for r in previous["stages"] if r["exit_code"] == 0}
+            reused = previous.get("reused_preparation", {}).get("files", {})
+            done.update("grabnet" if name == "priors" else name for name in reused)
             if not required <= done:
                 raise ValueError(
                     "Preparation is incomplete; refusing live intermediate outputs"
@@ -164,14 +170,22 @@ def main():
                 "upstream-lock.json",
                 "policy.json",
             ]
+            recompute_motion = any(
+                previous["code_sha256"].get(name) != manifest["code_sha256"].get(name)
+                for name in ("solve_motion.py", "phase_targets.py")
+            )
             for name in dependencies:
+                if name == "solve_motion.py":
+                    continue
                 if previous["code_sha256"].get(name) != manifest["code_sha256"].get(
                     name
                 ):
                     raise ValueError("Prepared stage dependency changed: " + name)
             reused = {}
-            for name in ["contacts", "supports", "grasps", "motion"] + (
-                ["priors"] if use_prior else []
+            for name in (
+                ["contacts", "supports", "grasps"]
+                + ([] if recompute_motion else ["motion"])
+                + (["priors"] if use_prior else [])
             ):
                 source = prepared / name
                 files = {
@@ -191,8 +205,25 @@ def main():
                 source_batch_sha256=hashlib.sha256(
                     (prepared / "batch.json").read_bytes()
                 ).hexdigest(),
+                recomputed_stages=["motion"] if recompute_motion else [],
             )
             save()
+            if recompute_motion:
+                stage(
+                    "motion",
+                    a.ik_python,
+                    "solve_motion.py",
+                    "--run",
+                    a.run.resolve(),
+                    "--contacts",
+                    out / "contacts",
+                    "--grasps",
+                    out / "grasps",
+                    "--support-cache",
+                    out / "supports",
+                    "--output",
+                    out / "motion",
+                )
         else:
             stage(
                 "contacts",
@@ -276,6 +307,8 @@ def main():
                 out / "motion",
                 "--output",
                 final_motion,
+                "--workers",
+                a.motion_workers,
                 *(
                     ["--hoi-upstream", a.upstream.resolve() / "hoi-retarget"]
                     if use_prior

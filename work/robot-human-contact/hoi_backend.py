@@ -99,13 +99,17 @@ def load_projector(upstream):
     # separately loaded module, and record hashes of original + adapted source.
     source = Path(upstream) / "hoi_retarget/optimization/window.py"
     original = source.read_text()
+    from least_squares_hessian import expose_residuals
+
+    residual_source, residual_term_count = expose_residuals(original)
     anchor = "        opti.minimize(total_cost)"
     if original.count(anchor) != 1:
         raise RuntimeError("Upstream interface changed; review adapter")
-    adapted = original.replace(
+    adapted = residual_source.replace(
         anchor,
         "        self.worker_constraints(opti, q_traj, prep, ws)\n"
-        "        total_cost += self.worker_tracking(q_traj, ws)\n" + anchor,
+        "        total_cost += self.worker_tracking(q_traj, ws)\n"
+        "        worker_residuals.extend(self.worker_tracking_residuals)\n" + anchor,
     )
     time_anchor = "            tg = ws + t  # global frame index"
     if adapted.count(time_anchor) != 1:
@@ -123,7 +127,7 @@ def load_projector(upstream):
         '                opti.subject_to(q_traj[t, :] == ca.DM(accumulated["q"][tg, :]).T)': '                opti.subject_to(q_free[t, :] == ca.DM(np.r_[accumulated["q"][tg, :3], accumulated["q"][tg, 7:]]).T)',
         '        opti.set_initial(q_traj, accumulated["q"][ws:we])': '        opti.set_initial(q_free, np.concatenate([accumulated["q"][ws:we, :3], accumulated["q"][ws:we, 7:]], axis=1))',
         "        except RuntimeError as e:": "        except RuntimeError as e:\n            self.worker_failure(opti, ws, we)",
-        '        opti.solver("ipopt", ipopt_opts)': '        ipopt_opts.update(self.worker_ipopt_options)\n        opti.solver("ipopt", ipopt_opts)',
+        '        opti.solver("ipopt", ipopt_opts)': '        ipopt_opts.update(self.worker_ipopt_options)\n        ipopt_opts.update(self.worker_hessian_options(opti, worker_residuals))\n        opti.solver("ipopt", ipopt_opts)',
     }
     for before, after in replacements.items():
         if adapted.count(before) != 1:
@@ -135,12 +139,65 @@ def load_projector(upstream):
 
     class WorkerProjector(module.PinocchioMotionProjectorWindow):
         def _solve_window(self, prep, ws, we, accumulated):
+            try:
+                return self._solve_window_attempts(prep, ws, we, accumulated)
+            except RuntimeError as exc:
+                recoverable = (
+                    "Official HOI window failed",
+                    "Native skin collision remained",
+                    "Converged solver result failed",
+                )
+                if not any(text in str(exc) for text in recoverable):
+                    raise
+                # A feasible pinned overlap can still trap a causal window on
+                # the wrong side of a future obstacle. Replan one prior stride
+                # jointly instead of retrying the same locked boundary forever.
+                stride = self.cfg.window.window_size - self.cfg.window.overlap
+                start = max(0, ws - stride)
+                end = we if start < ws else min(len(accumulated["q"]), we + stride)
+                if start == ws and end == we:
+                    raise
+                for report in self.window_status:
+                    if (
+                        report["start"] == ws
+                        and report["end"] == we
+                        and report["status"] not in ("solved", "feasible_iterate")
+                    ):
+                        report["retry_scheduled"] = True
+                        report["expanded_horizon"] = [start, end]
+                original = self.cfg
+                self.cfg = replace(
+                    original,
+                    window=replace(
+                        original.window,
+                        max_wall_time=original.window.max_wall_time
+                        * (end - start)
+                        / (we - ws),
+                    ),
+                )
+                print(
+                    "    Automatic overlap replan",
+                    (ws, we),
+                    "->",
+                    (start, end),
+                    flush=True,
+                )
+                try:
+                    result = self._solve_window_attempts(prep, start, end, accumulated)
+                finally:
+                    self.cfg = original
+                pin = original.window.pin_frames if start else 0
+                accumulated["q"][start + pin : end] = result["q"][pin:]
+                self.window_status[-1]["replanned_range"] = [start + pin, end]
+                return {"q": accumulated["q"][ws:we].copy()}
+
+        def _solve_window_attempts(self, prep, ws, we, accumulated):
             working = dict(accumulated)
             working["q"] = accumulated["q"].copy()
-            self.worker_warm_start(working["q"], ws, we)
             for attempt in range(3):
                 self.worker_select_witnesses(working["q"][ws:we], ws)
                 self.worker_feasible_candidate = None
+                self.worker_retry_candidate = None
                 result = super()._solve_window(prep, ws, we, working)
                 if result is None and self.worker_feasible_candidate is not None:
                     self.window_status[-1]["numerical_status"] = self.window_status[-1][
@@ -150,8 +207,31 @@ def load_projector(upstream):
                     self.window_status[-1]["optimality_converged"] = False
                     result = {"q": self.worker_feasible_candidate}
                 if result is None:
+                    if self.worker_retry_candidate is not None and attempt < 2:
+                        self.window_status[-1]["retry_scheduled"] = True
+                        working["q"][ws:we] = self.worker_retry_candidate
+                        pin = self.cfg.window.pin_frames if ws else 0
+                        working["q"][ws : ws + pin] = accumulated["q"][ws : ws + pin]
+                        self.worker_warm_start(working["q"], ws, we)
+                        print(
+                            "    Finite failed iterate used only as a bounded retry seed",
+                            flush=True,
+                        )
+                        continue
                     raise RuntimeError(
                         "Official HOI window failed; no reference fallback"
+                    )
+                safety = self.worker_verify_candidate(result["q"], ws)
+                self.window_status[-1]["independent_candidate_checks"] = safety
+                if not safety["passed"]:
+                    self.window_status[-1]["status"] = "candidate_rejected"
+                    if attempt < 2:
+                        self.window_status[-1]["retry_scheduled"] = True
+                        working["q"][ws:we] = result["q"]
+                        self.worker_warm_start(working["q"], ws, we)
+                        continue
+                    raise RuntimeError(
+                        "Converged solver result failed independent contact/constraint checks"
                     )
                 check = self.worker_review_skin(result["q"], ws)
                 self.window_status[-1]["native_skin_review"] = check
@@ -173,7 +253,13 @@ def load_projector(upstream):
         official_window_sha256=sha(source),
         adapted_window_sha256=hashlib.sha256(adapted.encode()).hexdigest(),
         adapter_sha256=sha(__file__),
-        extension="adaptive full-skin collision witnesses, short windows, native pad contacts, phase-aware Cartesian tracking, source frame dt, exact Hessian; budget iterates require explicit feasibility/contact checks",
+        upstream_residual_terms=residual_term_count,
+        hessian="exact Lagrangian Hessian on adaptive collision active set",
+        hessian_adapter_sha256=sha(
+            Path(__file__).with_name("least_squares_hessian.py")
+        ),
+        collision_witness_sha256=sha(Path(__file__).with_name("collision_witness.py")),
+        extension="adaptive full-skin collision witnesses, short windows, native pad contacts, phase-aware Cartesian tracking, source frame dt, exact sparse Hessian; budget iterates require explicit feasibility/contact checks",
     )
 
 
@@ -316,6 +402,10 @@ def solve(
     )
     projector = Projector(cfg, min_object_height=-10)
     projector.worker_ipopt_options = {}
+    # Active-object pruning makes the exact Lagrangian Hessian affordable.
+    # Preserve nonlinear collision curvature: objective-only GN can stall at
+    # active mesh corners even when the current iterate is already feasible.
+    projector.worker_hessian_options = lambda opti, residuals: {}
     failures = []
     spans = []
 
@@ -369,6 +459,8 @@ def solve(
                 np.tile([0.0, 0.0, 0.0, 1.0], (end - start, 1)),
                 free[:, 3:],
             ]
+            if np.isfinite(full).all():
+                projector.worker_retry_candidate = full
             safety = verify_candidate(full, start)
             safety["original_constraint_violation_max"] = float(np.max(violation))
             safety["passed"] = bool(
@@ -391,7 +483,7 @@ def solve(
     robot = projector.robot
 
     def tracking(qtraj, ws):
-        cost = 0
+        residuals = []
         for t in range(qtraj.shape[0]):
             if ws > 0 and t < cfg.window.pin_frames:
                 continue
@@ -401,16 +493,17 @@ def solve(
                 phase = float(closure_weight[side][f])
                 weight = 100 * (1 - phase) + task_costs["wrist_position_cost"] * phase
                 error = robot.world_pos(side + "_hand", q) - ca.DM(T[f, :3, 3])
-                cost += weight**2 * ca.sumsqr(error)
+                residuals.append(weight * error)
                 # Native wrist orientation remains a soft seed, not a grasp
                 # point. The held pad-pair objective is much stronger.
                 R = robot.world_rotmat(side + "_hand", q)
-                cost += (
-                    (1 - phase)
-                    * task_costs["wrist_orientation_cost"] ** 2
-                    * ca.sumsqr(R - ca.DM(T[f, :3, :3]))
+                residuals.append(
+                    np.sqrt(1 - phase)
+                    * task_costs["wrist_orientation_cost"]
+                    * ca.vec(R - ca.DM(T[f, :3, :3]))
                 )
-        return cost
+        projector.worker_tracking_residuals = residuals
+        return ca.sumsqr(ca.vertcat(*residuals))
 
     projector.worker_tracking = tracking
     names = [
@@ -577,50 +670,73 @@ def solve(
     )
     from collision_witness import CollisionWitnesses
 
-    witnesses = CollisionWitnesses(robot, surface_limit, count=48)
+    witnesses = CollisionWitnesses(robot, surface_limit, count=24)
     projector.worker_select_witnesses = witnesses.select
     projector.worker_review_skin = witnesses.review
     point_args = [
         ca.MX.sym("pts_" + body, 3, witnesses.counts[body]) for body in hand_names
     ]
-    pose_args = [ca.MX.sym("pose_" + str(i), 3, 4) for i in range(len(fields))]
-    hand_residuals = []
-    hand_labels = []
-    for body, pts in zip(hand_names, point_args):
-        p = robot.world_pos(body, q_scene)
-        R = robot.world_rotmat(body, q_scene)
-        for i in range(pts.shape[1]):
-            xyz = p + R @ pts[:, i]
-            for field_index, ((_, lo, hi, sdf), T) in enumerate(zip(fields, pose_args)):
-                local = T[:, :3].T @ (xyz - T[:, 3])
-                clipped = ca.fmin(ca.fmax(local, ca.DM(lo)), ca.DM(hi))
-                dist = sdf(clipped) + ca.sqrt(ca.sumsqr(local - clipped) + 1e-12)
-                hand_residuals.append(dist + 0.001)
-                hand_labels.append(
-                    dict(
+    # One callable per object: far objects do not enter the NLP graph. Every
+    # source object is still checked by the all-vertex post-window review;
+    # newly encountered collisions add their object back on the next attempt.
+    field_functions, support_functions = [], []
+    for index in range(len(fields) + len(surface_limit.supports)):
+        is_field = index < len(fields)
+        T_arg = ca.MX.sym("object_pose", 3, 4)
+        residuals, labels = [], []
+        for body, pts in zip(hand_names, point_args):
+            origin, rotation = robot.world_pos(body, q_scene), robot.world_rotmat(
+                body, q_scene
+            )
+            for i in range(pts.shape[1]):
+                xyz = origin + rotation @ pts[:, i]
+                if is_field:
+                    _, lo, hi, sdf = fields[index]
+                    local = T_arg[:, :3].T @ (xyz - T_arg[:, 3])
+                    clipped = ca.fmin(ca.fmax(local, ca.DM(lo)), ca.DM(hi))
+                    dist = sdf(clipped) + ca.sqrt(ca.sumsqr(local - clipped) + 1e-12)
+                    label = dict(
                         body=body,
                         sample=i,
-                        object=str(surface_limit.field_paths[field_index]),
+                        object=str(surface_limit.field_paths[index]),
                     )
-                )
-            for support_index, bounds in enumerate(surface_limit.supports):
-                lo, hi = bounds
-                b = ca.fabs(xyz - ca.DM((lo + hi) / 2)) - ca.DM((hi - lo) / 2)
-                dist = ca.sqrt(ca.sumsqr(ca.fmax(b, 0)) + 1e-12) + ca.fmin(
-                    ca.mmax(b), 0
-                )
-                hand_residuals.append(dist + 0.001)
-                hand_labels.append(dict(body=body, sample=i, support=support_index))
-    hand_function = (
-        ca.Function(
-            "hand_clearance",
-            [q_scene, *point_args, *pose_args],
-            [ca.vertcat(*hand_residuals)],
+                else:
+                    support_index = index - len(fields)
+                    lo, hi = surface_limit.supports[support_index]
+                    box = ca.fabs(xyz - ca.DM((lo + hi) / 2)) - ca.DM((hi - lo) / 2)
+                    dist = ca.sqrt(ca.sumsqr(ca.fmax(box, 0)) + 1e-12) + ca.fmin(
+                        ca.mmax(box), 0
+                    )
+                    label = dict(body=body, sample=i, support=support_index)
+                residuals.append(dist + 0.001)
+                labels.append(label)
+        fn = ca.Function(
+            "hand_clearance_" + str(index),
+            [q_scene, *point_args, *([T_arg] if is_field else [])],
+            [ca.vertcat(*residuals)],
             {"cse": True},
         )
-        if hand_residuals
-        else None
-    )
+        (field_functions if is_field else support_functions).append((fn, labels))
+
+    def hand_expressions(q, f):
+        args = [
+            surface_limit.samples[b][f, witnesses.indices[b][f]].T for b in hand_names
+        ]
+        for index in witnesses.active_fields[f]:
+            fn, labels = field_functions[index]
+            yield fn(q, *args, fields[index][0][f, :3, :]), labels
+        for fn, labels in support_functions:
+            yield fn(q, *args), labels
+        for body in hand_names:
+            residuals, labels = [], []
+            for vertex, normal, offset in witnesses.support_mesh.frame_planes(body, f):
+                point = robot.world_pos(body, q) + robot.world_rotmat(body, q) @ ca.DM(
+                    surface_limit.samples[body][f, vertex]
+                )
+                residuals.append(ca.dot(ca.DM(normal), point) - offset - 0.0005)
+                labels.append(dict(body=body, vertex=vertex, support_mesh_witness=True))
+            if residuals:
+                yield ca.vertcat(*residuals), labels
 
     def verify_candidate(qs, start):
         """Independent numerical check; never uses IPOPT's convergence flag.
@@ -643,13 +759,8 @@ def solve(
             value = 1.0
             if body_function is not None:
                 value = min(value, float(np.asarray(body_function(q)).min()))
-            if hand_function is not None:
-                args = [
-                    surface_limit.samples[body][f, witnesses.indices[body][f]].T
-                    for body in hand_names
-                ]
-                args.extend(T[f, :3, :] for T, *_ in fields)
-                value = min(value, float(np.asarray(hand_function(q, *args)).min()))
+            for values, _ in hand_expressions(q, f):
+                value = min(value, float(np.asarray(values).min()))
             return value
 
         def gap(i, q):
@@ -677,6 +788,8 @@ def solve(
             gap,
         )
 
+    projector.worker_verify_candidate = verify_candidate
+
     def constraints(opti, qtraj, prep, ws):
         spans.clear()
 
@@ -693,6 +806,14 @@ def solve(
             f = ws + t
             q = qtraj[t, :].T
             add(opti.bounded(-0.12, q[:3], 0.12), f, "root_bounds")
+            # Tracking weights alone let the optimizer trade away a real grasp
+            # for smoother joints. Keep demonstrated active contacts within a
+            # 3-mm box (5.2-mm Euclidean maximum), in millimetre-scaled residuals.
+            # This applies to every object and source hold phase identically.
+            for c, link in enumerate(links):
+                if contact_flags[f, c]:
+                    residual = 1000 * (robot.world_pos(link, q) - ca.DM(pos[f, c]))
+                    add(opti.bounded(-3.0, residual, 3.0), f, "active_pad_contact")
             if t:
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
                 add(
@@ -706,15 +827,8 @@ def solve(
                 )
             if body_function is not None:
                 add(body_function(q) >= 0, f, "body_collision", body_labels)
-            if hand_function is not None:
-                args = [
-                    surface_limit.samples[body][f, witnesses.indices[body][f]].T
-                    for body in hand_names
-                ]
-                args.extend(T[f, :3, :] for T, *_ in fields)
-                add(
-                    hand_function(q, *args) >= 0, f, "hand_scene_collision", hand_labels
-                )
+            for values, labels in hand_expressions(q, f):
+                add(values >= 0, f, "hand_scene_collision", labels)
 
     projector.worker_constraints = constraints
     motion = dict(
@@ -749,6 +863,8 @@ def solve(
                     additional_solver_options=projector.worker_ipopt_options,
                     task_costs=task_costs,
                     wrist_tracking="phase-weighted Cartesian soft seed, squared Mink residual costs",
+                    active_pad_constraint_mm_per_axis=3.0,
+                    independently_check_converged_windows=True,
                     source_dt_range_s=[float(dt.min()), float(dt.max())],
                     source_timestamps_resampled=False,
                     fk_error_max=max(errors),
@@ -757,6 +873,9 @@ def solve(
                     object_reference="world contact coordinates; source object poses unchanged",
                     contact_frames=contact_definitions,
                     contact_semantics="native fitted thumb/index pads, source hold phases only",
+                    collision_active_fields_per_frame=witnesses.active_fields,
+                    all_source_fields_checked_after_every_window=True,
+                    support_mesh_witness_halfspaces=len(witnesses.support_mesh.planes),
                     full_skin_verification_required=True,
                     body_proxy_constraints=body_collision_limit is not None,
                 ),
@@ -766,6 +885,7 @@ def solve(
         )
     if any(
         w["status"] not in ("solved", "feasible_iterate")
+        and not w.get("retry_scheduled")
         for w in projector.window_status
     ):
         raise RuntimeError(

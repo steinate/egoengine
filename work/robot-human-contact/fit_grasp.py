@@ -20,7 +20,17 @@ from contactopt_kernel import calculate_contact_capsule
 from finger_collision import FingerCollision
 
 
-def solve(rig, skin, side, event, steps=800, context=None, prior=None):
+def _solve_once(
+    rig,
+    skin,
+    side,
+    event,
+    steps=800,
+    context=None,
+    prior=None,
+    constraint_scale=1.0,
+    warm_start=None,
+):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tt = lambda x: torch.as_tensor(x, device=device, dtype=torch.float32)
     names = [s.split("/")[-1] for s in rig["names"]]
@@ -81,6 +91,12 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
         if projected is not None:
             q[:, 6:15] = tt(projected["parameters"][:, :9])
     q_prior = q.detach().clone()
+    if warm_start is not None:
+        initial = tt(warm_start)
+        if initial.shape != q.shape or not torch.isfinite(initial).all():
+            raise ValueError("Invalid static optimizer continuation state")
+        with torch.no_grad():
+            q.copy_(initial)
     I = torch.eye(3, device=device)
 
     def rot(v):
@@ -200,7 +216,8 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
             penetration.topk(32, dim=1).values.square().mean(1) * 5
             + penetration.amax(1).square() * 5
         )
-        loss += 5 * self_collision.penalty(v, g)
+        loss = loss * constraint_scale
+        loss += 5 * constraint_scale * self_collision.penalty(v, g)
         world = (
             torch.einsum("fij,nvj->nfvi", target_transforms[:, :3, :3], v)
             + target_transforms[None, :, :3, 3][:, :, None]
@@ -212,9 +229,13 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
                 -1
             ).clamp_max(0)
             collision = torch.relu(0.0003 - sd).reshape(N, -1) * 1000
-            loss += 10 * (
-                collision.topk(32, dim=1).values.square().mean(1)
-                + collision.amax(1).square()
+            loss += (
+                10
+                * constraint_scale
+                * (
+                    collision.topk(32, dim=1).values.square().mean(1)
+                    + collision.amax(1).square()
+                )
             )
         for _, grid2, low, high, T2 in environment:
             local = torch.einsum(
@@ -230,18 +251,26 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
             ).reshape(N, -1)
             sd += torch.linalg.vector_norm((xyz - clip) * (high - low) / 2, dim=-1)
             collision = torch.relu(0.0003 - sd) * 1000
-            loss += 10 * (
-                collision.topk(32, dim=1).values.square().mean(1)
-                + collision.amax(1).square()
+            loss += (
+                10
+                * constraint_scale
+                * (
+                    collision.topk(32, dim=1).values.square().mean(1)
+                    + collision.amax(1).square()
+                )
             )
         for j, ids in enumerate(skin.tip[:2]):
             dist = torch.linalg.vector_norm(
                 (v[:, ids] - target[:, j, None]) * 1000, dim=-1
             )
             nearest = dist.topk(8, largest=False, dim=1)
-            loss += torch.relu(nearest.values - patch_radius_mm).square().mean(1) * 3
+            loss += torch.relu(nearest.values - patch_radius_mm).square().mean(1) * (
+                3 * constraint_scale
+            )
             surface_gap = torch.gather(d[:, ids], 1, nearest.indices)
-            loss += torch.relu(surface_gap.abs() - 0.5).square().mean(1) * 3
+            loss += torch.relu(surface_gap.abs() - 0.5).square().mean(1) * (
+                3 * constraint_scale
+            )
         # Wrist stays upstream of the demonstrated approach, with bounded residual.
         loss += (
             torch.relu(
@@ -365,6 +394,8 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
             four_finger_dofs=3,
             thumb_dofs=9,
             native_finger_core_repulsion=True,
+            constraint_scale=constraint_scale,
+            optimizer_parameters=q.detach().cpu().tolist(),
             finger_core_radii_m=self_collision.radii.detach().cpu().tolist(),
             donor_grasp_used=False,
             grasp_prior=(
@@ -385,6 +416,38 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
         H,
         gr,
     )
+
+
+def solve(rig, skin, side, event, steps=800, context=None, prior=None):
+    """One bounded retry policy for any failed static fit, without looser gates."""
+    attempts = []
+    best = None
+    calls = 0
+    for budget, scale in ((steps, 1.0), (steps * 2, 10.0)):
+        candidate = _solve_once(
+            rig,
+            skin,
+            side,
+            event,
+            budget,
+            context,
+            prior,
+            constraint_scale=scale,
+            warm_start=None if best is None else best[2]["optimizer_parameters"],
+        )
+        qa = candidate[2]
+        calls += qa["official_contactopt_kernel_calls"]
+        attempts.append(
+            dict(steps=budget, constraint_scale=scale, selected=qa["selected"])
+        )
+        rank = lambda c: (not c[2]["selected"]["passed"], c[2]["selected"]["score"])
+        if best is None or rank(candidate) < rank(best):
+            best = candidate
+        if qa["selected"]["passed"]:
+            break
+    best[2]["automatic_attempts"] = attempts
+    best[2]["official_contactopt_kernel_calls"] = calls
+    return best
 
 
 def main():

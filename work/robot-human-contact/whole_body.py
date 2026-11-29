@@ -125,11 +125,29 @@ def run(
     cfg = mink.Configuration(model, q=q0)
     source_G = fk(raw["local"], parents, W)
     samples = {}
+    default_indices = {}
+    hand_triangles = {}
     for side in "LR":
         skin = Skin(run_root / "a1-slender-grip" / ("skin-" + side + ".npz"), rig, side)
         # Keep all native skin vertices available to automatic collision witness
         # selection. The NLP still constrains a small fixed active set per frame.
         xyz = np.stack([skin.points(G) * 0.001 for G in source_G])
+        coverage = np.unique(
+            np.concatenate(
+                [
+                    np.linspace(0, len(skin.coef) - 1, 48).astype(int),
+                    *[
+                        ids[np.linspace(0, len(ids) - 1, min(10, len(ids))).astype(int)]
+                        for ids in skin.tip
+                    ],
+                ]
+            )
+        )
+        body_key = side + "_hand" if side in sides else "avatar"
+        hand_triangles[body_key] = skin.triangles
+        default_indices[body_key] = coverage[
+            np.linspace(0, len(coverage) - 1, min(24, len(coverage))).astype(int)
+        ]
         if side in sides:
             hand = source_G[:, names.index(side + "_Hand")]
             samples[side + "_hand"] = np.einsum(
@@ -145,6 +163,11 @@ def run(
     surface_limit = HandSurfaceLimit(
         model, samples, record["job"]["fields"], support_info["supports"]
     )
+    surface_limit.default_indices = default_indices
+    surface_limit.hand_triangles = hand_triangles
+    surface_limit.support_meshes = [
+        s["mesh"] for s in support_info["supports"] if s.get("mesh")
+    ]
     limits.append(surface_limit)
     tasks = []
     targets = {}
@@ -165,37 +188,21 @@ def run(
                 "human_anchors_object_local_m", e["anchors_object_local_m"]
             )
             ev.append(entry)
-        goals = refs[s] @ (
-            np.linalg.inv(refs[s][ev[0]["contact_start"]])
-            @ ev[0]["T"][ev[0]["contact_start"]]
-            @ ev[0]["H"]
-        )
-        previous_offset = None
+        from phase_targets import targets as phase_targets
+
+        goals = phase_targets(refs[s], ev)
         previous_end = 0
         ps = np.empty((n, 2, 3))
         mask = np.zeros(n, bool)
         for e in ev:
             b, end = e["contact_start"], e["end_exclusive"]
-            offset = np.linalg.inv(refs[s][b]) @ e["T"][b] @ e["H"]
             pad = (np.asarray(e["anchors_object_local_m"]) - e["H"][:3, 3]) @ e["H"][
                 :3, :3
             ]
-            if previous_offset is not None:
-                for f in range(previous_end, b):
-                    goals[f] = refs[s][f] @ pose_lerp(
-                        previous_offset,
-                        offset,
-                        ease((f - previous_end) / max(1, b - previous_end)),
-                    )
-            goals[b:end] = e["T"][b:end] @ e["H"]
-            goals[end:] = refs[s][end:] @ offset
             ps[previous_end:] = pad
             mask[b:end] = True
             previous_end = end
-            previous_offset = offset
-        targets[s] = goals
-        pads[s] = ps
-        active[s] = mask
+        targets[s], pads[s], active[s] = goals, ps, mask
         weight = np.zeros(n)
         for e in ev:
             b, end = e["contact_start"], e["end_exclusive"]
@@ -441,39 +448,64 @@ def run(
     )
 
 
-def main():
-    p = argparse.ArgumentParser()
-    for name in ["run", "contacts", "grasps", "motion", "output"]:
-        p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--window", action="store_true")
-    p.add_argument("--hoi-upstream", type=Path)
-    a = p.parse_args()
-    out = a.output.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    for source in sorted(a.motion.iterdir()):
-        if not (source / "config.json").exists():
-            continue
-        folder = out / source.name
-        folder.mkdir()
-        try:
-            run(
-                a.run.resolve(),
-                a.contacts / source.name,
-                a.grasps / source.name,
-                source,
-                folder,
-                a.window,
-                a.hoi_upstream,
-            )
-        except Exception as exc:
-            import traceback
+def run_job(args):
+    import contextlib
+    import traceback
 
+    source, folder = args[3], args[4]
+    folder.mkdir()
+    with (folder / "solver.log").open(
+        "w", buffering=1
+    ) as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+        try:
+            run(*args)
+            return source.name, "complete_motion_pending_verification"
+        except Exception as exc:
             (folder / "failure.json").write_text(
                 json.dumps(
                     dict(error=repr(exc), traceback=traceback.format_exc()), indent=2
                 )
             )
-            print(source.name, "FAILED", repr(exc), flush=True)
+            return source.name, "FAILED " + repr(exc)
+
+
+def main():
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+
+    p = argparse.ArgumentParser()
+    for name in ["run", "contacts", "grasps", "motion", "output"]:
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--window", action="store_true")
+    p.add_argument("--hoi-upstream", type=Path)
+    p.add_argument("--workers", type=int, default=1)
+    a = p.parse_args()
+    if a.workers < 1:
+        p.error("workers must be positive")
+    out = a.output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    jobs = [
+        (
+            a.run.resolve(),
+            a.contacts / source.name,
+            a.grasps / source.name,
+            source,
+            out / source.name,
+            a.window,
+            a.hoi_upstream,
+        )
+        for source in sorted(a.motion.iterdir())
+        if (source / "config.json").exists()
+    ]
+    if a.workers == 1:
+        for args in jobs:
+            print(*run_job(args), flush=True)
+    else:
+        with ProcessPoolExecutor(
+            max_workers=a.workers, mp_context=multiprocessing.get_context("spawn")
+        ) as pool:
+            for result in pool.map(run_job, jobs):
+                print(*result, flush=True)
 
 
 if __name__ == "__main__":

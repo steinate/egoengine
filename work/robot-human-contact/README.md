@@ -29,8 +29,8 @@ frames. Do not replace the approved gallery with its outputs automatically.
    retreat follows the source robot and finger closure uses common smooth phase
    functions. Contact-anchored bidirectional IK initializes the trajectory.
    The window backend uses bidirectional pose
-   seeds with a global velocity-bound projection, so a poor initial frame cannot
-   simply propagate through a causal filter. No frame edits.
+   seeds and bounded numerical retries, so a poor initial frame is not the only
+   available initialization. No frame edits.
    Native hand samples supply SDF collision Jacobians during approach, hold and
    release; inactive-hand samples move with the shared body root.
    Actual contact targets take priority over the wrist initialization. The
@@ -110,6 +110,9 @@ dependency order, and preserves per-job failures. `--shard-index` and
 other episodes instead of the existing review catalog. Window refinement is on
 by default; `--coarse-only` is for diagnostics. `results.json` includes every
 selected job, including missing caches, unsupported contacts, and failed solves.
+`--motion-workers 4` runs independent whole-body jobs in four spawned CPU
+processes (each owns its model, output and `solver.log`). This does not multiply
+GPU rendering processes or assume four renderers fit in VRAM.
 The runner does not render or publish unverified outputs.
 
 When only refinement changes, `--reuse-preparation PREVIOUS_BATCH` reuses the
@@ -117,7 +120,10 @@ same completed contact extraction, learned priors, static fits and coarse seeds
 through read-only consumption in a new output directory. It requires the exact
 same cohort and matching preparation-code hashes, records every reused file's
 hash, and retains static failures in the denominator. It does not reuse a
-previous refined human solution. Different preparation code is rejected.
+previous refined human solution. If only `solve_motion.py` or `phase_targets.py`
+changed, it keeps contact/prior/grasp caches but recomputes coarse motion.
+Chained reuse still requires completed stages and exact hashes. Changes to static
+preparation dependencies are rejected.
 
 `episode_catalog.py --task LABEL --sources REPLAY_DIR ... --output NEW_DIR`
 builds fresh rigid surface caches and official camera calibration directly from
@@ -292,12 +298,45 @@ They are not solver convergence or clip acceptance. `bounded_warm_start` project
 only unpinned numerical seed frames onto the same bounds and source-time velocity
 envelope; it does not change contact targets or previously accepted overlaps.
 `collision_witness.py` checks all native hand vertices in each solved window and
-selects 48 nearby vertices per hand/frame for the next constrained solve. Up to
+uses 24 coverage/witness vertices per hand/frame for the constrained solve.
+Objects farther than 5 cm from every seed skin vertex are omitted from that
+frame's symbolic graph, but **all source objects and all hand vertices are checked
+after every window**. Missed collisions add their object and vertex witnesses
+before retrying. Up to
 three automatic attempts are allowed if full-skin penetration exceeds 4 mm.
 This active-set method uses every frame and source geometry, without episode IDs.
 Independent full native-skin validation
 and visual review remain mandatory. JIT and limited-memory Hessian experiments
 were measured and discarded because they increased runtime or regressed convergence.
+An objective-only Gauss–Newton Hessian (`least_squares_hessian.py`, retained as an
+explicit experiment) reduced derivative cost but stalled at curved active
+constraints. The production candidate currently uses exact sparse Hessians on
+that smaller active set. Full source-scene validation is never pruned.
+
+`phase_targets.py` reanchors the retreat to the last held pose; reusing the
+pickup offset at release caused discontinuities even with unchanged source robot
+motion. It preserves all held object transforms and timestamps exactly.
+Coarse stance search deduplicates table-projected placements, checks actual
+3-D torso height, and ranks the complete fitted hand pose as well as its two pads.
+An infeasible local coarse velocity step retains its bidirectional initialization
+and is explicitly marked **not accepted motion**; the coupled optimizer and QA
+must still satisfy all limits. Active contacts have a common ±3 mm per-axis
+constraint, and converged windows receive the same independent geometric/contact
+checks as budget-limited iterates. These are shared changes for every job, not
+per-episode overrides. A failed window can replan one preceding stride with a
+proportionally bounded budget; only a fully checked expanded result replaces that
+range. This releases a trapped overlap while preserving its earlier boundary.
+`window_retry_selftest.py` checks prefix preservation, initial-window lookahead,
+and failure atomicity. Static fits get one common continuation retry only when the first fit fails:
+resume all candidates' optimizer state, double the iteration budget and increase
+contact/collision penalty weights tenfold while retaining the learned pose prior.
+Acceptance gates stay identical and both attempts are recorded.
+`support_witness.py` checks actual support-mesh hand edges and swept vertices;
+intersections add local, outward-facing halfspaces for the affected vertices.
+This covers open rails missed by a horizontal support-box proxy. The complete
+independent mesh verifier remains the final check; sampled constraints alone
+never establish collision freedom.
+No new complete task acceptance is implied by these tests.
 
 The official repository's
 [`scripts/prepare_data.sh`](https://github.com/otaheri/GrabNet/blob/c90ce891952e251bed5fd37bf054d2272bad59ee/scripts/prepare_data.sh)

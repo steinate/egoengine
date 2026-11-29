@@ -189,8 +189,17 @@ def stand_outside_support(world, base, parents, names, forward, supports):
     for _ in range(len(supports) + 1):
         changed = False
         for support in supports:
-            chest = fk(base[None], parents, world)[0, names.index("Spine02"), :2, 3]
-            lo, hi = np.asarray(support["bounds"])[:, :2]
+            chest3 = fk(base[None], parents, world)[0, names.index("Spine02"), :3, 3]
+            bounds = np.asarray(support["bounds"])
+            # Match the torso capsule used by the actual arm model. A 2-D
+            # footprint test incorrectly forbids an upright torso that is
+            # entirely above a low support (legs are not constrained here).
+            if chest3[2] - 0.24 - 0.105 > bounds[1, 2] + 0.003:
+                continue
+            if chest3[2] - 0.02 + 0.105 < bounds[0, 2] - 0.003:
+                continue
+            chest = chest3[:2]
+            lo, hi = bounds[:, :2]
             lo, hi = lo - 0.14, hi + 0.14
             if np.all(chest >= lo) and np.all(chest <= hi):
                 distances = [
@@ -247,13 +256,27 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
     # Shared finite candidate search for the entire clip, never per-frame body drift.
     trials = []
     best = None
-    for advance in [-0.1, 0.0, 0.1]:
-        for height in [-0.05, 0.05, 0.15]:
+    # Geometry-derived search has no task/episode lookup. Deduplicate projected
+    # placements: several forward offsets can collapse onto the same table edge.
+    lateral = np.cross([0.0, 0.0, 1.0], forward)
+    visited = set()
+    for advance, side_offset in [
+        (0.0, 0.0),
+        (-0.1, 0.0),
+        (0.1, 0.0),
+        (0.0, -0.12),
+        (0.0, 0.12),
+    ]:
+        for height in [-0.05, 0.05, 0.15, 0.25]:
             world = W.copy()
-            world[:3, 3] += forward * advance + [0, 0, height]
+            world[:3, 3] += forward * advance + lateral * side_offset + [0, 0, height]
             world = stand_outside_support(
                 world, base, parents, names, forward, record["supports"]
             )
+            placement = tuple(np.round(world[:3, 3], 6))
+            if placement in visited:
+                continue
+            visited.add(placement)
             worst = 0.0
             total = 0.0
             ok = True
@@ -270,77 +293,95 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                     for event in ee:
                         winner = None
                         for candidate in event["candidates"]:
-                            H = candidate["H"]
-                            pads = (candidate["anchors"] - H[:3, 3]) @ H[:3, :3]
-                            cfg.update(q0)
-                            errors = []
-                            seed_errors = []
-                            collision = 0.0
-                            for f in np.unique(
-                                np.linspace(
-                                    event["contact_start"],
-                                    event["end_exclusive"] - 1,
-                                    5,
-                                ).astype(int)
-                            ):
-                                goal = event["objectT"][f] @ H
-                                for i, pad in enumerate(pads):
-                                    model.site_pos[model.site("pad" + str(i)).id] = pad
-                                cfg.data.mocap_pos[0] = z["camera2env_head"][f, :3, 3]
-                                mujoco.mj_forward(model, cfg.data)
-                                set_targets(pt, wt, goal, pads)
-                                for _ in range(90):
-                                    v = mink.solve_ik(
-                                        cfg,
-                                        [*pt, wt, post],
-                                        0.02,
-                                        "daqp",
-                                        limits=limits,
-                                        damping=1e-4,
-                                    )
-                                    cfg.integrate_inplace(v, 0.02)
-                                actual = cfg.get_transform_frame_to_world(
-                                    "hand", "body"
-                                ).as_matrix()
-                                pad_error = float(
-                                    np.linalg.norm(
-                                        (actual[:3, :3] @ pads.T).T
-                                        + actual[:3, 3]
-                                        - ((goal[:3, :3] @ pads.T).T + goal[:3, 3]),
-                                        axis=1,
-                                    ).max()
-                                )
-                                errors.append(pad_error)
-                                seed_errors.append(
-                                    max(
-                                        0.05
-                                        * np.linalg.norm(
-                                            Rotation.from_matrix(
-                                                actual[:3, :3].T @ goal[:3, :3]
-                                            ).as_rotvec()
-                                        ),
-                                        float(
-                                            np.linalg.norm(actual[:3, 3] - goal[:3, 3])
-                                        ),
-                                    )
-                                )
-                                collision = max(
-                                    collision,
-                                    -min(
-                                        mujoco.mj_geomDistance(
-                                            model, cfg.data, a, b, 1.0, None
+                            try:
+                                H = candidate["H"]
+                                pads = (candidate["anchors"] - H[:3, 3]) @ H[:3, :3]
+                                cfg.update(q0)
+                                errors = []
+                                seed_errors = []
+                                collision = 0.0
+                                for f in np.unique(
+                                    np.linspace(
+                                        event["contact_start"],
+                                        event["end_exclusive"] - 1,
+                                        5,
+                                    ).astype(int)
+                                ):
+                                    goal = event["objectT"][f] @ H
+                                    for i, pad in enumerate(pads):
+                                        model.site_pos[
+                                            model.site("pad" + str(i)).id
+                                        ] = pad
+                                    cfg.data.mocap_pos[0] = z["camera2env_head"][
+                                        f, :3, 3
+                                    ]
+                                    mujoco.mj_forward(model, cfg.data)
+                                    set_targets(pt, wt, goal, pads)
+                                    for _ in range(90):
+                                        v = mink.solve_ik(
+                                            cfg,
+                                            [*pt, wt, post],
+                                            0.02,
+                                            "daqp",
+                                            limits=limits,
+                                            damping=1e-4,
                                         )
-                                        for a, b in limits[1].geom_id_pairs
-                                    ),
+                                        cfg.integrate_inplace(v, 0.02)
+                                    actual = cfg.get_transform_frame_to_world(
+                                        "hand", "body"
+                                    ).as_matrix()
+                                    pad_error = float(
+                                        np.linalg.norm(
+                                            (actual[:3, :3] @ pads.T).T
+                                            + actual[:3, 3]
+                                            - ((goal[:3, :3] @ pads.T).T + goal[:3, 3]),
+                                            axis=1,
+                                        ).max()
+                                    )
+                                    errors.append(pad_error)
+                                    seed_errors.append(
+                                        max(
+                                            0.05
+                                            * np.linalg.norm(
+                                                Rotation.from_matrix(
+                                                    actual[:3, :3].T @ goal[:3, :3]
+                                                ).as_rotvec()
+                                            ),
+                                            float(
+                                                np.linalg.norm(
+                                                    actual[:3, 3] - goal[:3, 3]
+                                                )
+                                            ),
+                                        )
+                                    )
+                                    collision = max(
+                                        collision,
+                                        -min(
+                                            mujoco.mj_geomDistance(
+                                                model, cfg.data, a, b, 1.0, None
+                                            )
+                                            for a, b in limits[1].geom_id_pairs
+                                        ),
+                                    )
+                                cost = (
+                                    max(errors)
+                                    + np.mean(errors) * 0.1
+                                    + collision * 10
+                                    + max(seed_errors)
                                 )
-                            cost = (
-                                max(errors)
-                                + np.mean(errors) * 0.1
-                                + collision * 10
-                                + 0.005 * np.mean(seed_errors)
+                                if winner is None or cost < winner[0]:
+                                    winner = (
+                                        cost,
+                                        candidate,
+                                        pads,
+                                        max(max(errors), max(seed_errors)),
+                                    )
+                            except mink.NoSolutionFound:
+                                continue
+                        if winner is None:
+                            raise RuntimeError(
+                                "All grasp candidates infeasible at this stance"
                             )
-                            if winner is None or cost < winner[0]:
-                                winner = (cost, candidate, pads, max(errors))
                         worst = max(worst, winner[3])
                         total += winner[0]
                         choices.append((event, winner[1], winner[2]))
@@ -350,12 +391,18 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
             trials.append(
                 dict(
                     advance=advance,
+                    lateral=side_offset,
                     height=height,
+                    root_translation_m=world[:3, 3].tolist(),
                     worst_contact_error_m=worst,
                     qp_completed=ok,
                 )
             )
-            score = worst + total * 0.01 + abs(advance) * 0.005 + abs(height) * 0.005
+            score = (
+                worst
+                + total * 0.01
+                + (abs(advance) + abs(side_offset) + abs(height)) * 0.005
+            )
             if ok and (best is None or score < best[0]):
                 best = (score, world, choices)
     if best is None:
@@ -385,6 +432,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
     reports = {}
     params = {}
     pose_seeds = {}
+    initialization_recovery = []
     for side in "LR":
         ee = sorted(
             [e for e in events if e["side"] == side], key=lambda e: e["contact_start"]
@@ -400,18 +448,9 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
         # Preserve the demonstrated approach instead of drawing an arbitrary
         # line from an arms-down pose through the table. An active arm can start
         # pre-positioned, exactly as the source robot does.
-        offsets = [
-            np.linalg.inv(refs[side][e["contact_start"]])
-            @ e["goals"][e["contact_start"]]
-            for e in ee
-        ]
-        goals = refs[side] @ offsets[0]
-        for k in range(1, len(ee)):
-            lo = ee[k - 1]["end_exclusive"]
-            hi = ee[k]["contact_start"]
-            for f in range(lo, n):
-                a = ease((f - lo) / max(1, hi - lo))
-                goals[f] = refs[side][f] @ pose_lerp(offsets[k - 1], offsets[k], a)
+        from phase_targets import targets as phase_targets
+
+        goals = phase_targets(refs[side], [dict(e, T=e["objectT"]) for e in ee])
         handj = [
             ix(side + "_" + d + str(j))
             for d in ["Thumb", "Index", "Mid", "Ring", "Pinky"]
@@ -493,11 +532,22 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
             frame_limit.lower = np.maximum(model.jnt_range[:, 0], prev - step)
             frame_limit.upper = np.minimum(model.jnt_range[:, 1], prev + step)
             post.set_target(reference[f])
-            for _ in range(12):
-                v = mink.solve_ik(
-                    cfg, [*pt, wt, post], 0.02, "daqp", limits=limits, damping=1e-4
+            try:
+                for _ in range(12):
+                    v = mink.solve_ik(
+                        cfg, [*pt, wt, post], 0.02, "daqp", limits=limits, damping=1e-4
+                    )
+                    cfg.integrate_inplace(v, 0.02)
+            except mink.NoSolutionFound:
+                cfg.update(reference[f])
+                initialization_recovery.append(
+                    dict(
+                        side=side,
+                        frame=f,
+                        reason="causal velocity/recovery conflict; bidirectional pose seed retained",
+                        accepted_motion=False,
+                    )
                 )
-                cfg.integrate_inplace(v, 0.02)
             pose = native_pose(cfg, base, parents, names, W, side)
             sequence[f, chain, :3, :3] = pose[chain, :3, :3]
             sequence[f, handj, :3, :3] = fingers[f]
@@ -603,6 +653,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
         worker_sha256=sha(out / "worker.npz"),
         solver_sha256=sha(__file__),
         stance_candidates=trials,
+        initialization_recovery=initialization_recovery,
         selected_grasps=[
             dict(
                 side=e["side"],
