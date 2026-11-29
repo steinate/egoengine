@@ -554,7 +554,7 @@ are not recorded as human approval.
 `motion_policy.py` now centralizes the task-independent follow-up. Robot contact
 regions and all held target matrices stay exact. Outside source holds,
 `neutral_transitions` blends the robot-guided path with the real rig's neutral
-hand (2 s approach, 0.8 s retreat), avoiding adoption of a robot home pose near
+hand (2 s approach, 1.6 s retreat), avoiding adoption of a robot home pose near
 the human camera. The common camera collision guard grows from 85 to 160 mm.
 The shared root is allowed ±300 mm with a 60 mm/s translation speed envelope;
 this permits gradual placement correction without loosening any anatomical
@@ -575,3 +575,12 @@ explicit failure rows, configuration links, browser-local whole-video comments
 and exportable manual confirmations. A page with some failed jobs must show the
 full requested denominator. Do not substitute older approved videos for missing
 new results. `visual_status` is independent of solver/geometry status.
+
+Batch32 exposed a shared initialization defect: linearly approaching from a
+hanging hand crosses the table edge. Batch33 adds a common 120 mm support-top
+clearance waypoint: lift beside the body, approach above the edge, then follow
+the original grasp target; release lifts before retracting. Only non-contact
+frames change. The shoulder rest is [-15, 10, 0] degrees in the calibrated
+semantic joint axes. The same rule applies to every job; this is not a separate
+stance or grasp override. The hold-invariance and table-clearance regression
+checks run before launch. Batch32 remains preserved as a superseded experiment.

@@ -8,7 +8,7 @@ import mink, mujoco
 from collision_limit import RecoveringCollisionLimit
 from geometry import fk
 from wrist_limit import PalmBendLimit, palm_axis
-from motion_policy import CAMERA_GUARD_M
+from motion_policy import CAMERA_GUARD_M, NEUTRAL_SHOULDER_DEGREES
 
 
 def vector(x):
@@ -194,7 +194,7 @@ def build_model(rest, base, parents, names, world, pads, scene, rule, side="L"):
     for i, pt in enumerate(pads):
         ET.SubElement(p, "site", name="pad" + str(i), pos=vector(pt))
     model = mujoco.MjModel.from_xml_string(ET.tostring(xml, encoding="unicode"))
-    q0 = np.r_[np.zeros(4), np.deg2rad([20, 0, 0, 0])]
+    q0 = np.r_[0.0, np.deg2rad(NEUTRAL_SHOULDER_DEGREES), np.deg2rad([20, 0, 0, 0])]
     q0 = np.clip(q0, model.jnt_range[:, 0] + 1e-5, model.jnt_range[:, 1] - 1e-5)
     return model, q0, xml, joint_names
 

@@ -72,14 +72,18 @@ if __name__ == "__main__":
     selftest()
 
 
-def neutral_transitions(goals, neutral, events, times):
+def neutral_transitions(goals, neutral, events, times, support_top=None):
     """Human free-space rest; exact original targets throughout every hold.
 
     Robot home poses can lie next to the human camera or inside its shoulder.
     Blend to/from the rig's neutral hand only outside source contact intervals.
     The source free path remains a guide, with a common smooth time weight.
     """
-    from motion_policy import APPROACH_SECONDS, RETREAT_SECONDS
+    from motion_policy import (
+        APPROACH_SECONDS,
+        RETREAT_SECONDS,
+        APPROACH_SUPPORT_CLEARANCE_M,
+    )
 
     result = np.asarray(goals).copy()
     times = np.asarray(times)
@@ -103,5 +107,58 @@ def neutral_transitions(goals, neutral, events, times):
         result[free, :3, :3] = (
             neutral[:3, :3] @ Rotation.from_rotvec(w[:, None] * rv).as_matrix()
         )
+    if support_top is not None:
+        # Lift beside the table before traversing its edge. A straight blend
+        # from an arms-down hand otherwise asks the IK to pass through the slab.
+        hover = neutral[:3, 3].copy()
+        hover[2] = max(hover[2], support_top + APPROACH_SUPPORT_CLEARANCE_M)
+        ordered = sorted(events, key=lambda e: e["contact_start"])
+
+        def smooth(a):
+            a = np.clip(a, 0, 1)
+            return a**3 * (10 - 15 * a + 6 * a * a)
+
+        for k, e in enumerate(ordered):
+            end = e["end_exclusive"]
+            next_start = (
+                ordered[k + 1]["contact_start"] if k + 1 < len(ordered) else len(times)
+            )
+            origin = np.asarray(goals)[end - 1, :3, 3]
+            raised = origin.copy()
+            raised[2] = max(raised[2], hover[2])
+            for f in range(end, next_start):
+                phase = (times[f] - times[end - 1]) / RETREAT_SECONDS
+                if phase < 0.25:
+                    a = smooth(phase / 0.25)
+                    point = (1 - a) * origin + a * raised
+                elif phase < 0.75:
+                    a = smooth((phase - 0.25) / 0.5)
+                    point = (1 - a) * raised + a * hover
+                else:
+                    a = smooth((phase - 0.75) / 0.25)
+                    point = (1 - a) * hover + a * neutral[:3, 3]
+                result[f, :3, 3] = point
+        previous_end = 0
+        for e in ordered:
+            b, end = e["contact_start"], e["end_exclusive"]
+            gap = times[b] - times[previous_end]
+            clearance_time = min(RETREAT_SECONDS, 0.35 * gap) if previous_end else 0
+            start_time = max(
+                times[previous_end] + clearance_time, times[b] - APPROACH_SECONDS
+            )
+            span = max(times[b] - start_time, 1e-6)
+            first = min(b, int(np.searchsorted(times, start_time)))
+            origin = result[first, :3, 3].copy()
+            lift = origin.copy()
+            lift[2] = max(lift[2], hover[2])
+            for f in range(first, b):
+                phase = np.clip((times[f] - start_time) / span, 0, 1)
+                if phase < 0.4:
+                    a = smooth(phase / 0.4)
+                    result[f, :3, 3] = (1 - a) * origin + a * lift
+                else:
+                    a = smooth((phase - 0.4) / 0.6)
+                    result[f, :3, 3] = (1 - a) * lift + a * np.asarray(goals)[f, :3, 3]
+            previous_end = end
     assert np.array_equal(result[held], np.asarray(goals)[held])
     return result

@@ -471,7 +471,9 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
 
         goals = phase_targets(refs[side], [dict(e, T=e["objectT"]) for e in ee])
         neutral = cfg.get_transform_frame_to_world("hand", "body").as_matrix()
-        goals = neutral_transitions(goals, neutral, ee, times)
+        goals = neutral_transitions(
+            goals, neutral, ee, times, support_top=support[1][2]
+        )
         handj = [
             ix(side + "_" + d + str(j))
             for d in ["Thumb", "Index", "Mid", "Ring", "Pinky"]

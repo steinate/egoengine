@@ -32,3 +32,13 @@ assert np.max(np.linalg.norm(np.diff(y[:, :3, 3], axis=0), axis=1)) < 0.07
 print(
     "PASS exact contact targets, neutral start, frame count/time, common coordinate equivariance"
 )
+z = neutral_transitions(x, neutral, events, time, support_top=0.9)
+for e in events:
+    assert np.array_equal(
+        z[e["contact_start"] : e["end_exclusive"]],
+        x[e["contact_start"] : e["end_exclusive"]],
+    )
+# First 40% of approach lifts vertically outside the table footprint.
+assert np.allclose(z[30:54, :2, 3], neutral[:2, 3])
+assert z[54, 2, 3] >= 1.02 - 1e-8
+print("PASS source holds unchanged; vertical table-edge clearance before approach")

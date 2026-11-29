@@ -16,7 +16,7 @@ from hand_sdf_limit import HandSurfaceLimit
 from worker_model import native_pose, ease, distribute_forearm_roll
 from solve_motion import pose_lerp
 from wrist_limit import PalmBendLimit
-from motion_policy import ROOT_RANGE_M, ROOT_SPEED_M_S
+from motion_policy import ROOT_RANGE_M, ROOT_SPEED_M_S, NEUTRAL_SHOULDER_DEGREES
 
 
 def sha(p):
@@ -204,11 +204,19 @@ def run(
             model.jnt_range[:, 0] + 1e-5,
             model.jnt_range[:, 1] - 1e-5,
         )
+        for arm in sides:
+            neutral_q[indices[arm][1:4]] = np.deg2rad(NEUTRAL_SHOULDER_DEGREES)
         neutral_cfg = mink.Configuration(model, q=neutral_q)
         neutral = neutral_cfg.get_transform_frame_to_world(
             s + "_hand", "body"
         ).as_matrix()
-        goals = neutral_transitions(goals, neutral, ev, times)
+        goals = neutral_transitions(
+            goals,
+            neutral,
+            ev,
+            times,
+            support_top=max(x[1, 2] for x in surface_limit.supports),
+        )
         previous_end = 0
         ps = np.empty((n, 2, 3))
         mask = np.zeros(n, bool)
