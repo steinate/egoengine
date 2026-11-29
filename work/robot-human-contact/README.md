@@ -64,7 +64,8 @@ this ambiguity explicit instead of importing a previous successful episode.
   RefineNet inference through `grabnet_prior.py`. Requires the real pretrained
   weights; there is no random-network fallback. `prior_to_worker.py` projects
   MANO bone directions to the native Worker hand before contact fitting.
-  Weighted inference and full task quality remain unvalidated pending weights.
+  Official weights load strictly and inference has produced 64 real candidates.
+  Full task quality remains under validation.
 - [HOI-Retarget](https://github.com/leggedrobotics/hoi-retarget): the new optional
   `hoi_backend.py` executes its actual Pinocchio/CasADi/IPOPT window solver,
   extending it with upright-root and Worker scene constraints. This is an
@@ -242,8 +243,9 @@ Status: MANO loaded on GPU; six real Worker rig models passed independent FK
 checks and 72-frame synthetic stationary-trajectory tests (12 windows total)
 through the official IPOPT
 solver. These are interface tests, **not six successful tasks**. The two trained
-GrabNet checkpoints are not present. The eight-job pretrained run and its
-complete videos have not passed. A separately labelled solver-only ablation
+GrabNet checkpoints were obtained from the author's public demo archive and
+loaded strictly; a real scene generated 64 candidates. The eight-job pretrained
+run is `grabnet-batch01`; its complete videos have not passed. A separately labelled solver-only ablation
 uses old geometric grasps and must not be presented as GrabNet output.
 
 The solver-only `solver-ablation03` produced no complete accepted clips: cup
@@ -257,8 +259,17 @@ grasp quality. Limited-memory IPOPT regressed the real-scene timing and was not
 kept; exact Hessians remain in use. Failed windows reject the clip immediately
 and preserve diagnostics rather than silently returning its seed.
 
-Obtain authorized `coarsenet.pt` and `refinenet.pt` from the
-[official GRAB download page](https://grab.is.tue.mpg.de/download.php).
+The official repository's
+[`scripts/prepare_data.sh`](https://github.com/otaheri/GrabNet/blob/c90ce891952e251bed5fd37bf054d2272bad59ee/scripts/prepare_data.sh)
+links a public Google Drive demo archive (70,888,663 bytes). Anonymous download
+was verified on 2026-11-29. It contains both trained checkpoints. The main
+[GRAB download page](https://grab.is.tue.mpg.de/download.php) separately requires
+sign-in; the earlier claim that this was the only official channel was incorrect.
+`fetch_grabnet_models.py --output "$INTEGRATION/models"` downloads the public
+archive, verifies its SHA256 and both model hashes, and extracts only the two
+checkpoints. It refuses to replace differing existing weights and reuses valid
+files. `--archive ZIP` permits offline extraction of a previously downloaded
+official archive. This does not download the full GRAB training dataset.
 Keep them and `MANO_RIGHT.pkl` outside Git. `upstream-lock.json` pins the official
 GrabNet, MANO implementation and HOI-Retarget commits and critical source hashes.
 Clone their repositories into `INTEGRATION/upstream/{GrabNet,MANO,hoi-retarget}`
