@@ -448,3 +448,35 @@ The fixed 8-job cohort is a development test, not proof of all-episode success.
 Production batches must report all requested jobs, including unsupported inputs
 and failures, and preserve original approved galleries. Changing the shared
 profile invalidates cached static fits and motion; rerun those stages.
+
+## Coupled native wrist constraint (2026-11-29)
+
+The parcel27 candidate exposed a gap in independent-axis validation: its wrist
+flexion and deviation reached 45 and -20 degrees simultaneously, while the
+native palm/forearm bend peaked at 46.749 degrees. This clip is a diagnostic,
+not visual approval. FK agreement and separate scalar limits did not establish
+natural posture.
+
+`wrist_limit.py` derives a palm direction from the four native MCP landmarks and
+measures it against the elbow-to-wrist direction. The same 35-degree combined
+bend cone is enforced in Mink initialization, in the nonlinear HOI window
+constraints (including capped-iterate validation), and independently on exported
+Worker bones. Per-axis wrist ranges are now +/-30 degrees flexion and +/-15
+degrees deviation. These conservative demonstration settings are engineering
+choices, not medical ROM claims. A neutral-palm objective and a wrist-strain
+candidate cost prefer less bent wrists before reaching these limits; contact
+and source-camera/time constraints remain in place. No output-angle clipping.
+
+`wrist_selftest.py --rig PATH` checks both real Worker arms, analytic cone
+Jacobians against finite differences, native FK, rejection of the previous
+compound extreme, and constrained QP recovery. A source-only model without palm
+landmarks must be regenerated; old cached coarse motions are invalidated.
+
+The same audit also found a native skin export bug: `ForearmTwist01` is a
+child of the fully rolled `Forearm`, and `ForearmTwist02` is its child. Adding
+half-roll locally to the second helper produced approximately 1.5 times the
+intended global roll. `distribute_forearm_roll` now accounts for inherited
+parent rotation and derives each helper's global fraction from its rest position
+along the forearm (0 and approximately 0.5 on Worker). Solved hand transforms
+and bone translations are unchanged. Bilateral +/-75-degree regression tests
+check these world-space helper rotations, not only the primary joint values.

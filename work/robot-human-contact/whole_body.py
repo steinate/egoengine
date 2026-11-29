@@ -13,8 +13,9 @@ import mink, mujoco
 from collision_limit import RecoveringCollisionLimit
 from geometry import fk, Skin
 from hand_sdf_limit import HandSurfaceLimit
-from worker_model import native_pose, ease
+from worker_model import native_pose, ease, distribute_forearm_roll
 from solve_motion import pose_lerp
+from wrist_limit import PalmBendLimit
 
 
 def sha(p):
@@ -93,6 +94,7 @@ def build(folder, sides):
             collision_detection_distance=0.07,
         ),
     ]
+    limits.append(PalmBendLimit(model))
     return model, indices, limits, xml
 
 
@@ -356,18 +358,9 @@ def run(
                 names.index(s + "_Hand"),
             ]
             pose[chain, :3, :3] = solved[chain, :3, :3]
-            for suffix, fraction in [("ForearmTwist01", 0.0), ("ForearmTwist02", 0.5)]:
-                from scipy.spatial.transform import Rotation
-
-                j = names.index(s + "_" + suffix)
-                axis = rig["rest"][names.index(s + "_Hand"), :3, 3]
-                axis = axis / np.linalg.norm(axis)
-                pose[j, :3, :3] = (
-                    rig["rest"][j, :3, :3]
-                    @ Rotation.from_rotvec(
-                        axis * cfg.q[indices[s][5]] * fraction
-                    ).as_matrix()
-                )
+            distribute_forearm_roll(
+                pose, rig["rest"], parents, names, s, cfg.q[indices[s][5]]
+            )
             errors[s].append(
                 float(
                     np.linalg.norm(

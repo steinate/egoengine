@@ -6,6 +6,7 @@ from scipy.spatial.transform import Rotation
 import mink, mujoco
 from collision_limit import RecoveringCollisionLimit
 from geometry import fk
+from wrist_limit import PalmBendLimit, palm_axis
 
 
 def vector(x):
@@ -145,6 +146,9 @@ def build_model(rest, base, parents, names, world, pads, scene, rule, side="L"):
     axis = rest[w, :3, 3] / np.linalg.norm(rest[w, :3, 3])
     joint(p, "forearm_roll", axis, 4)
     ET.SubElement(
+        p, "site", name="forearm_axis_tip", pos=vector(axis * 0.05), rgba="0 0 0 0"
+    )
+    ET.SubElement(
         p,
         "geom",
         name="forearm_geom",
@@ -155,6 +159,13 @@ def build_model(rest, base, parents, names, world, pads, scene, rule, side="L"):
     p = body(p, "hand", rest[w])
     joint(p, "wrist_flex", [0, 0, 1], 5)
     joint(p, "wrist_dev", [1, 0, 0], 6)
+    ET.SubElement(
+        p,
+        "site",
+        name="palm_axis_tip",
+        pos=vector(palm_axis(rest, parents, names, side) * 0.05),
+        rgba="0 0 0 0",
+    )
     ET.SubElement(p, "geom", name="wrist_geom", type="sphere", size=".025")
     ET.SubElement(p, "site", name="wrist", pos="0 0 0")
     for i, pt in enumerate(pads):
@@ -181,7 +192,10 @@ def tasks_for(model, rule, q0):
         position_cost=rule["wrist_position_cost"],
         orientation_cost=rule["wrist_orientation_cost"],
     )
-    posture = mink.PostureTask(model, cost=rule["posture_cost"])
+    cost = np.full(model.nv, rule["posture_cost"])
+    for name in ("wrist_flex", "wrist_dev"):
+        cost[model.joint(name).dofadr[0]] = 2.0
+    posture = mink.PostureTask(model, cost=cost)
     posture.set_target(q0)
     return pads, wrist, posture
 
@@ -206,7 +220,7 @@ def broad_limits(model, rule):
         raise RuntimeError(
             "Expected seven active collision pairs; check geometry masks"
         )
-    return [mink.ConfigurationLimit(model), collision]
+    return [mink.ConfigurationLimit(model), collision, PalmBendLimit(model)]
 
 
 def native_pose(config, base, parents, names, world, side="L"):
@@ -227,3 +241,27 @@ def native_pose(config, base, parents, names, world, side="L"):
     if np.linalg.norm(g[w, :3, 3] - expected) > 1e-6:
         raise RuntimeError("Native rig/MuJoCo FK mismatch")
     return x
+
+
+def distribute_forearm_roll(pose, rest, parents, names, side, roll):
+    """Set twist-helper WORLD fractions, accounting for inherited parent roll.
+
+    Forearm already includes the full pronation rotation. Its twist children
+    must cancel the inherited amount before applying their own position-based
+    fraction. Adding half a turn locally would incorrectly produce 1.5x roll.
+    Hand is a sibling of the helper chain, and its solved transform is unchanged.
+    """
+    forearm, hand = [names.index(side + "_" + s) for s in ("Forearm", "Hand")]
+    vector = rest[hand, :3, 3]
+    length = np.linalg.norm(vector)
+    axis = vector / length
+    relative = {forearm: np.eye(4)}
+    rotations = {forearm: rotation(axis, roll)}
+    for suffix in ("ForearmTwist01", "ForearmTwist02"):
+        j = names.index(side + "_" + suffix)
+        parent = int(parents[j])
+        relative[j] = relative[parent] @ rest[j]
+        fraction = np.clip(relative[j][:3, 3] @ axis / length, 0, 1)
+        rotations[j] = rotation(axis, fraction * roll) @ relative[j][:3, :3]
+        pose[j, :3, :3] = rotations[parent].T @ rotations[j]
+    return pose

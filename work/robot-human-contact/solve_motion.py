@@ -21,8 +21,10 @@ from worker_model import (
     set_targets,
     broad_limits,
     native_pose,
+    distribute_forearm_roll,
     ease,
 )
+from wrist_limit import native_angles, PALM_BEND_DEGREES
 from closure import (
     plan as plan_closure,
     sample as sample_closure,
@@ -35,7 +37,8 @@ RULE = dict(
     shoulder_degrees=[[-45, 160], [-25, 120], [-80, 80]],
     elbow_degrees=[5, 140],
     forearm_degrees=[-75, 75],
-    wrist_degrees=[[-45, 45], [-20, 20]],
+    wrist_degrees=[[-30, 30], [-15, 15]],
+    palm_forearm_bend_degrees=PALM_BEND_DEGREES,
     joint_velocity_degrees_s=120,
     contact_cost=500,
     wrist_position_cost=30,
@@ -305,6 +308,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
                                 cfg.update(q0)
                                 errors = []
                                 seed_errors = []
+                                wrist_strain = []
                                 collision = 0.0
                                 for f in np.unique(
                                     np.linspace(
@@ -345,6 +349,9 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
                                         ).max()
                                     )
                                     errors.append(pad_error)
+                                    wrist_strain.append(
+                                        float(np.linalg.norm(cfg.q[-2:]))
+                                    )
                                     seed_errors.append(
                                         max(
                                             0.05
@@ -374,6 +381,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
                                     + np.mean(errors) * 0.1
                                     + collision * 10
                                     + max(seed_errors)
+                                    + 0.02 * max(wrist_strain) ** 2
                                 )
                                 if winner is None or cost < winner[0]:
                                     winner = (
@@ -564,14 +572,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
             pose = native_pose(cfg, base, parents, names, W, side)
             sequence[f, chain, :3, :3] = pose[chain, :3, :3]
             sequence[f, handj, :3, :3] = fingers[f]
-            for suffix, frac in [("ForearmTwist01", 0.0), ("ForearmTwist02", 0.5)]:
-                j = ix(side + "_" + suffix)
-                axis = rest[ix(side + "_Hand"), :3, 3]
-                axis = axis / np.linalg.norm(axis)
-                sequence[f, j, :3, :3] = (
-                    rest[j, :3, :3]
-                    @ Rotation.from_rotvec(axis * cfg.q[5] * frac).as_matrix()
-                )
+            distribute_forearm_roll(sequence[f], rest, parents, names, side, cfg.q[5])
             qs.append(cfg.q.copy())
             err.append(
                 float(

@@ -1,6 +1,7 @@
 """Independent full-frame native-skin checks; never treats proxy IK as acceptance."""
 
 from visual_policy import PROFILE
+from wrist_limit import native_angles, PALM_BEND_DEGREES
 
 import argparse
 import hashlib
@@ -227,7 +228,18 @@ def verify(run, contacts, folder):
             <= report.get("shared_root_velocity_limit_m_s_per_axis", 0.12) * np.sqrt(3)
             + 0.001
         )
+    names = [s.split("/")[-1] for s in rig["names"]]
+    wrist_metrics = {}
+    for side in "LR":
+        angles = native_angles(G, names, side)
+        wrist_metrics[side] = dict(
+            max_bend_deg=float(angles.max()),
+            limit_deg=PALM_BEND_DEGREES,
+            failed_frames=np.flatnonzero(angles > PALM_BEND_DEGREES + 0.1).tolist(),
+        )
+    arm_ok = arm_ok and all(not v["failed_frames"] for v in wrist_metrics.values())
     result = dict(
+        native_wrist_metrics=wrist_metrics,
         schema="native-geometry-review/3",
         visual_policy=PROFILE,
         contact_tolerance_mm=CONTACT_TOLERANCE_M * 1000,

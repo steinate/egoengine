@@ -6,6 +6,7 @@ It is not an unmodified upstream benchmark; provenance records both sources.
 """
 
 from visual_policy import PROFILE
+from wrist_limit import specifications, PALM_BEND_DEGREES, PALM_POSTURE_COST
 
 import hashlib
 import json
@@ -483,6 +484,9 @@ def solve(
 
     projector.worker_failure = record_failure
     robot = projector.robot
+    wrist_specs = specifications(model)
+    if len(wrist_specs) != len(targets):
+        raise ValueError("Missing native wrist cone constraints")
 
     def tracking(qtraj, ws):
         residuals = []
@@ -491,6 +495,10 @@ def solve(
                 continue
             f = ws + t
             q = qtraj[t, :].T
+            for spec in wrist_specs:
+                a = robot.world_rotmat(spec["forearm"], q) @ ca.DM(spec["forearm_axis"])
+                b = robot.world_rotmat(spec["hand"], q) @ ca.DM(spec["palm_axis"])
+                residuals.append(PALM_POSTURE_COST * (a - b))
             for side, T in targets.items():
                 phase = float(closure_weight[side][f])
                 weight = 100 * (1 - phase) + task_costs["wrist_position_cost"] * phase
@@ -663,6 +671,11 @@ def solve(
                         sample=float(alpha),
                     )
                 )
+    for spec in wrist_specs:
+        a = robot.world_rotmat(spec["forearm"], q_scene) @ ca.DM(spec["forearm_axis"])
+        b = robot.world_rotmat(spec["hand"], q_scene) @ ca.DM(spec["palm_axis"])
+        body_residuals.append(ca.dot(a, b) - np.cos(np.deg2rad(PALM_BEND_DEGREES)))
+        body_labels.append(dict(kind="native_palm_forearm_cone", hand=spec["hand"]))
     body_function = (
         ca.Function(
             "body_clearance", [q_scene], [ca.vertcat(*body_residuals)], {"cse": True}
