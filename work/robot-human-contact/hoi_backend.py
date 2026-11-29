@@ -105,6 +105,12 @@ def load_projector(upstream):
     adapted = original.replace(
         anchor, "        self.worker_constraints(opti, q_traj, prep, ws)\n" + anchor
     )
+    time_anchor = "            tg = ws + t  # global frame index"
+    if adapted.count(time_anchor) != 1:
+        raise RuntimeError("Upstream time interface changed; review adapter")
+    adapted = adapted.replace(
+        time_anchor, time_anchor + "\n            dt = self.worker_dt[tg]"
+    )
     module = types.ModuleType("worker_hoi_window")
     module.__file__ = str(source)
     exec(compile(adapted, str(source), "exec"), module.__dict__)
@@ -123,7 +129,7 @@ def load_projector(upstream):
         official_window_sha256=sha(source),
         adapted_window_sha256=hashlib.sha256(adapted.encode()).hexdigest(),
         adapter_sha256=sha(__file__),
-        extension="upright root, native-hand scene constraints, reject failed window immediately",
+        extension="upright root, native-hand scene constraints, source frame dt, reject failed window immediately",
     )
 
 
@@ -179,11 +185,18 @@ def solve(
     ids = np.array([model.joint(name).qposadr[0] for name in names])
     links = list(cfg.object.pin_orient_links)
     n = len(initial)
-    dt = np.diff(times)
-    if not np.allclose(dt, np.median(dt), atol=1e-6):
+    dt = np.diff(np.asarray(times, dtype=np.float64))
+    if len(dt) == 0 or not np.isfinite(dt).all() or np.any(dt <= 0):
+        raise ValueError("Need finite, strictly increasing source timestamps")
+    if not np.allclose(dt, np.median(dt), rtol=0.001, atol=1e-8):
         raise ValueError(
-            "Official HOI solver expects uniform dt; never resample source silently"
+            "Nonuniform source timeline needs a variable-step smoothness adapter; never resample silently"
         )
+    # Float32 recorded times have microsecond-scale quantization. Keep every
+    # original timestamp and use its actual delta for velocity limits/costs.
+    # The upstream finite-difference smoothness stencil is retained only for
+    # nominally uniform recordings (<= 0.1% delta variation).
+    projector.worker_dt = np.r_[dt[0], dt]
     # Independent FK check over every reference frame, plus random configurations.
     mjdata = mujoco.MjData(model)
     errors = []
@@ -282,7 +295,11 @@ def solve(
             if t:
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
                 opti.subject_to(
-                    opti.bounded(-0.03 * prep.dt, translation_delta, 0.03 * prep.dt)
+                    opti.bounded(
+                        -0.03 * projector.worker_dt[f],
+                        translation_delta,
+                        0.03 * projector.worker_dt[f],
+                    )
                 )
             if body_collision_limit is not None:
                 for ga, gb in body_collision_limit.geom_id_pairs:
@@ -357,6 +374,8 @@ def solve(
                 dict(
                     provenance=provenance,
                     solver_configuration=asdict(cfg),
+                    source_dt_range_s=[float(dt.min()), float(dt.max())],
+                    source_timestamps_resampled=False,
                     fk_error_max=max(errors),
                     windows=projector.window_status,
                     object_reference="world contact coordinates; source object poses unchanged",

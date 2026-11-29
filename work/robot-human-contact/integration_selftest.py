@@ -57,6 +57,7 @@ def main():
         absent_weights_rejected=True,
         task_success=False,
         synthetic_frames=a.frames,
+        timestamp_fixture="float32 30 fps with 30-second origin",
         tests=[],
     )
     for source in sorted(a.coarse_motion.iterdir()):
@@ -88,7 +89,7 @@ def main():
             model,
             xml,
             q,
-            np.arange(n) / 30,
+            (30.0 + np.arange(n) / 30).astype(np.float32),
             targets,
             SimpleNamespace(samples={}, fields=[], field_paths=[], supports=[]),
             dest,

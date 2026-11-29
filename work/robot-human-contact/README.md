@@ -239,11 +239,23 @@ complete clips pass. More GPUs cannot fix a systematically invalid mapping.
 ## Optional GrabNet + official HOI integration
 
 Status: MANO loaded on GPU; six real Worker rig models passed independent FK
-checks and synthetic stationary-trajectory tests through the official IPOPT
+checks and 72-frame synthetic stationary-trajectory tests (12 windows total)
+through the official IPOPT
 solver. These are interface tests, **not six successful tasks**. The two trained
 GrabNet checkpoints are not present. The eight-job pretrained run and its
 complete videos have not passed. A separately labelled solver-only ablation
 uses old geometric grasps and must not be presented as GrabNet output.
+
+The solver-only `solver-ablation03` produced no complete accepted clips: cup
+and parcel trajectories hit the wall-time cap; four others were rejected by an
+overly strict timestamp-uniformity check. Recorded float32 timestamps differ by
+up to about 1.43 microseconds from the median interval. The adapter now retains
+those timestamps and uses their actual deltas, allowing up to 0.1% quantization
+variation for the upstream nominally uniform smoothness stencil. Truly irregular
+timelines are still rejected explicitly. This fixes input compatibility, not
+grasp quality. Limited-memory IPOPT regressed the real-scene timing and was not
+kept; exact Hessians remain in use. Failed windows reject the clip immediately
+and preserve diagnostics rather than silently returning its seed.
 
 Obtain authorized `coarsenet.pt` and `refinenet.pt` from the
 [official GRAB download page](https://grab.is.tue.mpg.de/download.php).
