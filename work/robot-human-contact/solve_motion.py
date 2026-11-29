@@ -24,7 +24,7 @@ from worker_model import (
     distribute_forearm_roll,
     ease,
 )
-from wrist_limit import native_angles, PALM_BEND_DEGREES
+from wrist_limit import native_angles, PALM_BEND_DEGREES, PalmBendLimit
 from closure import (
     plan as plan_closure,
     sample as sample_closure,
@@ -526,9 +526,44 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
             mujoco.mj_forward(model, cfg.data)
             set_targets(pt, wt, goals[f], pads_for[f])
             for _ in range(iterations):
-                v = mink.solve_ik(
-                    cfg, [*pt, wt, post], 0.02, "daqp", limits=limits[:-1], damping=1e-4
-                )
+                try:
+                    v = mink.solve_ik(
+                        cfg,
+                        [*pt, wt, post],
+                        0.02,
+                        "daqp",
+                        limits=limits[:-1],
+                        damping=1e-4,
+                    )
+                except mink.NoSolutionFound:
+                    # An infeasible collision-recovery linearization must not
+                    # discard an entire episode before joint trajectory solving.
+                    # This is a seed only: keep anatomical bounds and coupled
+                    # palm limits, defer collision recovery to the whole-motion
+                    # optimizer. No accepted output bypasses its full-skin gate.
+                    v = mink.solve_ik(
+                        cfg,
+                        [*pt, wt, post],
+                        0.02,
+                        "daqp",
+                        limits=[mink.ConfigurationLimit(model), PalmBendLimit(model)],
+                        damping=1e-3,
+                    )
+                    if not any(
+                        r.get("side") == side
+                        and r.get("frame") == f
+                        and r.get("stage") == "warm_start"
+                        for r in initialization_recovery
+                    ):
+                        initialization_recovery.append(
+                            dict(
+                                side=side,
+                                frame=f,
+                                stage="warm_start",
+                                reason="infeasible proxy recovery; bounded seed deferred to full-motion collision solve",
+                                accepted_motion=False,
+                            )
+                        )
                 cfg.integrate_inplace(v, 0.02)
 
         cfg.update(q0)

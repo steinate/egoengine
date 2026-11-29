@@ -584,3 +584,17 @@ frames change. The shoulder rest is [-15, 10, 0] degrees in the calibrated
 semantic joint axes. The same rule applies to every job; this is not a separate
 stance or grasp override. The hold-invariance and table-clearance regression
 checks run before launch. Batch32 remains preserved as a superseded experiment.
+
+The coarse warm start may encounter an infeasible linearized proxy-recovery
+constraint. It now records that frame and obtains a bounded anatomical seed
+without that proxy recovery inequality. This is not an accepted trajectory:
+whole-motion contact/collision solving and independent verification remain
+mandatory. For the six batch33 jobs that previously produced seeds, replay with
+the recovery implementation is checked array-for-array before any reuse. Failed
+initializations are retried automatically under that same shared rule.
+
+`review_frames.py` decodes an entire triplet once, sampling every 15 frames and
+every frame within ±3 of contact/release boundaries. It writes separate ego and
+front contact sheets plus an explicit coverage record. Sampling must never be
+reported as all-frame visual approval; suspicious intervals require denser
+inspection and the complete motion still receives the full-frame geometry gate.
