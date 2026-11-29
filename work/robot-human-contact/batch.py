@@ -17,6 +17,11 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--select", nargs="*")
     p.add_argument(
+        "--reuse-preparation",
+        type=Path,
+        help="Reuse matching completed contact/prior/fit/coarse stages; refine into a fresh directory",
+    )
+    p.add_argument(
         "--catalog", type=Path, help="Source-only catalog for arbitrary episodes"
     )
     p.add_argument(
@@ -122,71 +127,138 @@ def main():
             a.shard_index :: a.shard_count
         ]
         (out / "catalog.json").write_text(json.dumps(catalog, indent=2))
-        stage(
-            "contacts",
-            a.data_python,
-            "extract_contacts.py",
-            "--catalog",
-            out / "catalog.json",
-            "--output",
-            out / "contacts",
-        )
-        stage(
-            "supports",
-            a.data_python,
-            "support_cache.py",
-            "--contacts",
-            out / "contacts",
-            "--output",
-            out / "supports",
-        )
-        prior_args = []
-        if use_prior:
-            stage(
-                "grabnet",
-                a.data_python,
+        if a.reuse_preparation:
+            prepared = a.reuse_preparation.resolve()
+            previous = json.loads((prepared / "batch.json").read_text())
+            if previous["pipeline"] != manifest["pipeline"]:
+                raise ValueError(
+                    "Prepared pipeline differs; refusing mixed prior provenance"
+                )
+            if json.loads((prepared / "catalog.json").read_text()) != catalog:
+                raise ValueError(
+                    "Prepared catalog differs; reuse requires the identical cohort"
+                )
+            required = {"contacts", "supports", "grasps", "motion"}
+            if use_prior:
+                required.add("grabnet")
+            done = {r["stage"] for r in previous["stages"] if r["exit_code"] == 0}
+            if not required <= done:
+                raise ValueError(
+                    "Preparation is incomplete; refusing live intermediate outputs"
+                )
+            dependencies = [
+                "extract_contacts.py",
+                "support_cache.py",
+                "surface_cache.py",
+                "geometry.py",
+                "fit_grasp.py",
+                "finger_collision.py",
+                "contactopt_kernel.py",
                 "grabnet_prior.py",
-                "--upstream",
-                a.upstream.resolve(),
-                "--models",
-                a.grabnet_models.resolve(),
-                "--mano",
-                a.mano_model.resolve(),
+                "prior_to_worker.py",
+                "solve_motion.py",
+                "worker_model.py",
+                "closure.py",
+                "collision_limit.py",
+                "upstream.py",
+                "upstream-lock.json",
+                "policy.json",
+            ]
+            for name in dependencies:
+                if previous["code_sha256"].get(name) != manifest["code_sha256"].get(
+                    name
+                ):
+                    raise ValueError("Prepared stage dependency changed: " + name)
+            reused = {}
+            for name in ["contacts", "supports", "grasps", "motion"] + (
+                ["priors"] if use_prior else []
+            ):
+                source = prepared / name
+                files = {
+                    str(f.relative_to(source)): hashlib.sha256(
+                        f.read_bytes()
+                    ).hexdigest()
+                    for f in source.rglob("*")
+                    if f.is_file()
+                }
+                if not files:
+                    raise ValueError("Empty prepared stage: " + name)
+                (out / name).symlink_to(source, target_is_directory=True)
+                reused[name] = files
+            manifest["reused_preparation"] = dict(
+                source=str(prepared),
+                files=reused,
+                source_batch_sha256=hashlib.sha256(
+                    (prepared / "batch.json").read_bytes()
+                ).hexdigest(),
+            )
+            save()
+        else:
+            stage(
+                "contacts",
+                a.data_python,
+                "extract_contacts.py",
+                "--catalog",
+                out / "catalog.json",
+                "--output",
+                out / "contacts",
+            )
+            stage(
+                "supports",
+                a.data_python,
+                "support_cache.py",
                 "--contacts",
                 out / "contacts",
                 "--output",
-                out / "priors",
+                out / "supports",
             )
-            prior_args = ["--grabnet-priors", out / "priors"]
-        stage(
-            "grasps",
-            a.data_python,
-            "fit_grasp.py",
-            "--run",
-            a.run.resolve(),
-            "--contacts",
-            out / "contacts",
-            "--support-cache",
-            out / "supports",
-            "--output",
-            out / "grasps",
-            *prior_args,
-        )
-        stage(
-            "motion",
-            a.ik_python,
-            "solve_motion.py",
-            "--run",
-            a.run.resolve(),
-            "--contacts",
-            out / "contacts",
-            "--grasps",
-            out / "grasps",
-            "--support-cache",
-            out / "supports",
-            "--output",
-            out / "motion",
-        )
+            prior_args = []
+            if use_prior:
+                stage(
+                    "grabnet",
+                    a.data_python,
+                    "grabnet_prior.py",
+                    "--upstream",
+                    a.upstream.resolve(),
+                    "--models",
+                    a.grabnet_models.resolve(),
+                    "--mano",
+                    a.mano_model.resolve(),
+                    "--contacts",
+                    out / "contacts",
+                    "--output",
+                    out / "priors",
+                )
+                prior_args = ["--grabnet-priors", out / "priors"]
+            stage(
+                "grasps",
+                a.data_python,
+                "fit_grasp.py",
+                "--run",
+                a.run.resolve(),
+                "--contacts",
+                out / "contacts",
+                "--support-cache",
+                out / "supports",
+                "--output",
+                out / "grasps",
+                *prior_args,
+            )
+            stage(
+                "motion",
+                a.ik_python,
+                "solve_motion.py",
+                "--run",
+                a.run.resolve(),
+                "--contacts",
+                out / "contacts",
+                "--grasps",
+                out / "grasps",
+                "--support-cache",
+                out / "supports",
+                "--output",
+                out / "motion",
+            )
         final_motion = out / "motion"
         if not a.coarse_only:
             final_motion = out / "refined-motion"

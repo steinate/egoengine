@@ -111,6 +111,21 @@ def load_projector(upstream):
     adapted = adapted.replace(
         time_anchor, time_anchor + "\n            dt = self.worker_dt[tg]"
     )
+    # Eliminate the already-fixed upright quaternion instead of making IPOPT
+    # differentiate four redundant variables per frame and enforce equalities.
+    # The objective, joints, translations and resulting full q are unchanged.
+    replacements = {
+        "        q_traj = opti.variable(W, nq)": "        q_free = opti.variable(W, nq - 4)\n"
+        "        q_traj = ca.horzcat(q_free[:, :3], ca.DM(np.tile([0., 0., 0., 1.], (W, 1))), q_free[:, 3:])",
+        '        self._analysis.add_variable("q_traj", (W, nq))': '        self._analysis.add_variable("q_free", (W, nq - 4))',
+        '                opti.subject_to(q_traj[t, :] == ca.DM(accumulated["q"][tg, :]).T)': '                opti.subject_to(q_free[t, :] == ca.DM(np.r_[accumulated["q"][tg, :3], accumulated["q"][tg, 7:]]).T)',
+        '        opti.set_initial(q_traj, accumulated["q"][ws:we])': '        opti.set_initial(q_free, np.concatenate([accumulated["q"][ws:we, :3], accumulated["q"][ws:we, 7:]], axis=1))',
+        "        except RuntimeError as e:": "        except RuntimeError as e:\n            self.worker_failure(opti, ws, we)",
+    }
+    for before, after in replacements.items():
+        if adapted.count(before) != 1:
+            raise RuntimeError("Upstream fixed-variable interface changed: " + before)
+        adapted = adapted.replace(before, after)
     module = types.ModuleType("worker_hoi_window")
     module.__file__ = str(source)
     exec(compile(adapted, str(source), "exec"), module.__dict__)
@@ -129,7 +144,68 @@ def load_projector(upstream):
         official_window_sha256=sha(source),
         adapted_window_sha256=hashlib.sha256(adapted.encode()).hexdigest(),
         adapter_sha256=sha(__file__),
-        extension="upright root, native-hand scene constraints, source frame dt, reject failed window immediately",
+        extension="eliminated upright quaternion, native-hand scene constraints, source frame dt, reject failed window immediately",
+    )
+
+
+def add_contact_frames(urdf, targets, pads, active):
+    """Expose native fitted pad points as official solver contact links.
+
+    One fixed pair per distinct grasp, activated only in its source hold phase.
+    Wrist targets are not contact points: forcing them onto the object removes
+    useful rotation about the pinch axis and can break an otherwise valid grip.
+    """
+    tree = ET.parse(urdf)
+    root = tree.getroot()
+    links, positions, orientations, flags, definitions = [], [], [], [], []
+    for side, T in targets.items():
+        P = np.asarray(pads[side], dtype=float)
+        mask = np.asarray(active[side], dtype=bool)
+        if P.shape != (len(T), 2, 3) or mask.shape != (len(T),):
+            raise ValueError("Invalid native pad trajectory or contact phase")
+        if not np.isfinite(P).all() or not np.isfinite(T).all():
+            raise ValueError("Nonfinite native contact reference")
+        unique, assignment = np.unique(
+            P.reshape(len(T), 6), axis=0, return_inverse=True
+        )
+        for group, pair in enumerate(unique.reshape(-1, 2, 3)):
+            phase = mask & (assignment == group)
+            if not phase.any():
+                continue
+            for finger, pad in enumerate(pair):
+                name = f"{side}_contact_{group}_{finger}"
+                ET.SubElement(root, "link", name=name)
+                joint = ET.SubElement(root, "joint", name=name + "_fixed", type="fixed")
+                ET.SubElement(joint, "parent", link=side + "_hand")
+                ET.SubElement(joint, "child", link=name)
+                ET.SubElement(joint, "origin", xyz=" ".join(map(str, pad)), rpy="0 0 0")
+                links.append(name)
+                positions.append(
+                    np.einsum("nij,j->ni", T[:, :3, :3], pad) + T[:, :3, 3]
+                )
+                orientations.append(
+                    Rotation.from_matrix(T[:, :3, :3]).as_quat()[:, [3, 0, 1, 2]]
+                )
+                flags.append(phase)
+                definitions.append(
+                    dict(
+                        link=name,
+                        parent=side + "_hand",
+                        local_pad_m=pad.tolist(),
+                        active_frames=int(phase.sum()),
+                    )
+                )
+    if not links:
+        raise ValueError(
+            "No active source contacts; refusing wrist-as-contact fallback"
+        )
+    tree.write(urdf, encoding="unicode")
+    return (
+        links,
+        np.stack(positions, 1),
+        np.stack(orientations, 1),
+        np.stack(flags, 1),
+        definitions,
     )
 
 
@@ -143,6 +219,8 @@ def solve(
     surface_limit,
     output,
     body_collision_limit=None,
+    contact_pads=None,
+    contact_active=None,
 ):
     sys.path.insert(0, str(upstream))
     import casadi as ca
@@ -153,6 +231,14 @@ def solve(
     out = Path(output)
     urdf = out / "worker.urdf"
     export_urdf(xml, urdf)
+    n = len(initial)
+    if contact_pads is None or contact_active is None:
+        raise ValueError(
+            "Explicit native contact pads and source contact phases are required"
+        )
+    links, pos, rot, contact_flags, contact_definitions = add_contact_frames(
+        urdf, targets, contact_pads, contact_active
+    )
     Projector, provenance = load_projector(upstream)
     cfg = ProjectionConfig(urdf_path=str(urdf), base_body_name="avatar")
     cfg = replace(
@@ -172,10 +258,30 @@ def solve(
             cfg.window, max_wall_time=120.0, keep_last_iterate_on_failure=False
         ),
         object=replace(
-            cfg.object, pin_orient_links=tuple(s + "_hand" for s in targets)
+            cfg.object,
+            pin_orient_links=tuple(links),
+            # Two pads share one wrist orientation; preserve its total weight.
+            pin_orient_w=cfg.object.pin_orient_w / 2,
         ),
     )
     projector = Projector(cfg, min_object_height=-10)
+    failures = []
+
+    def record_failure(opti, start, end):
+        stats = opti.stats()
+        info = dict(
+            start=start,
+            end=end,
+            status=stats.get("return_status"),
+            iterations=stats.get("iter_count"),
+        )
+        for key in ("inf_pr", "inf_du"):
+            values = stats.get("iterations", {}).get(key, [])
+            if len(values):
+                info[key] = float(values[-1])
+        failures.append(info)
+
+    projector.worker_failure = record_failure
     robot = projector.robot
     names = [
         model.joint(j).name
@@ -183,8 +289,6 @@ def solve(
         if not model.joint(j).name.startswith("root_")
     ]
     ids = np.array([model.joint(name).qposadr[0] for name in names])
-    links = list(cfg.object.pin_orient_links)
-    n = len(initial)
     dt = np.diff(np.asarray(times, dtype=np.float64))
     if len(dt) == 0 or not np.isfinite(dt).all() or np.any(dt <= 0):
         raise ValueError("Need finite, strictly increasing source timestamps")
@@ -215,13 +319,20 @@ def solve(
         robot.compute_kinematics(q)
         mjdata.qpos[:] = pose
         mujoco.mj_forward(model, mjdata)
-        for link in links:
+        for link in (s + "_hand" for s in targets):
             mjb = model.body(link).id
             frame = robot.data.oMf[robot.model.getFrameId(link)]
             errors.append(np.linalg.norm(frame.translation - mjdata.xpos[mjb]))
             errors.append(
                 np.linalg.norm(frame.rotation - mjdata.xmat[mjb].reshape(3, 3))
             )
+        for definition in contact_definitions:
+            mjb = model.body(definition["parent"]).id
+            expected = mjdata.xpos[mjb] + mjdata.xmat[mjb].reshape(3, 3) @ np.asarray(
+                definition["local_pad_m"]
+            )
+            frame = robot.data.oMf[robot.model.getFrameId(definition["link"])]
+            errors.append(np.linalg.norm(frame.translation - expected))
     if max(errors) > 1e-7:
         raise RuntimeError("Worker URDF/native FK disagreement: " + str(max(errors)))
 
@@ -281,16 +392,75 @@ def solve(
         )
         return ca.sqrt(ca.sumsqr(point - a - t * segment) + 1e-12) - r
 
+    # Reuse one differentiable scene function across all source frames. Building
+    # thousands of equivalent scalar graphs inside every window dominated graph
+    # construction and repeated Hessian evaluation; this changes no residuals.
+    q_scene = ca.MX.sym("q_scene", robot.model.nq)
+    body_residuals = []
+    if body_collision_limit is not None:
+        for ga, gb in body_collision_limit.geom_id_pairs:
+            A, B = proxy(ga, q_scene), proxy(gb, q_scene)
+            if A[0] == "box":
+                A, B = B, A
+            if A[0] != "capsule":
+                raise ValueError("Need at least one capsule/sphere per proxy pair")
+            for alpha in np.linspace(0, 1, 9):
+                point = (1 - alpha) * A[1] + alpha * A[2]
+                body_residuals.append(point_distance(point, B) - A[3] - 0.003)
+    body_function = (
+        ca.Function(
+            "body_clearance", [q_scene], [ca.vertcat(*body_residuals)], {"cse": True}
+        )
+        if body_residuals
+        else None
+    )
+    sample_ids = {
+        body: np.linspace(
+            0,
+            surface_limit.samples[body].shape[1] - 1,
+            min(24, surface_limit.samples[body].shape[1]),
+        ).astype(int)
+        for body in hand_names
+    }
+    point_args = [
+        ca.MX.sym("pts_" + body, 3, len(sample_ids[body])) for body in hand_names
+    ]
+    pose_args = [ca.MX.sym("pose_" + str(i), 3, 4) for i in range(len(fields))]
+    hand_residuals = []
+    for body, pts in zip(hand_names, point_args):
+        p = robot.world_pos(body, q_scene)
+        R = robot.world_rotmat(body, q_scene)
+        for i in range(pts.shape[1]):
+            xyz = p + R @ pts[:, i]
+            for (_, lo, hi, sdf), T in zip(fields, pose_args):
+                local = T[:, :3].T @ (xyz - T[:, 3])
+                clipped = ca.fmin(ca.fmax(local, ca.DM(lo)), ca.DM(hi))
+                dist = sdf(clipped) + ca.sqrt(ca.sumsqr(local - clipped) + 1e-12)
+                hand_residuals.append(dist + 0.001)
+            for bounds in surface_limit.supports:
+                lo, hi = bounds
+                b = ca.fabs(xyz - ca.DM((lo + hi) / 2)) - ca.DM((hi - lo) / 2)
+                dist = ca.sqrt(ca.sumsqr(ca.fmax(b, 0)) + 1e-12) + ca.fmin(
+                    ca.mmax(b), 0
+                )
+                hand_residuals.append(dist + 0.001)
+    hand_function = (
+        ca.Function(
+            "hand_clearance",
+            [q_scene, *point_args, *pose_args],
+            [ca.vertcat(*hand_residuals)],
+            {"cse": True},
+        )
+        if hand_residuals
+        else None
+    )
+
     def constraints(opti, qtraj, prep, ws):
         for t in range(qtraj.shape[0]):
-            # Upstream already hard-pins the entire boundary configuration.
-            # Repeating its quaternion equalities creates a rank-deficient
-            # constraint Jacobian. These frames satisfied the previous window.
             if ws > 0 and t < cfg.window.pin_frames:
                 continue
             f = ws + t
             q = qtraj[t, :].T
-            opti.subject_to(q[3:7] == ca.DM([0, 0, 0, 1]))
             opti.subject_to(opti.bounded(-0.12, q[:3], 0.12))
             if t:
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
@@ -301,50 +471,17 @@ def solve(
                         0.03 * projector.worker_dt[f],
                     )
                 )
-            if body_collision_limit is not None:
-                for ga, gb in body_collision_limit.geom_id_pairs:
-                    A, B = proxy(ga, q), proxy(gb, q)
-                    if A[0] == "box":
-                        A, B = B, A
-                    if A[0] != "capsule":
-                        raise ValueError(
-                            "Need at least one capsule/sphere per proxy pair"
-                        )
-                    for alpha in np.linspace(0, 1, 9):
-                        point = (1 - alpha) * A[1] + alpha * A[2]
-                        opti.subject_to(point_distance(point, B) >= A[3] + 0.003)
-            for body in hand_names:
-                pts = surface_limit.samples[body][f]
-                # Deterministic samples shared across all tasks. Full skin QA follows.
-                pts = pts[np.linspace(0, len(pts) - 1, min(24, len(pts))).astype(int)]
-                p = robot.world_pos(body, q)
-                R = robot.world_rotmat(body, q)
-                for point in pts:
-                    xyz = p + R @ ca.DM(point)
-                    for T, lo, hi, sdf in fields:
-                        local = ca.DM(T[f, :3, :3].T) @ (xyz - ca.DM(T[f, :3, 3]))
-                        clipped = ca.fmin(ca.fmax(local, ca.DM(lo)), ca.DM(hi))
-                        dist = sdf(clipped) + ca.sqrt(
-                            ca.sumsqr(local - clipped) + 1e-12
-                        )
-                        opti.subject_to(dist >= -0.001)
-                    for bounds in surface_limit.supports:
-                        lo, hi = bounds
-                        b = ca.fabs(xyz - ca.DM((lo + hi) / 2)) - ca.DM((hi - lo) / 2)
-                        dist = ca.sqrt(ca.sumsqr(ca.fmax(b, 0)) + 1e-12) + ca.fmin(
-                            ca.mmax(b), 0
-                        )
-                        opti.subject_to(dist >= -0.001)
+            if body_function is not None:
+                opti.subject_to(body_function(q) >= 0)
+            if hand_function is not None:
+                args = [
+                    surface_limit.samples[body][f, sample_ids[body]].T
+                    for body in hand_names
+                ]
+                args.extend(T[f, :3, :] for T, *_ in fields)
+                opti.subject_to(hand_function(q, *args) >= 0)
 
     projector.worker_constraints = constraints
-    pos = np.stack([targets[s][:, :3, 3] for s in targets], 1)
-    rot = np.stack(
-        [
-            Rotation.from_matrix(targets[s][:, :3, :3]).as_quat()[:, [3, 0, 1, 2]]
-            for s in targets
-        ],
-        1,
-    )
     motion = dict(
         fps=float(1 / np.median(dt)),
         root_pos=initial[:, :3],
@@ -358,10 +495,10 @@ def solve(
         world_body_orient=rot,
         local_body_pos=pos,
         local_body_orient=rot,
-        object_contact_sequence=np.ones(n),
+        object_contact_sequence=contact_flags.any(1),
         object_ground_contact_sequence=np.zeros(n),
         contact_link_names=links,
-        per_link_contact_flags=np.ones((n, len(links)), bool),
+        per_link_contact_flags=contact_flags,
         fixed_contact_points_per_frame_in_object_frame=pos,
     )
     try:
@@ -378,7 +515,10 @@ def solve(
                     source_timestamps_resampled=False,
                     fk_error_max=max(errors),
                     windows=projector.window_status,
+                    failed_window_diagnostics=failures,
                     object_reference="world contact coordinates; source object poses unchanged",
+                    contact_frames=contact_definitions,
+                    contact_semantics="native fitted thumb/index pads, source hold phases only",
                     full_skin_verification_required=True,
                     body_proxy_constraints=body_collision_limit is not None,
                 ),

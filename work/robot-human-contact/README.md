@@ -68,7 +68,9 @@ this ambiguity explicit instead of importing a previous successful episode.
   Full task quality remains under validation.
 - [HOI-Retarget](https://github.com/leggedrobotics/hoi-retarget): the new optional
   `hoi_backend.py` executes its actual Pinocchio/CasADi/IPOPT window solver,
-  extending it with upright-root and Worker scene constraints. This is an
+  extending it with upright-root and Worker scene constraints. Native fitted
+  thumb/index pads are exported as fixed contact frames with the source hold
+  masks; wrist positions are not passed off as surface contacts. This is an
   adapted upstream solver, not an unmodified benchmark. The older
   `trajectory_qp.py` backend remains a separate Mink implementation.
 - [Contact-rich kinematic retargeting](https://github.com/lakshmipathyarjun6/kinematic-motion-retargeting):
@@ -109,6 +111,13 @@ other episodes instead of the existing review catalog. Window refinement is on
 by default; `--coarse-only` is for diagnostics. `results.json` includes every
 selected job, including missing caches, unsupported contacts, and failed solves.
 The runner does not render or publish unverified outputs.
+
+When only refinement changes, `--reuse-preparation PREVIOUS_BATCH` reuses the
+same completed contact extraction, learned priors, static fits and coarse seeds
+through read-only consumption in a new output directory. It requires the exact
+same cohort and matching preparation-code hashes, records every reused file's
+hash, and retains static failures in the denominator. It does not reuse a
+previous refined human solution. Different preparation code is rejected.
 
 `episode_catalog.py --task LABEL --sources REPLAY_DIR ... --output NEW_DIR`
 builds fresh rigid surface caches and official camera calibration directly from
@@ -245,7 +254,15 @@ through the official IPOPT
 solver. These are interface tests, **not six successful tasks**. The two trained
 GrabNet checkpoints were obtained from the author's public demo archive and
 loaded strictly; a real scene generated 64 candidates. The eight-job pretrained
-run is `grabnet-batch01`; its complete videos have not passed. A separately labelled solver-only ablation
+run is `grabnet-batch01`; its complete videos have not passed. Batch 02 adds the
+official demo's randomized object orientation sampling (and inverse transforms
+of predictions), improving static fits from 3/12 to 8/12 on this development
+cohort. This is not a complete-motion success rate. Batch 03 adds native finger
+core repulsion, and batch 04 corrects contact-link semantics. Batch 05 reuses
+batch 03 preparation and factors repeated scene constraints into shared CasADi
+functions; no geometry gates are relaxed. All eight jobs remain in each report.
+At this record's update, full-motion validation is still running and no new
+complete video has been accepted. A separately labelled solver-only ablation
 uses old geometric grasps and must not be presented as GrabNet output.
 
 The solver-only `solver-ablation03` produced no complete accepted clips: cup
@@ -310,6 +327,13 @@ PY="$INTEGRATION/env/bin/python"
 
 `integration_selftest.py` checks real MANO GPU output, nearest-neighbor gradients,
 missing-weight rejection, native/URDF FK and the official solver interface.
+It also exercises changing native pad frames, contact-phase masks, a moving
+synthetic SDF and support constraints over stitched windows. These synthetic
+tests must not be counted as successful robot-task reconstructions.
+`finger_collision.py` derives interior capsule sizes from the native rest skin
+and adds differentiable repulsion during static fitting. Its sampled capsule
+penalty supplements, and does not replace, the full finger-triangle intersection
+gate. Merely enabling it does not imply every candidate passes.
 `projection_selftest.py` checks both native hands' recoverable bone directions
 and rigid-coordinate equivariance; it is not a natural-grasp test.
 

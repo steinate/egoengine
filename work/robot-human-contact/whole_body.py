@@ -278,6 +278,8 @@ def run(
                 surface_limit,
                 out,
                 body_collision_limit=limits[1],
+                contact_pads=pads,
+                contact_active=active,
             )
         else:
             from trajectory_qp import solve

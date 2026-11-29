@@ -84,6 +84,25 @@ def main():
         targets = {s: np.array(v) for s, v in targets.items()}
         dest = a.output / source.name
         dest.mkdir()
+        # Exercise the factored moving-field and support constraints, not just
+        # an unconstrained joint fit. This sphere is deliberately far from the
+        # stationary hand; real task collision quality is checked separately.
+        lo, hi = np.full(3, -0.1), np.full(3, 0.1)
+        zz, yy, xx = np.meshgrid(*[np.linspace(-0.1, 0.1, 9)] * 3, indexing="ij")
+        field_pose = np.tile(np.eye(4), (n, 1, 1))
+        field_pose[:, :3, 3] = [4.0, 4.0, 4.0]
+        field_pose[:, 0, 3] += np.arange(n) * 0.001
+        field_path = dest / "synthetic-field.npz"
+        np.savez(
+            field_path,
+            lo=lo,
+            hi=hi,
+            dist=np.sqrt(xx**2 + yy**2 + zz**2) - 0.05,
+            T=field_pose,
+        )
+        pads = {s: np.tile([[0.02, 0, 0], [-0.02, 0, 0]], (n, 1, 1)) for s in targets}
+        for points in pads.values():
+            points[n // 2 :, :, 1] += 0.01
         solved, windows = solve(
             a.upstream / "hoi-retarget",
             model,
@@ -91,8 +110,16 @@ def main():
             q,
             (30.0 + np.arange(n) / 30).astype(np.float32),
             targets,
-            SimpleNamespace(samples={}, fields=[], field_paths=[], supports=[]),
+            SimpleNamespace(
+                samples={s + "_hand": points for s, points in pads.items()},
+                field_paths=[field_path],
+                supports=[np.array([[3.0, 3.0, 3.0], [3.2, 3.2, 3.2]])],
+            ),
             dest,
+            contact_pads=pads,
+            contact_active={
+                s: (np.arange(n) >= 10) & (np.arange(n) < n - 10) for s in targets
+            },
         )
         error = float(np.max(abs(solved - q)))
         assert error < 0.005, (source.name, error)

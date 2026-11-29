@@ -17,6 +17,7 @@ import torch
 import torch.nn.functional as F
 from geometry import Skin, field_data, fk, hits
 from contactopt_kernel import calculate_contact_capsule
+from finger_collision import FingerCollision
 
 
 def solve(rig, skin, side, event, steps=800, context=None, prior=None):
@@ -123,7 +124,7 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
                 g[int(jid)] = H @ tt(relg[jid])
         mats = torch.stack([g[int(j)] for j in skin.bones], 1)
         v = tt(skin.coef) @ mats[:, :, :3, :].transpose(2, 3).reshape(N, -1, 3)
-        return v, H, gr
+        return v, H, gr, g
 
     field = np.load(event["field"])
     _, sdf = field_data(event["field"])
@@ -189,15 +190,17 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
     tipids = np.concatenate(skin.tip[:2])
     tip_parts = [slice(0, len(skin.tip[0])), slice(len(skin.tip[0]), len(tipids))]
     opt = torch.optim.Adam([q], lr=0.01)
+    self_collision = FingerCollision(rig, skin, side, device)
     for step in range(steps):
         opt.zero_grad()
-        v, H, gr = forward()
+        v, H, gr, g = forward()
         d = distance(v) * 1000
         penetration = torch.relu(0.3 - d)
         loss = (
             penetration.topk(32, dim=1).values.square().mean(1) * 5
             + penetration.amax(1).square() * 5
         )
+        loss += 5 * self_collision.penalty(v, g)
         world = (
             torch.einsum("fij,nvj->nfvi", target_transforms[:, :3, :3], v)
             + target_transforms[None, :, :3, 3][:, :, None]
@@ -277,7 +280,7 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
         if step in [int(steps * 0.65), int(steps * 0.85)]:
             for g in opt.param_groups:
                 g["lr"] *= 0.3
-    v, H, gr = forward()
+    v, H, gr, _ = forward()
     v = v.detach().cpu().numpy() * 1000
     H = H.detach().cpu().numpy()
     gr = gr.detach().cpu().numpy()
@@ -361,6 +364,8 @@ def solve(rig, skin, side, event, steps=800, context=None, prior=None):
             official_contactopt_kernel_calls=(steps + 3) // 4,
             four_finger_dofs=3,
             thumb_dofs=9,
+            native_finger_core_repulsion=True,
+            finger_core_radii_m=self_collision.radii.detach().cpu().tolist(),
             donor_grasp_used=False,
             grasp_prior=(
                 "official_GrabNet" if projected is not None else "geometric_multistart"
