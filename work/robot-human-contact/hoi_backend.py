@@ -6,6 +6,7 @@ It is not an unmodified upstream benchmark; provenance records both sources.
 """
 
 from visual_policy import PROFILE
+from motion_policy import ROOT_RANGE_M, ROOT_SPEED_M_S, WINDOW_FRAMES, WINDOW_SECONDS
 from wrist_limit import specifications, PALM_BEND_DEGREES, PALM_POSTURE_COST
 
 import hashlib
@@ -384,13 +385,13 @@ def solve(
             # velocity log map has a singular derivative at exactly identity;
             # enforce translation speed directly without invoking that map.
             base_velocity_limits=False,
-            base_lin_vel_max=0.03,
+            base_lin_vel_max=ROOT_SPEED_M_S,
             base_ang_vel_max=0.01,
         ),
         window=replace(
             cfg.window,
-            window_size=20,
-            max_wall_time=20.0,
+            window_size=WINDOW_FRAMES,
+            max_wall_time=WINDOW_SECONDS,
             keep_last_iterate_on_failure=False,
         ),
         object=replace(
@@ -544,7 +545,7 @@ def solve(
 
         lower, upper = robot.q_lower.copy(), robot.q_upper.copy()
         velocity = np.zeros(robot.nq)
-        lower[:3], upper[:3], velocity[:3] = -0.12, 0.12, 0.03
+        lower[:3], upper[:3], velocity[:3] = -ROOT_RANGE_M, ROOT_RANGE_M, ROOT_SPEED_M_S
         lower[3:7] = upper[3:7] = [0.0, 0.0, 0.0, 1.0]
         for iq, iv in zip(robot.joint_q_indices, robot.joint_v_indices):
             velocity[iq] = robot.v_abs[iv]
@@ -768,7 +769,7 @@ def solve(
         lower = robot.q_lower.copy()
         upper = robot.q_upper.copy()
         velocity = np.zeros(robot.nq)
-        lower[:3], upper[:3], velocity[:3] = -0.12, 0.12, 0.03
+        lower[:3], upper[:3], velocity[:3] = -ROOT_RANGE_M, ROOT_RANGE_M, ROOT_SPEED_M_S
         lower[3:7] = upper[3:7] = [0.0, 0.0, 0.0, 1.0]
         for iq, iv in zip(robot.joint_q_indices, robot.joint_v_indices):
             velocity[iq] = robot.v_abs[iv]
@@ -824,7 +825,7 @@ def solve(
                 continue
             f = ws + t
             q = qtraj[t, :].T
-            add(opti.bounded(-0.12, q[:3], 0.12), f, "root_bounds")
+            add(opti.bounded(-ROOT_RANGE_M, q[:3], ROOT_RANGE_M), f, "root_bounds")
             # Tracking weights alone let the optimizer trade away a real grasp
             # for smoother joints. Keep demonstrated active contacts within a
             # shared profile box, in millimetre-scaled residuals.
@@ -845,9 +846,9 @@ def solve(
                 translation_delta = q[:3] - qtraj[t - 1, :3].T
                 add(
                     opti.bounded(
-                        -0.03 * projector.worker_dt[f],
+                        -ROOT_SPEED_M_S * projector.worker_dt[f],
                         translation_delta,
-                        0.03 * projector.worker_dt[f],
+                        ROOT_SPEED_M_S * projector.worker_dt[f],
                     ),
                     f,
                     "root_velocity",

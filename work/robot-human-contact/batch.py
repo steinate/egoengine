@@ -175,6 +175,8 @@ def main():
                 "visual_policy.py",
                 "hand_sdf_limit.py",
                 "wrist_limit.py",
+                "motion_policy.py",
+                "phase_targets.py",
             ]
             recompute_motion = any(
                 previous["code_sha256"].get(name) != manifest["code_sha256"].get(name)
@@ -184,6 +186,7 @@ def main():
                     "closure.py",
                     "worker_model.py",
                     "wrist_limit.py",
+                    "motion_policy.py",
                 )
             )
             for name in dependencies:
@@ -192,6 +195,8 @@ def main():
                     "closure.py",
                     "worker_model.py",
                     "wrist_limit.py",
+                    "motion_policy.py",
+                    "phase_targets.py",
                 ):
                     continue
                 if previous["code_sha256"].get(name) != manifest["code_sha256"].get(

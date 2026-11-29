@@ -8,6 +8,7 @@ import mink, mujoco
 from collision_limit import RecoveringCollisionLimit
 from geometry import fk
 from wrist_limit import PalmBendLimit, palm_axis
+from motion_policy import CAMERA_GUARD_M
 
 
 def vector(x):
@@ -60,7 +61,13 @@ def build_model(rest, base, parents, names, world, pads, scene, rule, side="L"):
         mocap="true",
         pos=vector(scene["head_camera_position"]),
     )
-    ET.SubElement(camera_body, "geom", name="camera_guard", type="sphere", size=".085")
+    ET.SubElement(
+        camera_body,
+        "geom",
+        name="camera_guard",
+        type="sphere",
+        size=str(CAMERA_GUARD_M),
+    )
     lo, hi = np.asarray(scene["support_bounds"])
     ET.SubElement(
         wb,

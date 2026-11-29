@@ -70,3 +70,38 @@ def selftest():
 
 if __name__ == "__main__":
     selftest()
+
+
+def neutral_transitions(goals, neutral, events, times):
+    """Human free-space rest; exact original targets throughout every hold.
+
+    Robot home poses can lie next to the human camera or inside its shoulder.
+    Blend to/from the rig's neutral hand only outside source contact intervals.
+    The source free path remains a guide, with a common smooth time weight.
+    """
+    from motion_policy import APPROACH_SECONDS, RETREAT_SECONDS
+
+    result = np.asarray(goals).copy()
+    times = np.asarray(times)
+    influence = np.zeros(len(result))
+    held = np.zeros(len(result), dtype=bool)
+    for e in events:
+        b, end = e["contact_start"], e["end_exclusive"]
+        before = np.clip((times - times[b] + APPROACH_SECONDS) / APPROACH_SECONDS, 0, 1)
+        after = np.clip(1 - (times - times[end - 1]) / RETREAT_SECONDS, 0, 1)
+        w = np.minimum(before, after)
+        influence = np.maximum(influence, w * w * w * (10 - 15 * w + 6 * w * w))
+        held[b:end] = True
+    influence[held] = 1
+    free = np.flatnonzero(~held)
+    if len(free):
+        w = influence[free]
+        result[free, :3, 3] = (1 - w[:, None]) * neutral[:3, 3] + w[:, None] * result[
+            free, :3, 3
+        ]
+        rv = Rotation.from_matrix(neutral[:3, :3].T @ result[free, :3, :3]).as_rotvec()
+        result[free, :3, :3] = (
+            neutral[:3, :3] @ Rotation.from_rotvec(w[:, None] * rv).as_matrix()
+        )
+    assert np.array_equal(result[held], np.asarray(goals)[held])
+    return result

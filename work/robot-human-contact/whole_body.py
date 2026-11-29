@@ -16,6 +16,7 @@ from hand_sdf_limit import HandSurfaceLimit
 from worker_model import native_pose, ease, distribute_forearm_roll
 from solve_motion import pose_lerp
 from wrist_limit import PalmBendLimit
+from motion_policy import ROOT_RANGE_M, ROOT_SPEED_M_S
 
 
 def sha(p):
@@ -32,7 +33,12 @@ def build(folder, sides):
     avatar = ET.SubElement(wb, "body", name="avatar")
     for name, axis in zip(["root_x", "root_y", "root_z"], ["1 0 0", "0 1 0", "0 0 1"]):
         ET.SubElement(
-            avatar, "joint", name=name, type="slide", axis=axis, range="-.12 .12"
+            avatar,
+            "joint",
+            name=name,
+            type="slide",
+            axis=axis,
+            range=f"{-ROOT_RANGE_M} {ROOT_RANGE_M}",
         )
     ET.SubElement(avatar, "inertial", pos="0 0 0", mass="1", diaginertia=".01 .01 .01")
     for node in first.find("worldbody"):
@@ -190,9 +196,19 @@ def run(
                 "human_anchors_object_local_m", e["anchors_object_local_m"]
             )
             ev.append(entry)
-        from phase_targets import targets as phase_targets
+        from phase_targets import targets as phase_targets, neutral_transitions
 
         goals = phase_targets(refs[s], ev)
+        neutral_q = np.clip(
+            np.zeros(model.nq),
+            model.jnt_range[:, 0] + 1e-5,
+            model.jnt_range[:, 1] - 1e-5,
+        )
+        neutral_cfg = mink.Configuration(model, q=neutral_q)
+        neutral = neutral_cfg.get_transform_frame_to_world(
+            s + "_hand", "body"
+        ).as_matrix()
+        goals = neutral_transitions(goals, neutral, ev, times)
         previous_end = 0
         ps = np.empty((n, 2, 3))
         mask = np.zeros(n, bool)
@@ -238,7 +254,7 @@ def run(
     smooth = mink.PostureTask(model, cost=0.1)
     smooth.set_target(q0)
     temporal = mink.ConfigurationLimit(model)
-    velocity = np.r_[np.full(3, 0.03), np.full(model.nv - 3, np.deg2rad(120))]
+    velocity = np.r_[np.full(3, ROOT_SPEED_M_S), np.full(model.nv - 3, np.deg2rad(120))]
 
     def set_frame(f):
         surface_limit.frame = f

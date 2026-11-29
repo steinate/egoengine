@@ -542,3 +542,36 @@ thumb axes, numpy/torch agreement and finite gradients, plus the wrist cone
 Jacobian and inherited-twist export. They do not substitute for full-episode
 contact checks or visual inspection. Batch31 replans the unchanged 8-job cohort
 from source, without reusing old grasp fits or replacing the approved gallery.
+
+## Common complete-motion / ego review follow-up (2026-11-29)
+
+Batch31 completed with 2/8 full geometry passes, 6/8 window failures and 12/12
+static grasp passes. Visual review rejected the cup clip: its initial and middle
+frames were obscured by the avatar/sleeve despite valid native joint ranges.
+The marker clip retained an unnecessarily high approach elbow. These findings
+are not recorded as human approval.
+
+`motion_policy.py` now centralizes the task-independent follow-up. Robot contact
+regions and all held target matrices stay exact. Outside source holds,
+`neutral_transitions` blends the robot-guided path with the real rig's neutral
+hand (2 s approach, 0.8 s retreat), avoiding adoption of a robot home pose near
+the human camera. The common camera collision guard grows from 85 to 160 mm.
+The shared root is allowed ±300 mm with a 60 mm/s translation speed envelope;
+this permits gradual placement correction without loosening any anatomical
+joint limits. HOI windows grow from 20 to 40 frames with a 30 s solver budget.
+The solver's sampled penetration budget is 7 mm, while the independently checked
+full-skin review ceiling remains the previously authorized 8 mm; static contact
+and finger-crossing acceptance thresholds are unchanged. This is an experimental
+common policy update, not evidence that all episodes succeed.
+
+`motion_policy_selftest.py` checks exact hold preservation, neutral initialization
+and coordinate equivariance. `window_retry_selftest.py` checks committed overlap
+and failure atomicity. Full geometry and two-view visual review remain required.
+Batch32 applies these changes to the same entire 8-job cohort without overrides.
+
+`build_review.py --manifest review.json --output index.html` produces a local
+review page with a single synchronized triplet video, ego/front magnification,
+explicit failure rows, configuration links, browser-local whole-video comments
+and exportable manual confirmations. A page with some failed jobs must show the
+full requested denominator. Do not substitute older approved videos for missing
+new results. `visual_status` is independent of solver/geometry status.

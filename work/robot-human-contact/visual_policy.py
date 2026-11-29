@@ -7,7 +7,7 @@ checks stay hard. Numeric screening always precedes full-video visual review.
 PROFILE = {
     "schema": "visual-demonstration/1",
     "penetration_review_mm": 8.0,
-    "solver_penetration_mm": 4.0,
+    "solver_penetration_mm": 7.0,
     "static_tip_surface_gap_mm": 4.0,
     "static_patch_gap_mm": 8.0,
     "active_pad_box_mm_per_axis": 5.0,

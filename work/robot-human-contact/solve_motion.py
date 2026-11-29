@@ -466,12 +466,12 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None, candidate_r
         limits = broad_limits(model, RULE)
         frame_limit = mink.ConfigurationLimit(model)
         limits.append(frame_limit)
-        # Preserve the demonstrated approach instead of drawing an arbitrary
-        # line from an arms-down pose through the table. An active arm can start
-        # pre-positioned, exactly as the source robot does.
-        from phase_targets import targets as phase_targets
+        # Robot contact regions stay fixed; its high home pose is not a human rest pose.
+        from phase_targets import targets as phase_targets, neutral_transitions
 
         goals = phase_targets(refs[side], [dict(e, T=e["objectT"]) for e in ee])
+        neutral = cfg.get_transform_frame_to_world("hand", "body").as_matrix()
+        goals = neutral_transitions(goals, neutral, ee, times)
         handj = [
             ix(side + "_" + d + str(j))
             for d in ["Thumb", "Index", "Mid", "Ring", "Pinky"]
