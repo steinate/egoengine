@@ -1,0 +1,28 @@
+{
+  "GrabNet": {
+    "commit": "c90ce891952e251bed5fd37bf054d2272bad59ee",
+    "files": {
+      "grabnet/models/models.py": "9bc3f99b469242ed34badc5836c5bca2bead2530e7863f3ded877e207f46ae5b",
+      "grabnet/tools/utils.py": "e8e9a0776491716d114702652209ba9b63f753dc75f57a32523aa27001402b72",
+      "grabnet/tools/train_tools.py": "8733159b874fdae6558bff735bf99dbcec4afdc10296c2104f90b70def0825c3",
+      "grabnet/configs/bps.npz": "34c91bbbf28973fb8526fd40c9ac169c6fd965a4c1f6531f0761a84891f5d111"
+    }
+  },
+  "MANO": {
+    "commit": "5869ab059c1bf31cc724f57eaf93e041135e8960",
+    "files": {
+      "mano/model.py": "db66e0dcd03bc6e3d7c7a96138fa558974a0afd37dc3ed4d266c41a3c2d89117",
+      "mano/lbs.py": "2b5f65de4b32b464e148fdd78d116cebb9feda8c1a6bdf61fb1f5e13defdef27",
+      "mano/utils.py": "f5c13a87ba92899a126bf5418eaffc95ae0cb70e846ce3fd2152e02cf363675c"
+    }
+  },
+  "hoi-retarget": {
+    "commit": "b341dadde3fc745ef5ea606eaacbde9a0cbb916f",
+    "files": {
+      "hoi_retarget/optimization/window.py": "513741ce79ad55803db1d8014d8738ea10006be6d95055a8a9d22579ec773dec",
+      "hoi_retarget/optimization/pinocchio_model.py": "96e106c0c7bae945f1cc6e76a7ec84bd377c5992b674a0e876fcaecec90610b6",
+      "hoi_retarget/optimization/projector.py": "92c8aa7f5d5068bbe5e350859b8b325810034916d8acf2e712b94d8db0062568",
+      "hoi_retarget/config.py": "53b7930e0d53d3e6b706089d219d43fcff9c44671733586d505ba80f69232b9b"
+    }
+  }
+}

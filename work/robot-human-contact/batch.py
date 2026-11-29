@@ -26,7 +26,30 @@ def main():
     )
     p.add_argument("--shard-index", type=int, default=0)
     p.add_argument("--shard-count", type=int, default=1)
+    p.add_argument(
+        "--upstream", type=Path, help="Pinned GrabNet, MANO and hoi-retarget checkouts"
+    )
+    p.add_argument("--grabnet-models", type=Path)
+    p.add_argument("--mano-model", type=Path)
     a = p.parse_args()
+    use_prior = any([a.upstream, a.grabnet_models, a.mano_model])
+    if use_prior:
+        if not all([a.upstream, a.grabnet_models, a.mano_model]):
+            p.error(
+                "GrabNet mode requires --upstream, --grabnet-models and --mano-model"
+            )
+        required = [
+            a.grabnet_models / "coarsenet.pt",
+            a.grabnet_models / "refinenet.pt",
+            a.mano_model,
+            a.upstream / "GrabNet/grabnet/models/models.py",
+            a.upstream / "hoi-retarget/hoi_retarget/optimization/window.py",
+        ]
+        missing = [str(f) for f in required if not f.is_file()]
+        if missing:
+            p.error("Missing trained dependency; no fallback: " + ", ".join(missing))
+        if a.coarse_only:
+            p.error("GrabNet + official HOI cohort requires complete refinement")
     if not 0 <= a.shard_index < a.shard_count:
         p.error("Invalid shard index/count")
     out = a.output.resolve()
@@ -48,6 +71,9 @@ def main():
             f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in code.iterdir()
         },
         stages=[],
+        pipeline=(
+            "grabnet_contactopt_official_hoi" if use_prior else "geometric_experimental"
+        ),
     )
 
     def save():
@@ -114,6 +140,24 @@ def main():
             "--output",
             out / "supports",
         )
+        prior_args = []
+        if use_prior:
+            stage(
+                "grabnet",
+                a.data_python,
+                "grabnet_prior.py",
+                "--upstream",
+                a.upstream.resolve(),
+                "--models",
+                a.grabnet_models.resolve(),
+                "--mano",
+                a.mano_model.resolve(),
+                "--contacts",
+                out / "contacts",
+                "--output",
+                out / "priors",
+            )
+            prior_args = ["--grabnet-priors", out / "priors"]
         stage(
             "grasps",
             a.data_python,
@@ -126,6 +170,7 @@ def main():
             out / "supports",
             "--output",
             out / "grasps",
+            *prior_args,
         )
         stage(
             "motion",
@@ -159,7 +204,11 @@ def main():
                 out / "motion",
                 "--output",
                 final_motion,
-                "--window",
+                *(
+                    ["--hoi-upstream", a.upstream.resolve() / "hoi-retarget"]
+                    if use_prior
+                    else ["--window"]
+                ),
             )
         stage(
             "verification",

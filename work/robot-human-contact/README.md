@@ -60,11 +60,16 @@ this ambiguity explicit instead of importing a previous successful episode.
 - [SPIDER](https://github.com/facebookresearch/spider): researched for sampling
   MPC and contact-aware physical retargeting. Its official MPC is **not connected
   to this Worker pipeline**; do not label these outputs as SPIDER results.
-- [HOI-Retarget](https://github.com/leggedrobotics/hoi-retarget): researched its
-  object-centric contact constraints and windowed trajectory NLP. The official
-  Pinocchio/CasADi optimizer has not been integrated. `trajectory_qp.py` adapts
-  the window principle to Mink, with velocity constraints and second/third
-  difference penalties. This is our adapter, not the official HOI-Retarget NLP.
+- [GrabNet](https://github.com/otaheri/GrabNet): optional official CoarseNet and
+  RefineNet inference through `grabnet_prior.py`. Requires the real pretrained
+  weights; there is no random-network fallback. `prior_to_worker.py` projects
+  MANO bone directions to the native Worker hand before contact fitting.
+  Weighted inference and full task quality remain unvalidated pending weights.
+- [HOI-Retarget](https://github.com/leggedrobotics/hoi-retarget): the new optional
+  `hoi_backend.py` executes its actual Pinocchio/CasADi/IPOPT window solver,
+  extending it with upright-root and Worker scene constraints. This is an
+  adapted upstream solver, not an unmodified benchmark. The older
+  `trajectory_qp.py` backend remains a separate Mink implementation.
 - [Contact-rich kinematic retargeting](https://github.com/lakshmipathyarjun6/kinematic-motion-retargeting):
   relevant contact-area transfer, but its Maya plugin is not the runtime here.
 
@@ -198,12 +203,12 @@ episode 000003 from batch 08 still rejected 15 hand-frame rows: four with open
 support intersections and eleven with contact gaps above 10 mm. The verifier
 hash and limitations are recorded separately; old reports are not overwritten.
 
-Learned natural-grasp candidates remain an important missing component:
+For the earlier batch 06–09 experiments, learned natural-grasp candidates were missing:
 [GrabNet](https://github.com/otaheri/GrabNet) and
 [GraspTTA](https://github.com/hwjiang1510/GraspTTA) provide relevant methods, but
-neither pretrained model nor MANO is loaded in this experiment. Geometry and
+neither pretrained model nor MANO was loaded in those experiments. Geometry and
 joint bounds alone do not establish human-like motion. The official SPIDER MPC
-and HOI-Retarget NLP are also not executed here; their method ideas and the
+and HOI-Retarget NLP were also not executed in those batches; their method ideas and the
 actual reused ContactOpt/Mink code are distinguished above.
 
 ## Generalization contract and next integration decision
@@ -212,8 +217,7 @@ The intended reusable mapping is robot grasp region/timing → human grasp
 candidates → object-frame contact fitting → bounded continuous arm motion.
 Grasp candidates must be selected using the original region and scene geometry;
 an unconstrained object-grasp generator can choose an unreachable opposite side.
-Learned candidates from GrabNet are a proposed replacement for the weak grasp
-initialization, not an already integrated dependency. Its official inference
+The optional GrabNet adapter replaces the geometric grasp initialization. Its official inference
 requires pretrained CoarseNet/RefineNet and MANO models.
 [GOAL](https://github.com/otaheri/GOAL) is also relevant as a whole-body grasp and
 approach prior, but is not a drop-in continuation model for a fixed pouring,
@@ -231,3 +235,73 @@ The renderer is downstream of validation. Production acceptance also needs
 full ego/front visual review, including camera occlusion and naturalness. No
 end-to-end render throughput or production completion date is claimed until
 complete clips pass. More GPUs cannot fix a systematically invalid mapping.
+
+## Optional GrabNet + official HOI integration
+
+Status: MANO loaded on GPU; six real Worker rig models passed independent FK
+checks and synthetic stationary-trajectory tests through the official IPOPT
+solver. These are interface tests, **not six successful tasks**. The two trained
+GrabNet checkpoints are not present. The eight-job pretrained run and its
+complete videos have not passed. A separately labelled solver-only ablation
+uses old geometric grasps and must not be presented as GrabNet output.
+
+Obtain authorized `coarsenet.pt` and `refinenet.pt` from the
+[official GRAB download page](https://grab.is.tue.mpg.de/download.php).
+Keep them and `MANO_RIGHT.pkl` outside Git. `upstream-lock.json` pins the official
+GrabNet, MANO implementation and HOI-Retarget commits and critical source hashes.
+Clone their repositories into `INTEGRATION/upstream/{GrabNet,MANO,hoi-retarget}`
+at those commits. The inference adapter uses exact chunked Torch nearest
+neighbors instead of the separate Chamfer CUDA extension; it does not alter
+network weights or rescale source objects.
+
+Use a new Python 3.10 environment based on the existing data environment, with
+Torch/CUDA, USD, Open3D, SciPy and a working **Pinocchio CasADi binding**.
+`requirements-grabnet-extra.txt` records the added dependencies; it is not a
+standalone replacement for that data environment. Preserve the original
+rendering/approved-production environments. Normalize a trusted legacy MANO
+pickle once with `grabnet_prior.py --mano ORIGINAL --prepare-mano NEW_DIRECTORY`;
+this only converts Chumpy arrays to NumPy, recording both file hashes.
+
+The fixed cohort remains the original eight jobs: cup on rack, marker insertion,
+sandwich retrieval, left-hand Baijiu pouring, box stacking, and parcel episodes
+000003/000006/000016. Use the saved `cross-task-episodes07.json` source catalog;
+do not select easier replacement episodes or tune individual task branches.
+
+```sh
+# Absolute paths; each output must be a fresh directory.
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PY="$INTEGRATION/env/bin/python"
+"$PY" batch.py --run "$RUN" --output "$INTEGRATION/grabnet-batch01" \
+  --catalog "$RUN/robot-human-contact-v1/cross-task-episodes07.json" \
+  --data-python "$PY" --ik-python "$PY" \
+  --upstream "$INTEGRATION/upstream" \
+  --grabnet-models "$INTEGRATION/models" \
+  --mano-model "$INTEGRATION/models/mano-numpy/MANO_RIGHT.pkl"
+
+# Only complete, geometry-passing motions with recorded learned-prior provenance
+# are eligible. Failures remain in batch results and are never called successes.
+"$PY" render_triplets.py --run "$RUN" \
+  --batch "$INTEGRATION/grabnet-batch01" --ffmpeg /absolute/path/to/ffmpeg \
+  --output "$INTEGRATION/grabnet-review01"
+```
+
+`integration_selftest.py` checks real MANO GPU output, nearest-neighbor gradients,
+missing-weight rejection, native/URDF FK and the official solver interface.
+`projection_selftest.py` checks both native hands' recoverable bone directions
+and rigid-coordinate equivariance; it is not a natural-grasp test.
+
+The shared policy uses 64 GrabNet candidates per contact, projects the best 16
+near the robot contact region, then fits contact and finger constraints.
+Four fingers share flexion variables; the thumb has separate bounded opposition.
+Left-hand candidates reflect the object and right-hand predictions. This is
+not a separately trained left-hand model. Finger pose fitting and whole-arm
+trajectory solving are staged, not a jointly optimized physical hand simulator.
+
+HOI integration fixes upright rotation and limits shared root translation/speed,
+adds sampled native-hand SDF and arm/torso proxy constraints, and rejects failed
+or capped windows. Complete-skin validation follows because proxy/sampled checks
+alone cannot establish nonpenetration. Object transforms and timestamps are
+never optimized. Camera matrices and render timestamps are verified against
+the saved source inputs. The new review folder contains only new outputs and
+must undergo ego/front visual review before any approval. It does not replace
+the approved Downloads gallery.

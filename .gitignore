@@ -130,3 +130,4 @@ MUJOCO_LOG.TXT
 !/work/a1-generic-ik-v1/rule.json
 !/work/robot-human-contact/policy.json
 !/work/robot-human-contact/contactopt-source.json
+!/work/robot-human-contact/upstream-lock.json

@@ -96,7 +96,9 @@ def build(folder, sides):
     return model, indices, limits, xml
 
 
-def run(run_root, contacts, grasps, source, out, window_backend=False):
+def run(
+    run_root, contacts, grasps, source, out, window_backend=False, hoi_upstream=None
+):
     start = time.monotonic()
     config = json.loads((source / "config.json").read_text())
     record = json.loads((contacts / "contacts.json").read_text())
@@ -259,15 +261,30 @@ def run(run_root, contacts, grasps, source, out, window_backend=False):
 
     window_q = None
     window_reports = []
-    if window_backend:
-        from trajectory_qp import solve
-
+    if window_backend or hoi_upstream:
         initial = np.zeros((n, model.nq))
         for s in sides:
             initial[:, indices[s]] = original_q[s]
-        window_q, window_reports = solve(
-            cfg, [*tasks, root_prior], limits, set_frame, initial, times, velocity
-        )
+        if hoi_upstream:
+            from hoi_backend import solve
+
+            window_q, window_reports = solve(
+                hoi_upstream,
+                model,
+                xml,
+                initial,
+                times,
+                targets,
+                surface_limit,
+                out,
+                body_collision_limit=limits[1],
+            )
+        else:
+            from trajectory_qp import solve
+
+            window_q, window_reports = solve(
+                cfg, [*tasks, root_prior], limits, set_frame, initial, times, velocity
+            )
     else:
         set_frame(0)
         for _ in range(180):
@@ -396,6 +413,9 @@ def run(run_root, contacts, grasps, source, out, window_backend=False):
         whole_body_solver_sha256=sha(__file__),
         initialization_source=seed_path.name,
         native_hand_surface_constraints=True,
+        trajectory_backend=(
+            "official_hoi_retarget_with_worker_constraints" if hoi_upstream else "mink"
+        ),
         seconds=time.monotonic() - start,
     )
     config["window_sqp"] = window_reports
@@ -429,6 +449,7 @@ def main():
     for name in ["run", "contacts", "grasps", "motion", "output"]:
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--window", action="store_true")
+    p.add_argument("--hoi-upstream", type=Path)
     a = p.parse_args()
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
@@ -445,6 +466,7 @@ def main():
                 source,
                 folder,
                 a.window,
+                a.hoi_upstream,
             )
         except Exception as exc:
             import traceback

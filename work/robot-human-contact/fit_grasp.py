@@ -19,7 +19,7 @@ from geometry import Skin, field_data, fk, hits
 from contactopt_kernel import calculate_contact_capsule
 
 
-def solve(rig, skin, side, event, steps=800, context=None):
+def solve(rig, skin, side, event, steps=800, context=None, prior=None):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tt = lambda x: torch.as_tensor(x, device=device, dtype=torch.float32)
     names = [s.split("/")[-1] for s in rig["names"]]
@@ -63,12 +63,23 @@ def solve(rig, skin, side, event, steps=800, context=None):
                 seeds.append(H)
                 target_seeds.append(A)
                 flex_seeds.append(flex)
+    projected = None
+    if prior is not None:
+        from prior_to_worker import project
+
+        projected = project(rig, skin, side, prior, targets)
+        seeds = projected["H"]
+        target_seeds = projected["targets"]
+        flex_seeds = projected["parameters"][:, 9:]
     N = len(seeds)
     base = tt(np.stack(seeds))
     target = tt(np.stack(target_seeds))
     q = torch.zeros((N, 18), device=device, requires_grad=True)
     with torch.no_grad():
         q[:, 15:] = tt(flex_seeds)
+        if projected is not None:
+            q[:, 6:15] = tt(projected["parameters"][:, :9])
+    q_prior = q.detach().clone()
     I = torch.eye(3, device=device)
 
     def rot(v):
@@ -236,6 +247,9 @@ def solve(rig, skin, side, event, steps=800, context=None):
             * 2
         )
         loss += q[:, 6:15].square().mean(1) * 0.1 + q[:, 3:6].square().mean(1) * 0.1
+        if projected is not None:
+            # Keep the learned finger arrangement while adapting actual Worker skin.
+            loss += 10 * (q[:, 6:] - q_prior[:, 6:]).square().mean(1)
         if step % 4 == 0:
             tip = v[:, tipids]
             _, contact = calculate_contact_capsule(
@@ -348,6 +362,18 @@ def solve(rig, skin, side, event, steps=800, context=None):
             four_finger_dofs=3,
             thumb_dofs=9,
             donor_grasp_used=False,
+            grasp_prior=(
+                "official_GrabNet" if projected is not None else "geometric_multistart"
+            ),
+            prior_projection=(
+                None
+                if projected is None
+                else {
+                    k: v
+                    for k, v in projected.items()
+                    if k in ("source_candidate_ids", "bone_direction_rmse")
+                }
+            ),
             device=device,
         ),
         H,
@@ -361,6 +387,7 @@ def main():
     p.add_argument("--contacts", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--support-cache", type=Path)
+    p.add_argument("--grabnet-priors", type=Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     rig = np.load(a.run / "human41/output/worker-mocap-prior.npz")
@@ -400,8 +427,27 @@ def main():
         for i, event in enumerate(report.get("events", [])):
             t = time.monotonic()
             try:
+                prior = None
+                prior_meta = None
+                if a.grabnet_priors:
+                    prior_path = (
+                        a.grabnet_priors / path.parent.name / f"prior-{i:02d}.npz"
+                    )
+                    prior_meta = json.loads(prior_path.with_suffix(".json").read_text())
+                    if prior_meta["source_contacts_sha256"] != sha(path) or prior_meta[
+                        "field_sha256"
+                    ] != sha(event["field"]):
+                        raise ValueError("GrabNet prior source mismatch")
+                    if prior_meta["output_sha256"] != sha(prior_path):
+                        raise ValueError("GrabNet candidate integrity mismatch")
+                    prior = np.load(prior_path)
                 H, grip, qa, all_H, all_grip = solve(
-                    rig, skins[event["side"]], event["side"], event, context=context
+                    rig,
+                    skins[event["side"]],
+                    event["side"],
+                    event,
+                    context=context,
+                    prior=prior,
                 )
                 np.savez_compressed(
                     folder / f"grasp-{i:02d}.npz",
@@ -419,6 +465,7 @@ def main():
                             source_contacts_sha256=sha(path),
                             field_sha256=sha(event["field"]),
                             provenance=provenance,
+                            grabnet_provenance=prior_meta,
                         ),
                         indent=2,
                     )

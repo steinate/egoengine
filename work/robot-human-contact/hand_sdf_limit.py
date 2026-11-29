@@ -15,6 +15,7 @@ class HandSurfaceLimit(mink.Limit):
     def __init__(self, model, samples, fields, supports):
         self.model = model
         self.samples = samples
+        self.field_paths = list(fields)
         self.fields = [field_data(path) for path in fields]
         self.supports = [np.asarray(s["bounds"]) for s in supports]
         self.frame = 0

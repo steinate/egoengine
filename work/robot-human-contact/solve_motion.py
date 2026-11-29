@@ -106,6 +106,8 @@ def prepare(rig, record, grasps, refs, z, contacts_path):
                 goals=goals,
                 pads=(np.array(event["anchors_object_local_m"]) - H[:3, 3]) @ H[:3, :3],
                 objectT=T,
+                grasp_prior=result["qa"].get("grasp_prior", "geometric_multistart"),
+                grabnet_provenance=result.get("grabnet_provenance"),
                 candidates=(
                     [
                         dict(
@@ -600,6 +602,8 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
                 side=e["side"],
                 object=e["object"],
                 candidate=e["selected_candidate"],
+                grasp_prior=e["grasp_prior"],
+                grabnet_provenance=e["grabnet_provenance"],
                 human_anchors_object_local_m=e["human_anchors_object_local_m"],
             )
             for e in events
@@ -616,6 +620,7 @@ def run(jobdir, grasps, rig, out, support_cache=None, run_root=None):
         closure_source_sha256=sha(Path(__file__).with_name("closure.py")),
         official_camera_sha256=sha(job["official_camera"]),
         hand_fits_sha256={p.name: sha(p) for p in grasps.glob("grasp-*.npz")},
+        hand_fit_reports_sha256={p.name: sha(p) for p in grasps.glob("grasp-*.json")},
         mujoco_version=mujoco.__version__,
         numpy_version=np.__version__,
     )
