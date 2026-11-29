@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation
+from scipy.optimize import brentq
 import mink, mujoco
 from collision_limit import RecoveringCollisionLimit
 from geometry import fk
@@ -141,6 +142,21 @@ def build_model(rest, base, parents, names, world, pads, scene, rule, side="L"):
     forearm_rotation = g[u, :3, :3] @ rest[e, :3, :3]
     derivative = forearm_rotation @ np.cross([1.0, 0.0, 0.0], rest[w, :3, 3])
     elbow_axis = [1.0 if derivative @ forward >= 0 else -1.0, 0.0, 0.0]
+    # Policy bounds are measured between actual upper/forearm bones, not
+    # a hinge coordinate that ignores the native bind-pose offset.
+    upper_direction = rest[e, :3, 3] / np.linalg.norm(rest[e, :3, 3])
+    lower_direction = rest[w, :3, 3] / np.linalg.norm(rest[w, :3, 3])
+
+    def geometric_elbow(q):
+        direction = rest[e, :3, :3] @ rotation(elbow_axis, q) @ lower_direction
+        return np.arccos(np.clip(upper_direction @ direction, -1, 1))
+
+    limits[3] = np.rad2deg(
+        [
+            brentq(lambda q: geometric_elbow(q) - np.deg2rad(bound), 0, np.pi)
+            for bound in rule["elbow_degrees"]
+        ]
+    ).tolist()
     joint(p, "elbow_flex", elbow_axis, 3)
     p = body(p, "forearm", np.eye(4))
     axis = rest[w, :3, 3] / np.linalg.norm(rest[w, :3, 3])

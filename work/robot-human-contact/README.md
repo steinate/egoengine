@@ -480,3 +480,65 @@ parent rotation and derives each helper's global fraction from its rest position
 along the forearm (0 and approximately 0.5 on Worker). Solved hand transforms
 and bone translations are unchanged. Bilateral +/-75-degree regression tests
 check these world-space helper rotations, not only the primary joint values.
+
+## Restored working joint policy (2026-11-29)
+
+The general pipeline inherited the broad experimental ranges from
+`a1-generic-ik-v1/rule.json`, rather than the conservative working bounds in
+`a1-all-anatomy/solve.py`. The wrist correction alone did not restore elbow,
+forearm and finger limits. `joint_limits.json` is now the single input to grasp
+projection, contact fitting, native arm model generation and exported-bone
+verification. Its SHA256 is recorded with each grasp and motion. Changing it
+invalidates static fits as well as motions. No task/episode overrides are used.
+
+| Quantity | Previous generic value | Restored working value (degrees) |
+| --- | --- | --- |
+| Actual elbow bend | Hinge coordinate 5–140 | Geometric bone angle 30–130 |
+| Forearm axial roll | ±75 | ±50 about the rest-neutral bone axis |
+| Wrist flexion / deviation | Initially ±45 / ±20 | ±30 / ±15 |
+| Combined native palm bend | Originally unchecked | ≤35 |
+| Four-finger MCP / PIP / DIP | Shared maxima 80 / 95 / 65 | Shared maxima 68 / 85 / 65; minima 0 |
+| Thumb | Three free bounded rotvec joints | CMC bounded 3D opposition, MCP/IP flexion hinges |
+
+The old individual MCP maxima were 68/80/84/91. A shared three-angle finger
+synergy uses the minimum MCP maximum so all four digits satisfy the old limits.
+Thumb CMC rotvec norm is ≤66; MCP is −5–55 and IP −5–63. This thumb model is
+adapted from the **experimental**, not previously approved,
+`a1-all-anatomy/thumb_constraints.py`. It retains rotvec serialization but has
+five effective DOFs. Distal hinge axes come from native rest bones and volar
+skin, never from a task or episode. It is an asset approximation, not measured
+human anatomy. Independent mesh crossing checks remain necessary.
+
+Elbow hinge limits are calibrated against actual bone angles, accounting for
+the Worker bind offset. Inactive arms may remain naturally down (0–130 elbow
+angle); active arms use 30–130 for the complete clip. Current semantic shoulder
+hinges and clavicle bounds are retained and documented in the JSON: old asset
+Euler angles cannot be copied into these axes as if they were interchangeable.
+The independent native review checks geometric elbow angle, rest-relative wrist
+angles, forearm roll, finger hinge direction/bounds and four-finger agreement.
+The earlier coupled wrist cone and 120 degrees/s arm velocity limit remain.
+
+The recovered research record is preserved as `legacy_joint_range_research.json`.
+It explicitly says the 45-degree wrist candidate was experimental and had not
+changed the release policy. Clinical/ADL ranges are background, not guarantees
+of avatar plausibility. Ryu et al. measured maxima of 54 flexion, 60 extension,
+40 ulnar and 17 radial across a task battery; these are not a requirement to
+allow every combination in every demonstration:
+https://pubmed.ncbi.nlm.nih.gov/1861019/ . Thumb biomechanical models also show
+why joint-axis representation matters, rather than bounding arbitrary rotvec
+components: https://pmc.ncbi.nlm.nih.gov/articles/PMC3627365/ . Our CMC3 adapter
+is not an exact implementation of that paper's anatomical model.
+
+Validation commands (use the locked IK/torch environment):
+
+```sh
+python joint_policy_selftest.py --run /path/to/run
+python wrist_selftest.py --rig /path/to/run/human41/output/worker-mocap-prior.npz
+```
+
+These exercise 100 poses per real Worker arm, exact geometric elbow endpoints,
+native limit measurement, deliberately corrupted finger rotations, mirrored
+thumb axes, numpy/torch agreement and finite gradients, plus the wrist cone
+Jacobian and inherited-twist export. They do not substitute for full-episode
+contact checks or visual inspection. Batch31 replans the unchanged 8-job cohort
+from source, without reusing old grasp fits or replacing the approved gallery.

@@ -1,0 +1,15 @@
+{
+  "state": "research_bounds_for_experimental_candidates_only",
+  "published_limits_changed": false,
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1861019/",
+      "finding": "Study of daily activities reported maxima of 54 degrees flexion, 60 extension, 17 radial deviation and 40 ulnar deviation."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2690063/",
+      "finding": "Guideline lists elbow 0–140 degrees, forearm pronation/supination 0–80, wrist flexion/extension 0–60, radial deviation 0–20 and ulnar 0–30."
+    }
+  ],
+  "interpretation": "Population ROM does not directly validate native asset axes or combined wrist motion. Candidate 45-degree flexion/extension and 18-degree deviation remain unaccepted; legacy release limits unchanged."
+}

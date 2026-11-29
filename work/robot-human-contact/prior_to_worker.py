@@ -4,9 +4,12 @@ import numpy as np
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 from geometry import fk
+from joint_policy import POLICY
+from thumb_model import axes as thumb_axes, project as project_thumb
 
 
 def project(rig, skin, side, prior, targets, count=16):
+    hinge_axes = thumb_axes(rig, skin, side)
     names = [s.split("/")[-1] for s in rig["names"]]
     rest, parents = rig["rest"], rig["parents"]
     w = names.index(side + "_Hand")
@@ -45,13 +48,14 @@ def project(rig, skin, side, prior, targets, count=16):
         desired_dirs /= np.linalg.norm(desired_dirs, axis=-1, keepdims=True)
 
         def forward(q, return_points=False):
+            thumb_q = project_thumb(q[:9], hinge_axes)
             g = rel.copy()
             g[w] = H
             for finger, chain in enumerate(joints):
                 for k, j in enumerate(chain):
                     M = rest[j].copy()
                     rotvec = (
-                        q[k * 3 : k * 3 + 3]
+                        thumb_q[k * 3 : k * 3 + 3]
                         if finger == 0
                         else np.array([0, 0, sign * q[9 + k]])
                     )
@@ -77,9 +81,18 @@ def project(rig, skin, side, prior, targets, count=16):
         def residual(q):
             return np.r_[(forward(q) - desired_dirs).ravel(), 0.03 * q[:9]]
 
-        thumb = np.repeat(np.deg2rad([70, 60, 65]), 3)
+        thumb = np.repeat(
+            np.deg2rad(
+                [
+                    POLICY["thumb_cmc_rotvec_norm_max"],
+                    max(map(abs, POLICY["thumb_mcp"])),
+                    max(map(abs, POLICY["thumb_ip"])),
+                ]
+            ),
+            3,
+        )
         lower = np.r_[-thumb, [0, 0, 0]]
-        upper = np.r_[thumb, np.deg2rad([80, 95, 65])]
+        upper = np.r_[thumb, np.deg2rad(POLICY["four_finger_shared_max"])]
         result = least_squares(
             residual,
             np.r_[np.zeros(9), [0.3, 0.4, 0.2]],
@@ -87,9 +100,7 @@ def project(rig, skin, side, prior, targets, count=16):
             max_nfev=80,
         )
         q = result.x
-        for k, limit in enumerate(np.deg2rad([70, 60, 65])):
-            v = q[k * 3 : k * 3 + 3]
-            v *= min(1, limit / max(np.linalg.norm(v), 1e-9))
+        q[:9] = project_thumb(q[:9], hinge_axes)
         all_H.append(H)
         all_q.append(q)
         all_targets.append(targets if direct[i] <= swapped[i] else targets[::-1])

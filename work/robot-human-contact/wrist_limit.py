@@ -8,7 +8,9 @@ import numpy as np
 import mink
 import mujoco
 
-PALM_BEND_DEGREES = 35.0
+from joint_policy import POLICY
+
+PALM_BEND_DEGREES = float(POLICY["palm_forearm_bend_max"])
 PALM_POSTURE_COST = 2.0
 
 

@@ -131,3 +131,6 @@ MUJOCO_LOG.TXT
 !/work/robot-human-contact/policy.json
 !/work/robot-human-contact/contactopt-source.json
 !/work/robot-human-contact/upstream-lock.json
+
+!/work/robot-human-contact/joint_limits.json
+!/work/robot-human-contact/legacy_joint_range_research.json

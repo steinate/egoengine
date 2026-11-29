@@ -32,14 +32,17 @@ from closure import (
     approach_amount,
 )
 
+from joint_policy import POLICY, POLICY_SHA256
+
 RULE = dict(
-    clavicle_degrees=[-35, 10],
-    shoulder_degrees=[[-45, 160], [-25, 120], [-80, 80]],
-    elbow_degrees=[5, 140],
-    forearm_degrees=[-75, 75],
-    wrist_degrees=[[-30, 30], [-15, 15]],
+    joint_policy_sha256=POLICY_SHA256,
+    clavicle_degrees=POLICY["clavicle_protraction"],
+    shoulder_degrees=POLICY["shoulder_semantic_hinges"],
+    elbow_degrees=POLICY["active_elbow_geometric"],
+    forearm_degrees=POLICY["forearm_roll"],
+    wrist_degrees=[POLICY["wrist_flex"], POLICY["wrist_dev"]],
     palm_forearm_bend_degrees=PALM_BEND_DEGREES,
-    joint_velocity_degrees_s=120,
+    joint_velocity_degrees_s=POLICY["joint_velocity_degrees_s"],
     contact_cost=500,
     wrist_position_cost=30,
     wrist_orientation_cost=5,

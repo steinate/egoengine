@@ -6,6 +6,8 @@ approach come exclusively from the source robot + object surface reference.
 """
 
 from visual_policy import PROFILE
+from joint_policy import POLICY, POLICY_SHA256
+from thumb_model import axes as thumb_axes, project_torch as project_thumb
 
 import argparse
 import hashlib
@@ -35,6 +37,7 @@ def _solve_once(
 ):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tt = lambda x: torch.as_tensor(x, device=device, dtype=torch.float32)
+    hinge_axes = thumb_axes(rig, skin, side)
     names = [s.split("/")[-1] for s in rig["names"]]
     ix = names.index
     rest = rig["rest"]
@@ -99,6 +102,11 @@ def _solve_once(
             raise ValueError("Invalid static optimizer continuation state")
         with torch.no_grad():
             q.copy_(initial)
+    with torch.no_grad():
+        q[:, 6:15] = project_thumb(q[:, 6:15], hinge_axes)
+        q[:, 15:] = torch.minimum(
+            q[:, 15:].clamp_min(0), tt(np.deg2rad(POLICY["four_finger_shared_max"]))
+        )
     I = torch.eye(3, device=device)
 
     def rot(v):
@@ -120,7 +128,8 @@ def _solve_once(
         flex = q[:, 15:, None].expand(-1, -1, 4).transpose(1, 2).reshape(N, 12)
         gr = torch.cat(
             [
-                tt(rest[joints[:3], :3, :3]) @ rot(q[:, 6:15].reshape(N, 3, 3)),
+                tt(rest[joints[:3], :3, :3])
+                @ rot(project_thumb(q[:, 6:15], hinge_axes).reshape(N, 3, 3)),
                 tt(rest[joints[3:], :3, :3])
                 @ rot(torch.stack([flex * 0, flex * 0, sign * flex], -1)),
             ],
@@ -299,15 +308,10 @@ def _solve_once(
             q[:, :3].clamp_(-6, 6)
             q[:, 3:6].clamp_(-0.9, 0.9)
             q[:, 15:] = torch.minimum(
-                torch.clamp(q[:, 15:], min=0), tt(np.deg2rad([80, 95, 65]))
+                torch.clamp(q[:, 15:], min=0),
+                tt(np.deg2rad(POLICY["four_finger_shared_max"])),
             )
-            thumb = q[:, 6:15].reshape(N, 3, 3)
-            norm = torch.linalg.vector_norm(thumb, dim=-1)
-            thumb.mul_(
-                torch.clamp(tt(np.deg2rad([70, 60, 65])) / norm.clamp_min(1e-8), max=1)[
-                    ..., None
-                ]
-            )
+            q[:, 6:15] = project_thumb(q[:, 6:15], hinge_axes)
         if step in [int(steps * 0.65), int(steps * 0.85)]:
             for g in opt.param_groups:
                 g["lr"] *= 0.3
@@ -394,8 +398,11 @@ def _solve_once(
             visual_policy=PROFILE,
             candidates=results,
             official_contactopt_kernel_calls=(steps + 3) // 4,
+            joint_policy_sha256=POLICY_SHA256,
+            thumb_hinge_axes=hinge_axes.tolist(),
             four_finger_dofs=3,
-            thumb_dofs=9,
+            thumb_dofs=5,
+            thumb_serialized_rotvec_components=9,
             native_finger_core_repulsion=True,
             constraint_scale=constraint_scale,
             optimizer_parameters=q.detach().cpu().tolist(),

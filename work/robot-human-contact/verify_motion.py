@@ -2,6 +2,8 @@
 
 from visual_policy import PROFILE
 from wrist_limit import native_angles, PALM_BEND_DEGREES
+from native_joint_review import review as review_native_joints
+from joint_policy import POLICY_SHA256
 
 import argparse
 import hashlib
@@ -60,6 +62,19 @@ def verify(run, contacts, folder):
         atol=1e-6,
     )
     G = fk(worker["local"], rig["parents"], worker["world_transform"])
+    assert (
+        report["rule"]["joint_policy_sha256"] == POLICY_SHA256
+    ), "Joint policy mismatch"
+    native_limits = review_native_joints(
+        worker["local"],
+        G,
+        rig,
+        {
+            s: Skin(run / "a1-slender-grip" / ("skin-" + s + ".npz"), rig, s)
+            for s in "LR"
+        },
+        {event["side"] for event in record["events"]},
+    )
     fields = [(p, *field_data(p)) for p in job["fields"]]
     rows = []
     for side in "LR":
@@ -237,10 +252,15 @@ def verify(run, contacts, folder):
             limit_deg=PALM_BEND_DEGREES,
             failed_frames=np.flatnonzero(angles > PALM_BEND_DEGREES + 0.1).tolist(),
         )
-    arm_ok = arm_ok and all(not v["failed_frames"] for v in wrist_metrics.values())
+    arm_ok = (
+        arm_ok
+        and native_limits["passed"]
+        and all(not v["failed_frames"] for v in wrist_metrics.values())
+    )
     result = dict(
+        native_joint_limits=native_limits,
         native_wrist_metrics=wrist_metrics,
-        schema="native-geometry-review/3",
+        schema="native-geometry-review/4",
         visual_policy=PROFILE,
         contact_tolerance_mm=CONTACT_TOLERANCE_M * 1000,
         strict_zero_support_surface_crossings=all(

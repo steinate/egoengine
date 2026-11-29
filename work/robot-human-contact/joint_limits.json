@@ -1,0 +1,105 @@
+{
+  "schema": "worker-working-joint-limits/1",
+  "status": "restored working bounds; full clip visual validation required",
+  "units": "degrees",
+  "legacy_sources": [
+    {
+      "path": "work/a1-all-anatomy/solve.py",
+      "sha256": "e232681bc8c8d70fe309cc794591c7c475f5f0c709412ce319d3feede4802933"
+    },
+    {
+      "path": "work/a1-all-anatomy/thumb-constraint-policy.json",
+      "sha256": "4f766f449321142d4de093288dbd7cce1b3eeae4899b3c342daba2b69c068642"
+    },
+    {
+      "path": "work/a1-all-anatomy/thumb_constraints.py",
+      "sha256": "4ef3579d0c37fc3fd7522769b4009779568a24ea92e8bcc4ca5579f6802fbd51"
+    },
+    {
+      "path": "/Users/steinate/Documents/Codex/artifacts/a1-all-anatomy/affordance-review/joint_range_research.json",
+      "sha256": "730181d108ccb3a3e80eaf7deb1ba0116dca6b9a0d3419b583c1e49d0539115b"
+    }
+  ],
+  "wrist_flex": [
+    -30,
+    30
+  ],
+  "wrist_dev": [
+    -15,
+    15
+  ],
+  "active_elbow_geometric": [
+    30,
+    130
+  ],
+  "inactive_elbow_geometric": [
+    0,
+    130
+  ],
+  "forearm_roll": [
+    -50,
+    50
+  ],
+  "finger_mcp_max": [
+    68,
+    80,
+    84,
+    91
+  ],
+  "finger_pip": [
+    0,
+    85
+  ],
+  "finger_dip": [
+    0,
+    65
+  ],
+  "four_finger_shared_max": [
+    68,
+    85,
+    65
+  ],
+  "thumb_cmc_rotvec_norm_max": 66,
+  "thumb_mcp": [
+    -5,
+    55
+  ],
+  "thumb_ip": [
+    -5,
+    63
+  ],
+  "palm_forearm_bend_max": 35,
+  "joint_velocity_degrees_s": 120,
+  "finger_velocity_degrees_s": 180,
+  "clavicle_protraction": [
+    -35,
+    10
+  ],
+  "shoulder_semantic_hinges": [
+    [
+      -45,
+      160
+    ],
+    [
+      -25,
+      120
+    ],
+    [
+      -80,
+      80
+    ]
+  ],
+  "shoulder_note": "Current avatar-neutral semantic axes retained; legacy asset-Euler limits are not interchangeable. No claim these are clinical ROM limits.",
+  "forearm_note": "Rest-neutral axial hinge around native forearm bone; distinct from legacy elbow-plane-derived roll measurement. Mirror and FK calibration required.",
+  "thumb_note": "Reuse legacy CMC3/MCP1/IP1 experimental model; distal flex axes calibrated from native volar skin. No independent distal twist.",
+  "four_finger_note": "Shared flexion remains identical; MCP uses minimum of four legacy maxima so every finger stays within its own bound.",
+  "task_overrides": false,
+  "episode_overrides": false,
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/1861019/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2690063/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4690598/",
+    "https://pubmed.ncbi.nlm.nih.gov/10422532/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3627365/"
+  ]
+}
