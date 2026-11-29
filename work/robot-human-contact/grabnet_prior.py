@@ -133,6 +133,7 @@ class GrabNetPrior:
             bps_sha256=sha(bps_path),
             adapter_sha256=sha(__file__),
             object_scale=1.0,
+            orientation_sampling="official demo Euler rotations, fixed shared seed, inverse-transform predictions",
             nearest_neighbor_adapter="exact_chunked_torch_cdist_K1",
             source_sha256={
                 str(p.relative_to(upstream)): sha(p)
@@ -147,7 +148,7 @@ class GrabNetPrior:
 
     @torch.no_grad()
     def generate(self, points, side, samples=64, seed=0):
-        from grabnet.tools.utils import aa2rotmat
+        from grabnet.tools.utils import aa2rotmat, euler
         from grabnet.tools.train_tools import point2point_signed
 
         if samples % self.batch or side not in ("L", "R"):
@@ -159,20 +160,26 @@ class GrabNetPrior:
         mirror = np.array([-1 if side == "L" else 1, 1, 1], dtype=np.float32)
         canonical = (points - center) * mirror
         obj = torch.as_tensor(canonical, device=self.device)
-        # Same BPS distance encoding as upstream, using its saved basis.
-        bps = torch.cat(
-            [
-                torch.cdist(x[None], obj[None]).min(-1).values
-                for x in self.basis.reshape(-1, 3).split(256)
-            ],
-            1,
-        )
+        # Official grab_new_objects.py samples object orientations as well as
+        # latent codes. Decode in each rotated frame, then undo that rotation;
+        # the scene/object trajectory itself is never rotated or rescaled.
+        rotations = euler(np.random.RandomState(seed).random_sample((samples, 3)) * 360)
         out_vertices, out_joints = [], []
         for start in range(0, samples, self.batch):
-            objects = obj[None].expand(self.batch, -1, -1)
-            coarse = self.coarse.sample_poses(
-                bps.expand(self.batch, -1), seed=seed + start
+            R = torch.as_tensor(
+                rotations[start : start + self.batch], device=self.device
             )
+            objects = obj[None] @ R.transpose(1, 2)
+            bps = torch.cat(
+                [
+                    torch.cdist(x[None].expand(self.batch, -1, -1), objects)
+                    .min(-1)
+                    .values
+                    for x in self.basis.reshape(-1, 3).split(256)
+                ],
+                1,
+            )
+            coarse = self.coarse.sample_poses(bps, seed=seed + start)
             vertices = self.hand(**coarse).vertices
             _, h2o, _ = point2point_signed(vertices, objects)
             refined = self.refine(
@@ -185,8 +192,8 @@ class GrabNetPrior:
                 fpose_rhand_rotmat_f=aa2rotmat(coarse["hand_pose"]).view(-1, 15, 3, 3),
             )
             hand = self.hand(**refined, return_tips=True)
-            out_vertices.append(hand.vertices.cpu().numpy() * mirror + center)
-            out_joints.append(hand.joints.cpu().numpy() * mirror + center)
+            out_vertices.append((hand.vertices @ R).cpu().numpy() * mirror + center)
+            out_joints.append((hand.joints @ R).cpu().numpy() * mirror + center)
         vertices, joints = np.concatenate(out_vertices), np.concatenate(out_joints)
         if not np.isfinite(vertices).all() or joints.shape != (samples, 21, 3):
             raise RuntimeError("Invalid GrabNet output")
@@ -196,6 +203,7 @@ class GrabNetPrior:
             faces=self.hand.faces,
             object_center=center,
             mirror=mirror,
+            sampled_object_rotations=rotations,
         )
 
 
